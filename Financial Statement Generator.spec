@@ -2,8 +2,8 @@
 
 
 a = Analysis(
-    ['gui.py'],
-    pathex=[],
+    ['statement_generator/__main__.py'],
+    pathex=['.'],
     binaries=[],
     datas=[],
     hiddenimports=[],
