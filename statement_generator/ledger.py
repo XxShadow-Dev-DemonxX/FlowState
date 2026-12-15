@@ -17,3 +17,12 @@ def running_balances(statement: Statement) -> list[Decimal]:
         balance += transaction.amount
         balances.append(balance)
     return balances
+
+
+def money_in(statement: Statement) -> Decimal:
+    return sum((t.amount for t in statement.transactions if t.amount > 0), Decimal(0))
+
+
+def money_out(statement: Statement) -> Decimal:
+    # as a positive number
+    return -sum((t.amount for t in statement.transactions if t.amount < 0), Decimal(0))
