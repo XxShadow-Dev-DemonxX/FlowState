@@ -1,4 +1,4 @@
-"""Bank export parsers. Each bank gets its own module; `parse_file` picks the right one."""
+# Each bank has its own parser module - parse_file works out which one to use
 
 from pathlib import Path
 
@@ -6,7 +6,7 @@ from statement_generator.errors import StatementFormatError
 from statement_generator.model import Statement
 from statement_generator.parsers import asb
 
-# (detector, parser) pairs, tried in order. Add other banks here.
+# (detector, parser) for each supported bank
 _PARSERS = [
     (asb.looks_like_asb, asb.parse_text),
 ]

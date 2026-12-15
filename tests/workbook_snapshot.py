@@ -1,4 +1,4 @@
-"""Turn a workbook into plain data so its contents and styling can be compared in tests."""
+# Converts a workbook to plain data so tests can compare contents and styling
 
 import datetime
 import decimal
@@ -20,7 +20,7 @@ def _cell(cell):
     border = cell.border
     return {
         "value": _plain(cell.value),
-        # An empty cell may be stored as "no value" or "empty string"; Excel shows both the same.
+        # empty cells can be stored as None or "" - treat them the same
         "type": cell.data_type if cell.value is not None else None,
         "number_format": cell.number_format,
         "bold": bool(cell.font.b),
@@ -31,7 +31,6 @@ def _cell(cell):
 
 
 def snapshot(path):
-    """Return a JSON-serialisable description of every sheet, cell and column width."""
     wb = load_workbook(path)
     try:
         sheets = []
@@ -51,7 +50,7 @@ def load_golden(path):
 
 
 def save_golden(data, path):
-    """Write with one cell per line so the file stays readable and diffs cleanly."""
+    # one cell per line so diffs stay readable
     sheets = []
     for sheet in data["sheets"]:
         rows = ",\n".join(

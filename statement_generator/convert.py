@@ -1,8 +1,3 @@
-"""The conversion pipeline: export files in, one workbook out.
-
-Nothing here is stored anywhere except the workbook the user asked for.
-"""
-
 from pathlib import Path
 
 from statement_generator.excel import write_workbook
@@ -17,6 +12,5 @@ def default_filename(statements: list[Statement]) -> str:
 
 
 def convert_files(paths: list[str | Path], output_dir: str | Path) -> Path:
-    """Parse every file, then write one workbook into output_dir. Returns the workbook's path."""
     statements = [parse_file(path) for path in paths]
     return write_workbook(statements, Path(output_dir) / default_filename(statements))

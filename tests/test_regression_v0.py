@@ -1,6 +1,5 @@
-"""The workbook built from the samples must match the one the original (pre-restructure)
-code produced, cell for cell, including styling. The reference was captured from the
-original modules before they were replaced."""
+# Output for the samples should match what the original code produced, styling included.
+# golden/samples_v0.json was captured from the old modules before they were replaced.
 
 from conftest import GOLDEN
 from workbook_snapshot import load_golden, snapshot

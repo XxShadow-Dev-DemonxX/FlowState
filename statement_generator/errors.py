@@ -1,12 +1,10 @@
-"""Errors carrying messages that are safe and useful to show to the user."""
-
-
 class StatementError(Exception):
-    """Base class for problems the user can understand and act on."""
+    # Errors with messages that can be shown straight to the user
+    pass
 
 
 class StatementFormatError(StatementError):
-    """A file isn't in a format we recognise, or a line in it can't be read."""
+    # File isn't in a format we can read, or has a bad line
 
     def __init__(self, source_name: str, message: str, line: int | None = None):
         self.source_name = source_name

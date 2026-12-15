@@ -1,5 +1,3 @@
-"""Assemble the output workbook."""
-
 from pathlib import Path
 
 from openpyxl import Workbook

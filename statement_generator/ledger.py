@@ -1,12 +1,5 @@
-"""Balance calculations.
-
-Bank exports don't include an opening balance or per-row balances, only the
-closing (ledger) balance. We work backwards from that:
-
-    opening = closing - sum(all amounts)
-
-and then accumulate forwards to get the balance after each transaction.
-"""
+# Exports only give the closing balance, so the opening balance is worked out
+# backwards from it, then the running balance is added up from there.
 
 from decimal import Decimal
 
@@ -18,7 +11,6 @@ def opening_balance(statement: Statement) -> Decimal:
 
 
 def running_balances(statement: Statement) -> list[Decimal]:
-    """Balance after each transaction, in statement order."""
     balance = opening_balance(statement)
     balances = []
     for transaction in statement.transactions:

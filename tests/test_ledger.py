@@ -42,7 +42,7 @@ def test_sample_opening_balance(sample_paths):
 
 
 def test_amounts_that_drift_in_floating_point_are_exact():
-    # 0.1 + 0.2 != 0.3 in floats; must be exact here.
+    # 0.1 + 0.2 != 0.3 with floats
     statement = make_statement(["0.10", "0.20"], "0.30")
     assert ledger.opening_balance(statement) == Decimal("0.00")
 

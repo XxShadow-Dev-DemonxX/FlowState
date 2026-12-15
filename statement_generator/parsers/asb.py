@@ -1,17 +1,14 @@
-"""Parser for ASB Bank account CSV exports (everyday and savings accounts).
-
-Layout of an export:
-
-    Created date / time : 31 July 2025 / 14:05:51
-    Bank 12; Branch 1234; Account 0000001-50 (Everyday1)
-    From date 20250701
-    To date 20250731
-    Avail Bal : 245.67 as of 20250731
-    Ledger Balance : 245.67 as of 20250731
-    Date,Unique Id,Tran Type,Cheque Number,Payee,Memo,Amount
-
-    2025/07/01,2025070101,EFTPOS,,"CITY CARPARK WELLINGTON","EFTPOS",-12.00
-"""
+# Parser for ASB everyday/savings account CSV exports, which look like:
+#
+#   Created date / time : 31 July 2025 / 14:05:51
+#   Bank 12; Branch 1234; Account 0000001-50 (Everyday1)
+#   From date 20250701
+#   To date 20250731
+#   Avail Bal : 245.67 as of 20250731
+#   Ledger Balance : 245.67 as of 20250731
+#   Date,Unique Id,Tran Type,Cheque Number,Payee,Memo,Amount
+#
+#   2025/07/01,2025070101,EFTPOS,,"CITY CARPARK WELLINGTON","EFTPOS",-12.00
 
 import csv
 import re
@@ -32,7 +29,7 @@ _MONTHS = {name: i for i, name in enumerate(
 
 
 def looks_like_asb(first_lines: list[str]) -> bool:
-    """Cheap check used to pick a parser before parsing in full."""
+    # Quick check of the first few lines
     return any(line.startswith("Bank ") and "; Branch " in line for line in first_lines) and any(
         line.startswith("Date,Unique Id,") for line in first_lines
     )
@@ -138,7 +135,7 @@ def _parse_balance(line: str, fail, number: int) -> Decimal:
 
 
 def _parse_created(line: str) -> datetime | None:
-    """'Created date / time : 31 July 2025 / 14:05:51' -> datetime. Informational only."""
+    # e.g. 'Created date / time : 31 July 2025 / 14:05:51' - not used for anything yet
     m = re.search(r":\s*(\d{1,2}) (\w+) (\d{4}) / (\d{1,2}):(\d{2}):(\d{2})", line)
     if not m or m.group(2) not in _MONTHS:
         return None

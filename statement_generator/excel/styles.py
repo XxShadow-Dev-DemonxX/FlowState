@@ -1,5 +1,3 @@
-"""Shared spreadsheet styling."""
-
 from openpyxl.styles import Border, Font, PatternFill, Side
 
 HEADER_FONT = Font(bold=True)

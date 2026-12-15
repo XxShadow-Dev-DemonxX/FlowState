@@ -1,5 +1,3 @@
-"""Desktop window."""
-
 import glob
 import tkinter as tk
 from tkinter import messagebox

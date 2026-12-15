@@ -1,4 +1,4 @@
-"""One worksheet per statement, laid out like a printed bank statement."""
+# Sheet for a single statement, set out like a printed bank statement
 
 from datetime import date
 from decimal import Decimal
@@ -23,7 +23,7 @@ _MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
 
 
 def date_text(d: date) -> str:
-    """'01 Jul 2025' regardless of the computer's language settings."""
+    # e.g. 01 Jul 2025 - month names hardcoded so it doesn't depend on the system language
     return f"{d.day:02d} {_MONTH_ABBR[d.month - 1]} {d.year}"
 
 
@@ -32,7 +32,7 @@ def money_text(amount: Decimal) -> str:
 
 
 def statement_rows(statement: Statement) -> list[list]:
-    """Rows of the sheet below the header: an opening-balance row, then one row per transaction."""
+    # Opening balance row first, then a row per transaction
     transactions = statement.transactions
     first_date = transactions[0].date if transactions else statement.start
     rows = [[date_text(first_date), "Opening Balance", None, None,

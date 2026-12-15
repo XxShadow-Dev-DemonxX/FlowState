@@ -1,4 +1,4 @@
-"""Entry point: `python -m statement_generator`, and the script PyInstaller builds from."""
+# Entry point for `python -m statement_generator` and the exe build
 
 from statement_generator.gui.app import main
 
