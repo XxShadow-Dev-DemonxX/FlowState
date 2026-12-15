@@ -4,7 +4,7 @@ from tkinter import messagebox
 
 from statement_generator import __version__
 from statement_generator.convert import convert_files
-from statement_generator.errors import StatementError
+from statement_generator.errors import OutputExistsError, StatementError
 
 
 def generate_reports():
@@ -14,12 +14,23 @@ def generate_reports():
         return
 
     try:
-        convert_files(files, ".")
-        messagebox.showinfo("Success", "Financial statements generated successfully!")
+        try:
+            result = convert_files(files, ".")
+        except OutputExistsError as e:
+            if not messagebox.askyesno("Replace file?", f"{e}\nDo you want to replace it?"):
+                return
+            result = convert_files(files, ".", overwrite=True)
     except StatementError as e:
         messagebox.showerror("Error", str(e))
+        return
     except Exception as e:
-        messagebox.showerror("Error", f"An error occurred:\n{e}")
+        messagebox.showerror("Error", f"Something went wrong ({type(e).__name__}): {e}")
+        return
+
+    message = f"Saved {result.path.name}"
+    if result.notices:
+        message += "\n\nThings to check:\n" + "\n".join(f"- {n}" for n in result.notices)
+    messagebox.showinfo("Done", message)
 
 
 def main():

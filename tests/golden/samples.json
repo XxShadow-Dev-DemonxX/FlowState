@@ -1,0 +1,552 @@
+{"sheets": [
+  {"title": "0000001-50 (Everyday1)",
+   "column_widths": {"A": 14.0, "B": 60.0, "C": 15.0, "D": 15.0, "E": 15.0},
+   "rows": [
+   [
+    {"value": "Date", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Transaction Description", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Debit/Cheque", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Credit/Deposit", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Opening Balance", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 386.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CITY CARPARK WELLINGTON\nEFTPOS", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 12, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 374.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-02T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM PAYMATE JOHNSON", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 150, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 524.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-05T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "PIZZAHUT WELLINGTON\nDinner", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 24.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 499.92, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-08T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "BOOKWORLD AUCKLAND\nBooks", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 35.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 464.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-10T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "POWERCO BILL\nElectricity", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 80, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 384.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-12T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM STUDYPINK\nLC PAYMENT REF:204689", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 120, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 264.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-15T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CAFE DELIGHT HAMILTON\nCoffee", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 15.75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 248.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-18T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM ALICE WONG\nGift", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 60, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 308.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-21T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "EXORTS CAR PARK AUCKLAND\nEFTPOS", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 18, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 290.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-25T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "MEGAMART AUCKLAND\nGroceries", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 55.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 235.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-28T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "MOBILE RECHARGE\nEFTPOS", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 20, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 215.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-30T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM SPARK NZ\nRefund", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 30, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 245.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-31T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Closing Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 380.75, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 240, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 245.67, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ]
+  ]},
+  {"title": "0000002-51 (Everyday2)",
+   "column_widths": {"A": 14.0, "B": 60.0, "C": 15.0, "D": 15.0, "E": 15.0},
+   "rows": [
+   [
+    {"value": "Date", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Transaction Description", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Debit/Cheque", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Credit/Deposit", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Opening Balance", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 463.1, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-02T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "SUNNY SUPERMARKET WELLINGTON\nGroceries", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 65.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 397.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-03T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CITY CINEMA AUCKLAND\nMovies", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 24, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 373.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-06T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM PAYMATE KIM", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 200, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 573.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-10T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "GREENLINE CAFE HAMILTON\nLunch", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 18.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 555.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-12T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "WATERCO BILL\nWater", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 45.6, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 509.6, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-15T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "PETSHOP BOUTIQUE\nPet Food", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 35.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 474.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-18T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM ALICE WONG\nGift", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 100, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 574.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-20T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "TRAIN TICKET WELLINGTON\nEFTPOS", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 30, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 544.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-22T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "STATIONERY HOUSE\nPens", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 15, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 529.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-25T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "HARDWARE MART\nSupplies", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 487.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-28T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "BAKERY DELIGHT\nBread", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 9.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 477.8, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-30T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM SPARK NZ\nRefund", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 512.8, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-31T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Closing Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 285.3, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 335, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 512.8, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ]
+  ]},
+  {"title": "0000003-52 (Everyday3)",
+   "column_widths": {"A": 14.0, "B": 60.0, "C": 15.0, "D": 15.0, "E": 15.0},
+   "rows": [
+   [
+    {"value": "Date", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Transaction Description", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Debit/Cheque", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Credit/Deposit", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Opening Balance", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 563.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CITY PARKING AUCKLAND\nEFTPOS", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 12, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 551.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-02T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "MEGAMART SUPERMARKET\nGroceries", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 476.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-03T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "BOOKSHOP CENTRAL\nBooks", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 22.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 454.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-04T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM JOHN DOE\nPayment", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 150, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 604.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-05T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "GAS STATION PETROL\nFuel", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 60, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 544.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-06T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CAF\u00c9 CORNER\nBreakfast", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 18, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 526.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-08T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM SARAH GREEN\nGift", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 80, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 606.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-09T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "SPORTS SHOP\nShoes", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 55.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 551.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-10T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "ELECTRICITY BILL\nPower", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 100, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 451.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-11T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "BOUTIQUE CLOTHING\nJacket", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 120, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 331.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-13T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "PIZZA PALACE\nDinner", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 40, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 291.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-15T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM COMPANY X\nSalary", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 400, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 691.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-17T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CAR REPAIR SHOP\nMaintenance", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 90, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 601.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-20T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "MOBILE STORE\nPhone Case", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 15.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 585.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-21T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "FLORIST SHOP\nGift", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 560.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-22T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "TRAIN TICKET\nEFTPOS", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 30, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 530.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-23T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM JANE SMITH\nPayment", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 120, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 650.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-24T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "BAKERY DELIGHT\nPastries", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 12.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 638.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-25T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "STATIONERY HOUSE\nNotebooks", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 18.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 620, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-27T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CINEMA CITY\nMovies", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 26, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 594, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-28T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "MUSEUM ENTRY\nTickets", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 14, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 580, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-29T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM TIM BROWN\nReimbursement", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 50, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 630, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-30T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "SMALL CAFE\nCoffee", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 9.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 620.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-31T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Closing Balance", "type": "s", "number_format": "General", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 743.4, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 800, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 620.5, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ]
+  ]},
+  {"title": "0000004-53 (Everyday4)",
+   "column_widths": {"A": 14.0, "B": 60.0, "C": 15.0, "D": 15.0, "E": 15.0},
+   "rows": [
+   [
+    {"value": "Date", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Transaction Description", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Debit/Cheque", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Credit/Deposit", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Opening Balance", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 260.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "SUNNY SUPERMARKET\nGroceries", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 54.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 206.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-02T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CITY TRANSPORT AUCKLAND\nBus Ticket", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 12, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 194.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-03T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM ALAN KIRK\nGift", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 269.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-04T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "PIZZA PLANET\nDinner", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 28.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 240.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-06T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "FUEL STOP\nPetrol", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 45, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 195.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-07T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM LISA CHEN\nPayment", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 120, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 315.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-09T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CAFE MORNING BREW\nBreakfast", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 16.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 299.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-10T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "INTERNET PROVIDER\nMonthly Bill", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 65, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 234.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-12T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "MARKET DELI\nSnacks", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 18.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 215.75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-14T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "BOOKSHOP EXPRESS\nBooks", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 22.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 193.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-15T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM PAYROLL LTD\nSalary", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 300, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 493.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-18T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "HARDWARE MART\nTools", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 50, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 443.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-21T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "CITY PARKING WELLINGTON\nParking", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 10, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 433.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-24T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "FLOWER BOUTIQUE\nGift", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 408.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-26T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "SPORTS ARENA\nTicket", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 373.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-28T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "ICE CREAM PALACE\nDessert", "type": "s", "number_format": "General", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 8.1, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 365.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-30T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "D/C FROM REFUND DEPT\nReimbursement", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": null, "type": null, "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 45, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 410.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-31T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Closing Balance", "type": "s", "number_format": "General", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": true},
+    {"value": 390, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 540, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 410.25, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ]
+  ]}
+ ],
+ "filename": "01 Jul 2025 to 31 Jul 2025 Financial Statement.xlsx"
+}

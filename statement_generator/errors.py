@@ -11,3 +11,9 @@ class StatementFormatError(StatementError):
         self.line = line
         where = f"{source_name}, line {line}" if line else source_name
         super().__init__(f"{where}: {message}")
+
+
+class OutputExistsError(StatementError):
+    def __init__(self, path):
+        self.path = path
+        super().__init__(f"\"{path.name}\" already exists.")

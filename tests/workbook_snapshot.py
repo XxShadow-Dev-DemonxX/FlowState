@@ -64,4 +64,5 @@ def save_golden(data, path):
     extras = "".join(f",\n {json.dumps(k)}: {json.dumps(v)}" for k, v in data.items() if k != "sheets")
     text = '{"sheets": [\n' + ",\n".join(sheets) + "\n ]" + extras + "\n}\n"
     assert json.loads(text) == data
+    Path(path).parent.mkdir(exist_ok=True)
     Path(path).write_text(text, encoding="utf-8")
