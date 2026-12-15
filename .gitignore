@@ -1,12 +1,28 @@
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
+.hypothesis/
+
+# Virtual environments
 .venv/
 env/
 venv/
+
+# Build output
+build/
+dist/
+*.exe
+
+# Editors / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Real bank statements and generated workbooks - never commit
 data/
+*.xlsx
+!samples/*.xlsx
