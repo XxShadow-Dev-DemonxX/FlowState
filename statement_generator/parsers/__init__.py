@@ -19,6 +19,8 @@ def parse_file(path: str | Path) -> Statement:
             text = f.read()
     except UnicodeDecodeError:
         raise StatementFormatError(path.name, "this isn't a text/CSV file.") from None
+    except OSError as e:
+        raise StatementFormatError(path.name, f"couldn't open the file ({e.strerror or e}).") from None
 
     first_lines = text.splitlines()[:20]
     for detect, parse in _PARSERS:

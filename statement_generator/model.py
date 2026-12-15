@@ -43,7 +43,7 @@ class Transaction:
 
 @dataclass(frozen=True)
 class Statement:
-    # A single export file, covering one account over a set period
+    # One account over a set period - usually a single export file, or several merged together
     account: Account
     start: date
     end: date
@@ -52,3 +52,14 @@ class Statement:
     available_balance: Decimal | None = None
     created: datetime | None = None
     source_name: str = ""  # file name only, for messages
+    balance_date: date | None = None  # date the closing balance is "as of", if the export says
+
+
+@dataclass(frozen=True)
+class Notice:
+    # Something the user should know about, but that doesn't stop the export
+    source: str
+    message: str
+
+    def __str__(self) -> str:
+        return f"{self.source}: {self.message}"

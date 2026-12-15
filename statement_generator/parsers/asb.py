@@ -11,6 +11,7 @@
 #   2025/07/01,2025070101,EFTPOS,,"CITY CARPARK WELLINGTON","EFTPOS",-12.00
 
 import csv
+import io
 import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
@@ -22,7 +23,7 @@ BANK_NAME = "ASB"
 TABLE_HEADER = ["Date", "Unique Id", "Tran Type", "Cheque Number", "Payee", "Memo", "Amount"]
 
 _ACCOUNT_LINE = re.compile(r"^Bank\s+(\d+);\s*Branch\s+(\d+);\s*Account\s+(\S+)(?:\s+\((.*)\))?\s*$")
-_BALANCE_LINE = re.compile(r"^[^:]*:\s*(-?[\d,]+(?:\.\d+)?)")
+_BALANCE_LINE = re.compile(r"^[^:]*:\s*(-?[\d,]+(?:\.\d+)?)(?:\s+as of\s+(\d{8}))?")
 _MONTHS = {name: i for i, name in enumerate(
     ["January", "February", "March", "April", "May", "June", "July",
      "August", "September", "October", "November", "December"], start=1)}
@@ -53,8 +54,9 @@ def parse_text(text: str, source_name: str = "statement") -> Statement:
         account=meta["account"],
         start=meta["start"],
         end=meta["end"],
-        closing_balance=meta["ledger"],
-        available_balance=meta.get("available"),
+        closing_balance=meta["ledger"][0],
+        balance_date=meta["ledger"][1],
+        available_balance=meta["available"][0] if "available" in meta else None,
         created=meta.get("created"),
         transactions=tuple(transactions),
         source_name=source_name,
@@ -90,14 +92,17 @@ def _parse_metadata(header_lines: list[str], fail) -> dict:
 
 
 def _parse_transactions(lines: list[str], header_index: int, fail) -> list[Transaction]:
-    rows = csv.reader(lines[header_index:])
+    # Rejoined so the csv reader sees line breaks inside quoted fields
+    rows = csv.reader(io.StringIO("\n".join(lines[header_index:])))
     header = next(rows)
     if [h.strip() for h in header] != TABLE_HEADER:
         fail("the transaction table has unexpected columns.", header_index + 1)
 
     transactions = []
-    for offset, row in enumerate(rows, start=1):
-        number = header_index + 1 + offset
+    previous_end = rows.line_num
+    for row in rows:
+        number = header_index + previous_end + 1  # line the row starts on
+        previous_end = rows.line_num
         if not any(cell.strip() for cell in row):
             continue
         if len(row) != len(TABLE_HEADER):
@@ -127,11 +132,13 @@ def _parse_compact_date(text: str, fail, line: int) -> date:
         fail(f"'{text}' isn't a valid date.", line)
 
 
-def _parse_balance(line: str, fail, number: int) -> Decimal:
+def _parse_balance(line: str, fail, number: int) -> tuple[Decimal, date | None]:
+    # e.g. 'Ledger Balance : 245.67 as of 20250731'
     m = _BALANCE_LINE.match(line)
     if not m:
         fail("couldn't read the balance.", number)
-    return Decimal(m.group(1).replace(",", ""))
+    as_of = _parse_compact_date(m.group(2), fail, number) if m.group(2) else None
+    return Decimal(m.group(1).replace(",", "")), as_of
 
 
 def _parse_created(line: str) -> datetime | None:

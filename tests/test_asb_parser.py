@@ -120,3 +120,71 @@ def test_bad_rows_report_line_number(row, problem):
         parse("\n" + row + "\n")
     assert error.value.line == 9
     assert "test.csv, line 9" in str(error.value)
+
+
+def test_balance_as_of_date(sample_paths):
+    assert parse_file(sample_paths[0]).balance_date == date(2025, 7, 31)
+
+
+def test_balance_without_as_of_date():
+    header = HEADER.replace(" as of 20250731", "")
+    statement = parse("", header)
+    assert statement.closing_balance == Decimal("245.67")
+    assert statement.balance_date is None
+
+
+def test_thousands_separators_and_negative_balance():
+    header = HEADER.replace("Ledger Balance : 245.67", "Ledger Balance : -1,234.50")
+    statement = parse('2025/07/05,1,EFTPOS,,"X","","-1,000.00"\n', header)
+    assert statement.closing_balance == Decimal("-1234.50")
+    assert statement.transactions[0].amount == Decimal("-1000.00")
+
+
+def test_windows_line_endings(tmp_path):
+    path = tmp_path / "crlf.csv"
+    path.write_bytes((HEADER + '\n2025/07/05,1,EFTPOS,,"X","",-1.00\n').replace("\n", "\r\n").encode("utf-8"))
+    statement = parse_file(path)
+    assert statement.transactions[0].payee == "X"
+    assert statement.balance_date == date(2025, 7, 31)
+
+
+def test_unicode_payee():
+    statement = parse('2025/07/05,1,EFTPOS,,"KĀPITI CAFÉ","Tēnā koe",-1.00\n')
+    assert statement.transactions[0].description == "KĀPITI CAFÉ\nTēnā koe"
+
+
+def test_newline_inside_quoted_memo():
+    statement = parse('2025/07/05,1,EFTPOS,,"X","line one\nline two",-1.00\n2025/07/06,2,EFTPOS,,"Y","",-2.00\n')
+    assert [t.memo for t in statement.transactions] == ["line one\nline two", ""]
+
+
+def test_whitespace_around_values():
+    statement = parse('2025/07/05, 1 ,EFTPOS,," X "," memo ", -1.00 \n')
+    t = statement.transactions[0]
+    assert (t.bank_id, t.payee, t.memo, t.amount) == ("1", "X", "memo", Decimal("-1.00"))
+
+
+def test_zero_amount():
+    assert parse('2025/07/05,1,EFTPOS,,"X","",0.00\n').transactions[0].amount == 0
+
+
+def test_unexpected_columns():
+    header = HEADER.replace("Payee,Memo,Amount", "Payee,Memo,Amount,Extra")
+    with pytest.raises(StatementFormatError, match="unexpected columns"):
+        parse("", header)
+
+
+def test_account_line_unreadable():
+    header = HEADER.replace("Bank 12; Branch 1234; Account 0000001-50 (Everyday1)", "Bank something else")
+    with pytest.raises(StatementFormatError, match="couldn't read the account details"):
+        parse("", header)
+
+
+def test_savings_account_nickname_with_spaces():
+    header = HEADER.replace("(Everyday1)", "(Savings Plus)")
+    assert parse("", header).account.label == "0000001-50 (Savings Plus)"
+
+
+def test_created_with_unknown_month_is_ignored():
+    header = HEADER.replace("31 July 2025", "31 Juli 2025")
+    assert parse("", header).created is None
