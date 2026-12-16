@@ -44,6 +44,13 @@ def test_range_covers_every_account_and_stray_transactions():
     assert summary.overall_range([a, b]) == (date(2025, 6, 28), date(2025, 8, 15))
 
 
+def test_range_when_to_date_is_before_from_date():
+    s = statement([], closing=5, start=date(2025, 7, 31), end=date(2025, 7, 1))
+    assert summary.overall_range([s]) == (date(2025, 7, 1), date(2025, 7, 31))
+    assert summary.periods([s])
+    assert summary.daily_balances([s])[-1] == (date(2025, 7, 31), [5])
+
+
 def test_weeks_start_on_monday_and_include_quiet_weeks():
     # 1 Jul 2025 is a Tuesday
     s = statement([tx(1, 100), tx(1, -30), tx(20, -5)], closing=0)

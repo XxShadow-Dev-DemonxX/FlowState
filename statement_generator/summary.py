@@ -49,9 +49,10 @@ def combined_totals(totals: list[Totals]) -> Totals:
 
 
 def date_range(statement: Statement) -> tuple[date, date]:
-    # The period, stretched to cover any transactions dated outside it
-    dates = [t.date for t in statement.transactions]
-    return min([statement.start, *dates]), max([statement.end, *dates])
+    # The period, stretched to cover any transactions dated outside it. Dates are taken in any
+    # order, so a file with the To date before the From date still has a range
+    dates = [statement.start, statement.end, *(t.date for t in statement.transactions)]
+    return min(dates), max(dates)
 
 
 def overall_range(statements: list[Statement]) -> tuple[date, date]:

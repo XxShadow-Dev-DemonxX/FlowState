@@ -181,3 +181,11 @@ def test_account_named_summary_gets_its_own_sheet(tmp_path):
     clash = Account("ASB", "12", "1234", "Summary", "")
     wb = written(tmp_path, statement([], closing=1, account=clash))
     assert wb.sheetnames == ["Summary", "Summary (2)", "Daily Balances"]
+
+
+def test_charts_have_data_when_to_date_is_before_from_date(tmp_path):
+    wb = written(tmp_path, statement([], closing=5, start=date(2025, 7, 31), end=date(2025, 7, 1)))
+    bar, line = wb["Summary"]._charts
+    assert line.series[0].val.numRef.f == "'Daily Balances'!$B$2:$B$32"
+    first, last = bar.series[0].cat.strRef.f.split("!")[1].split(":")
+    assert int(first.split("$")[-1]) <= int(last.split("$")[-1])
