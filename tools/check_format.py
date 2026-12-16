@@ -3,6 +3,7 @@
 #
 #   python tools/check_format.py path/to/export.csv [more files...]
 
+import codecs
 import csv
 import io
 import re
@@ -28,7 +29,8 @@ def describe_amount(text):
 def check(path):
     raw = path.read_bytes()
     print(f"== {path.name}")
-    print(f"size: {len(raw)} bytes, BOM: {'yes' if raw.startswith(b'\xef\xbb\xbf') else 'no'}")
+    bom = "yes" if raw.startswith(codecs.BOM_UTF8) else "no"
+    print(f"size: {len(raw)} bytes, BOM: {bom}")
     crlf, lf = raw.count(b"\r\n"), raw.count(b"\n") - raw.count(b"\r\n")
     print(f"line endings: {'CRLF' if crlf and not lf else 'LF' if lf and not crlf else f'mixed ({crlf} CRLF, {lf} LF)'}")
 
@@ -46,10 +48,12 @@ def check(path):
         shown = describe_amount(line) if "Bal" in label else describe_text(line)
         print(f"  {label!r:28} -> {shown}")
 
-    as_of = re.findall(r"as of (\d{8})", text[:2000])
+    # Each balance separately - only the ledger balance needs to match the To date
     to_date = re.search(r"^To date (\d{8})", text, re.M)
-    if as_of and to_date:
-        print(f"balance 'as of' dates equal To date: {all(d == to_date.group(1) for d in as_of)}")
+    for label in ("Avail Bal", "Ledger Balance"):
+        as_of = re.search(rf"^{label}\b.* as of (\d{{8}})", text, re.M)
+        if as_of and to_date:
+            print(f"{label} 'as of' date equals To date: {as_of.group(1) == to_date.group(1)}")
 
     if header_at is None:
         print("table: no line starting with 'Date,' found")
