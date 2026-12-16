@@ -188,3 +188,25 @@ def test_savings_account_nickname_with_spaces():
 def test_created_with_unknown_month_is_ignored():
     header = HEADER.replace("31 July 2025", "31 Juli 2025")
     assert parse("", header).created is None
+
+
+def test_created_with_impossible_date_is_ignored():
+    header = HEADER.replace("31 July 2025", "31 February 2025")
+    assert parse("", header).created is None
+
+
+def test_no_transaction_table():
+    with pytest.raises(StatementFormatError, match="no transaction table header"):
+        parse("", HEADER.replace("Date,Unique Id,Tran Type,Cheque Number,Payee,Memo,Amount\n", ""))
+
+
+def test_invalid_period_date_reports_line():
+    with pytest.raises(StatementFormatError, match="'20251340' isn't a valid date") as error:
+        parse("", HEADER.replace("From date 20250701", "From date 20251340"))
+    assert error.value.line == 3
+
+
+def test_unreadable_balance():
+    with pytest.raises(StatementFormatError, match="couldn't read the balance") as error:
+        parse("", HEADER.replace("Ledger Balance : 245.67", "Ledger Balance : n/a"))
+    assert error.value.line == 6

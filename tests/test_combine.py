@@ -127,6 +127,14 @@ def test_closing_balances_that_dont_line_up_are_reported():
         "july.csv: closing balance $999.00 doesn't match the other statements ($95.00) - a statement may be missing."]
 
 
+def test_balance_not_as_of_end_date_is_not_reconciled():
+    # That file's own balance isn't for its end date, so it can't be compared (checks.py warns instead)
+    july, august = july_and_august()
+    early_july = statement(july.transactions, closing=999, source="july.csv", balance_date=date(2025, 7, 20))
+    _, notices = combine([early_july, august])
+    assert notices == []
+
+
 def test_missing_statement_shows_up_as_mismatch():
     july, august = july_and_august()
     october = statement([tx(date(2025, 10, 2), -5, bank_id="z")], closing=60,
