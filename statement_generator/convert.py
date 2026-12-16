@@ -1,15 +1,13 @@
 from dataclasses import dataclass
-from datetime import date
 from pathlib import Path
 
 from statement_generator.checks import check_statement
 from statement_generator.combine import combine
+from statement_generator.dates import date_text
 from statement_generator.errors import OutputExistsError, StatementError
 from statement_generator.excel import write_workbook
 from statement_generator.model import Notice, Statement
 from statement_generator.parsers import parse_file
-
-_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 @dataclass
@@ -17,11 +15,6 @@ class Result:
     path: Path
     statements: list[Statement]
     notices: list[Notice]
-
-
-def date_text(d: date) -> str:
-    # e.g. 01 Jul 2025 - month names hardcoded so it doesn't depend on the system language
-    return f"{d.day:02d} {_MONTHS[d.month - 1]} {d.year}"
 
 
 def default_filename(statements: list[Statement]) -> str:
