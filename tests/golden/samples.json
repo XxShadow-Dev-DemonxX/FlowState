@@ -1,4 +1,432 @@
 {"sheets": [
+  {"title": "Summary",
+   "column_widths": {"A": 30.0, "B": 16.0, "C": 16.0, "D": 16.0, "E": 16.0, "F": 16.0},
+   "rows": [
+   [
+    {"value": "Summary", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "01 Jul 2025 to 31 Jul 2025", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "Account", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Opening Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Money In", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Money Out", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Net", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Closing Balance", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": "0000001-50 (Everyday1)", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 386.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 240, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 380.75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": -140.75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 245.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": "0000002-51 (Everyday2)", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 463.1, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 335, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 285.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 49.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 512.8, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": "0000003-52 (Everyday3)", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 563.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 800, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 743.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 56.6, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 620.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": "0000004-53 (Everyday4)", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 260.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 540, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 390, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 150, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 410.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": "All accounts", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 1673.67, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 1915, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 1799.45, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 115.55, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 1789.22, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": "Money moved between your own accounts counts as both money in and money out in the All accounts row and the charts.", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "Week Starting", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Money In", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Money Out", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "Net", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "30 Jun", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 575, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 453.1, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 121.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "07 Jul", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 200, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 714.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": -514.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "14 Jul", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 860, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 258.95, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 601.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "21 Jul", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 120, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 312, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": -192, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": "28 Jul", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 160, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 61.1, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": 98.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ]
+  ]},
   {"title": "0000001-50 (Everyday1)",
    "column_widths": {"A": 14.0, "B": 60.0, "C": 15.0, "D": 15.0, "E": 15.0},
    "rows": [
@@ -545,6 +973,234 @@
     {"value": 390, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
     {"value": 540, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false},
     {"value": 410.25, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": "00DDDDDD", "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ]
+  ]},
+  {"title": "Daily Balances",
+   "column_widths": {"A": 14.0, "B": 24.0, "C": 24.0, "D": 24.0, "E": 24.0},
+   "rows": [
+   [
+    {"value": "Date", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "0000001-50 (Everyday1)", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "0000002-51 (Everyday2)", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "0000003-52 (Everyday3)", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false},
+    {"value": "0000004-53 (Everyday4)", "type": "s", "number_format": "General", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-01T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 374.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 463.1, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 551.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 206.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-02T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 524.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 397.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 476.9, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 194.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-03T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 524.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 373.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 454.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 269.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-04T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 524.42, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 373.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 604.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 240.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-05T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 499.92, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 373.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 544.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 240.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-06T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 499.92, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 573.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 526.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 195.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-07T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 499.92, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 573.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 526.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 315.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-08T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 464.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 573.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 606.4, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 315.55, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-09T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 464.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 573.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 551.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 299.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-10T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 384.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 555.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 451.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 234.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-11T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 384.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 555.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 331.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 234.05, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-12T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 264.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 509.6, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 331.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 215.75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-13T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 264.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 509.6, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 291.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 215.75, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-14T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 264.72, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 509.6, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 291.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 193.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-15T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 248.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 474.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 691.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 493.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-16T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 248.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 474.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 691.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 493.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-17T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 248.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 474.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 601.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 493.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-18T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 308.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 574.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 601.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 443.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-19T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 308.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 574.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 601.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 443.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-20T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 308.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 544.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 585.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 443.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-21T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 290.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 544.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 560.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 433.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-22T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 290.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 529.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 530.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 433.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-23T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 290.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 529.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 650.7, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 433.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-24T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 290.97, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 529.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 638.2, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 408.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-25T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 235.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 487.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 620, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 408.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-26T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 235.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 487.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 620, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 373.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-27T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 235.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 487.3, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 594, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 373.35, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-28T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 215.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 477.8, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 580, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 365.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-29T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 215.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 477.8, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 630, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 365.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-30T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 245.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 512.8, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 620.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 410.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
+   ],
+   [
+    {"value": {"date": "2025-07-31T00:00:00"}, "type": "d", "number_format": "dd mmm yyyy", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 245.67, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 512.8, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 620.5, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": 410.25, "type": "n", "number_format": "$#,##0.00", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false}
    ]
   ]}
  ],

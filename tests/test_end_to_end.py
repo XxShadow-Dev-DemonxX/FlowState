@@ -27,7 +27,7 @@ def test_any_export_converts_and_balances(tmp_path_factory, rows, closing, newes
     path.write_text(asb_csv(txs, f"{closing:.2f}", newline=newline), encoding="utf-8", newline="")
     result = convert_files([path], folder)
 
-    ws = load_workbook(result.path).active
+    ws = load_workbook(result.path).worksheets[1]
     body = [[c.value for c in row] for row in ws.iter_rows(min_row=2)]
     assert len(body) == len(rows) + 2
     opening, closing_row = body[0][4], body[-1]

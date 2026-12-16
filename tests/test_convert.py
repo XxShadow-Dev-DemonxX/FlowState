@@ -41,7 +41,7 @@ def test_filename_covers_all_periods(tmp_path, out):
 
 def test_months_merge_into_one_sheet(tmp_path, out):
     result = convert_files([august(tmp_path), july(tmp_path)], out)
-    ws = load_workbook(result.path).active
+    ws = load_workbook(result.path).worksheets[1]
     values = [[c.value for c in row] for row in ws.iter_rows(min_row=2)]
     assert [r[1] for r in values] == ["Opening Balance", "A", "B\nx", "C", "Closing Balance"]
     assert [r[4] for r in values] == [100, 90, 95, 75, 75]
@@ -50,7 +50,7 @@ def test_months_merge_into_one_sheet(tmp_path, out):
 def test_samples_convert_without_notices(sample_paths, out):
     result = convert_files(sample_paths, out)
     assert result.notices == []
-    assert len(load_workbook(result.path).sheetnames) == 4
+    assert len(load_workbook(result.path).sheetnames) == 4 + 2  # plus Summary and Daily Balances
 
 
 def test_existing_file_is_not_overwritten_without_asking(tmp_path, out):
