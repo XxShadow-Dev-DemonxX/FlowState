@@ -5,6 +5,8 @@ __pycache__/
 *.pyd
 .pytest_cache/
 .hypothesis/
+.coverage
+.ruff_cache/
 
 # Virtual environments
 .venv/
