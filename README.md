@@ -42,26 +42,30 @@ transaction you moved. It never has amounts, and **Forget them** at the bottom o
 
 ## How to run
 
-You'll need Windows, Git and Python 3.11 or newer (developed and tested on Python 3.14). The window uses Microsoft's WebView2,
-which most Windows 10 and 11 computers already have. The app tells you if it's missing.
+Download `Flowstate.exe` from the [latest release](https://github.com/XxShadow-Dev-DemonxX/flowstate/releases/latest) and open it.
+There's nothing to install. It isn't code-signed, so Windows may show an "unknown publisher" warning the first time: click
+**More info**, then **Run anyway**.
+
+It needs Windows 10 or 11 and Microsoft's WebView2, which most computers already have. The app tells you if it's missing.
+
+Then:
+
+1. In ASB internet banking, open your desired account, pick the dates, apply filters, then download and export as **CSV - Generic (Opening/Closing + Running)**. If there's more than one CSV option, choose the one that includes balances: the file has a `Balance` column and starts with an
+   `Opening Balance` row. The CSV without balances works too, but its balances can be wrong if your dates end before today.
+2. Drop your CSV file(s) onto the window, or click **Browse**. To try it out first, use the made-up statements in `samples/`.
+3. Pick categories for the payees it asks about. **Save as Excel** and **Save diagram** are there if you want to keep a copy.
+
+### Running from source
+
+You'll need Git and Python 3.11 or newer (developed and tested on Python 3.14).
 
 ```powershell
 git clone https://github.com/XxShadow-Dev-DemonxX/flowstate.git
 cd flowstate
 python -m venv .venv
 .venv\Scripts\python -m pip install --require-hashes -r requirements.txt
+.venv\Scripts\python -m flowstate
 ```
-
-Then:
-
-1. In ASB internet banking, open your desired account, pick the dates, apply filters, then download and export as **CSV - Generic (Opening/Closing + Running)**. If there's more than one CSV option, choose the one that includes balances: the file has a `Balance` column and starts with an
-   `Opening Balance` row. The CSV without balances works too, but its balances can be wrong if your dates end before today.
-2. Start the app from the project folder:
-   ```powershell
-   .venv\Scripts\python -m flowstate
-   ```
-3. Drop your CSV file(s) onto the window, or click **Browse**. To try it out first, use the made-up statements in `samples/`.
-4. Pick categories for the payees it asks about. **Save as Excel** and **Save diagram** are there if you want to keep a copy.
 
 ### Building the .exe yourself
 
@@ -71,7 +75,6 @@ Then:
 ```
 
 This makes `dist\Flowstate.exe`, a single file (about 14 MB) that runs without Python installed.
-It isn't code-signed, so Windows SmartScreen may show an "unknown publisher" warning the first time.
 
 ### Checking your own export files
 
@@ -93,14 +96,13 @@ different days. The app tells you when that happens.
 accounts, the transfer still counts as money in or out.
 - With the older CSV that has no `Balance` column, balances are worked out backwards from the one balance in the file. The
 app warns you if that balance is for a different day.
-- There's no download of the `.exe` yet. For now you run it from source or build it yourself (see above).
 - Windows only.
 
 ## Plans
 
 Next:
 
-- A ready-made `.exe` to download from the GitHub Releases page, plus a sample workbook to look at.
+- Small improvements to the window.
 
 Later:
 
