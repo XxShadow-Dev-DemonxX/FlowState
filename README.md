@@ -5,7 +5,7 @@ _README last updated: 19 December 2026 (version 3.0.0)_
 A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
 Built with privacy first - everything happens on your own computer.
 
-I built this tool to help me solve a mystery. My money just seemed to keep disappearing, it was the strangest thing! In all seriousness, I just prefer a visual to better understand things. This tool is made to visualise where my money comes and goes, by reading straight from transaction statements. SPOILER: It's mostly food...
+I built this tool to solve a personal mystery. Every week I’d try to save money, and every week my bank balance would vanish anyway! I was being robbed... but I was also the culprit. I mean, with food, bills, subscriptions, jumbling up in my head, it was hard to see where everything was going. I’ve always been a visual learner, so I built Flowstate to turn raw bank statements into a clear picture of where my money actually comes and goes. (Spoiler: it's mostly food...)
 
 ## What the tool does
 
