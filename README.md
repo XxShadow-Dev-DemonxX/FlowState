@@ -1,6 +1,6 @@
 # Financial Statement Generator
 
-_README last updated: 16 December 2026 (version 0.4.0)_
+_README last updated: 19 December 2026 (version 0.5.0)_
 
 Turns ASB bank account CSV exports into a custom Excel workbook. Currently formatted like a printed bank statement, with charts and summary of income/outcome.
 I often find it difficult to track my financials. This tool is made to visualise where my money comes and goes, by reading straight from transaction statements. SPOILER: It's mostly food...
@@ -43,7 +43,9 @@ python -m venv .venv
 
 Then:
 
-1. Export your account's transactions from ASB internet banking as a **CSV** file.
+1. In ASB internet banking, open **Search and Export**, pick the account and dates, and export as **CSV**. If there's
+   more than one CSV option, choose the one that includes balances: the file has a `Balance` column and starts with an
+   `Opening Balance` row. The CSV without balances works too, but its balances can be wrong if your dates end before today.
 2. Make a folder called `data` in the project folder and put your CSV file(s) in it.
    (To try out some samples, copy the sample statements from `samples/` into `data/` instead.)
 3. Start the app from the project folder and click **Generate**:
@@ -79,16 +81,19 @@ printing any amounts, names or account numbers, so its output is safe to share w
   Everyday accounts have been checked against a real export, savings accounts haven't been tested yet.
 - The window is basic for now: it reads every CSV in `data/` and saves to the folder you run it from. There's no file
   picker or drag & drop yet.
-- In the "All accounts" totals and the charts, money moved between your own accounts counts as both money in and money out. 
-- Balances are worked out backwards from the closing balance in the export, so they're only as right as that figure.
+- Money moved between accounts you've loaded is left out of the "All accounts" totals. If you only load one of the
+  accounts, the transfer still counts as money in or out.
+- With the older CSV that has no `Balance` column, balances are worked out backwards from the one balance in the file. The
+  app warns you if that balance is for a different day.
 - There's no download of the `.exe` yet. For now you run it from source or build it yourself (see above).
 - Only tested on Windows.
 
 ## Plans
 
 Next:
-- A new window: add files with a file picker or drag & drop, see what was found in each file before exporting, choose
-  where to save, open the result when it's done, and optionally move the source CSVs to the Recycle Bin afterwards.
+- A new window that shows your money: drag & drop your files, then see a flow diagram of where it came from and went, for
+  each account or all of them together. Exporting to Excel becomes optional.
+- Sorting transactions into categories that you can correct.
 - A ready-made `.exe` to download from the GitHub Releases page, plus a sample workbook to look at.
 
 Later:
@@ -99,7 +104,7 @@ Later:
 
 ## History
 
-**17 December 2026:** README rewritten for version 0.4.0. Since the first version the tool has been restructured and
+**16 December 2026:** README rewritten for version 0.4.0. Since the first version the tool has been restructured and
 tested, gained merging of multiple statements, error checking and the Summary sheet with charts, and is heading
 towards a general personal finance tool.
 
