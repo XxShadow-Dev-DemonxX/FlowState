@@ -4,9 +4,9 @@ import pytest
 from conftest import asb_csv
 from openpyxl import load_workbook
 
-from statement_generator.convert import convert_files, default_filename
-from statement_generator.errors import OutputExistsError, StatementError, StatementFormatError
-from statement_generator.excel import workbook
+from flowstate.convert import convert_files, default_filename
+from flowstate.errors import OutputExistsError, StatementError, StatementFormatError
+from flowstate.excel import workbook
 
 
 def write(tmp_path, name, text):

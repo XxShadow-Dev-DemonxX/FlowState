@@ -5,9 +5,9 @@ from conftest import ACCOUNT, statement, tx
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from statement_generator import ledger
-from statement_generator.combine import combine, in_date_order
-from statement_generator.model import Account
+from flowstate import ledger
+from flowstate.combine import combine, in_date_order
+from flowstate.model import Account
 
 OTHER = Account("ASB", "12", "1234", "0000002-51", "Savings")
 

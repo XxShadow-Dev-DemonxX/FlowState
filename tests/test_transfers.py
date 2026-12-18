@@ -3,10 +3,10 @@ from decimal import Decimal
 from conftest import ACCOUNT, statement, tx
 from openpyxl import load_workbook
 
-from statement_generator import ledger, summary
-from statement_generator.excel import write_workbook
-from statement_generator.model import Account
-from statement_generator.transfers import leave_out, own_transfers
+from flowstate import ledger, summary
+from flowstate.excel import write_workbook
+from flowstate.model import Account
+from flowstate.transfers import leave_out, own_transfers
 
 SAVINGS = Account("ASB", "12", "1234", "0000001-00", "Savings")
 TO_SAVINGS, FROM_EVERYDAY = "TO 12-1234- 0000001-00", "EX 12-1234- 0000001-50"

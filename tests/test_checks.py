@@ -2,7 +2,7 @@ from datetime import date
 
 from conftest import statement, tx
 
-from statement_generator.checks import check_statement
+from flowstate.checks import check_statement
 
 
 def messages(s):

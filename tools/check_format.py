@@ -104,7 +104,7 @@ def check(path):
           f"memos empty: {sum(not v for v in values('Memo'))}, payees empty: {sum(not v for v in values('Payee'))}")
 
     try:
-        from statement_generator.parsers import parse_file
+        from flowstate.parsers import parse_file
         parse_file(path)
         print("parser: OK")
     except Exception as e:  # report where, not what - the message can contain values from the file

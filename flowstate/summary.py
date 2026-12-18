@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 
-from statement_generator import ledger
-from statement_generator.dates import MONTHS
-from statement_generator.model import Statement
+from flowstate import ledger
+from flowstate.dates import MONTHS
+from flowstate.model import Statement
 
 # Shorter ranges than this are grouped by week instead of by month
 WEEKLY_UNDER_DAYS = 62

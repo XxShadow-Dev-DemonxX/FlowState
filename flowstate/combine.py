@@ -5,8 +5,8 @@ from dataclasses import replace
 from datetime import timedelta
 from decimal import Decimal
 
-from statement_generator import ledger
-from statement_generator.model import Notice, Statement, Transaction
+from flowstate import ledger
+from flowstate.model import Notice, Statement, Transaction
 
 
 def in_date_order(transactions) -> list[Transaction]:

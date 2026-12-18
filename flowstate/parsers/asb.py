@@ -25,8 +25,8 @@ import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
-from statement_generator.errors import StatementFormatError
-from statement_generator.model import Account, Statement, Transaction
+from flowstate.errors import StatementFormatError
+from flowstate.model import Account, Statement, Transaction
 
 BANK_NAME = "ASB"
 TABLE_HEADER = ["Date", "Unique Id", "Tran Type", "Cheque Number", "Payee", "Memo", "Amount"]

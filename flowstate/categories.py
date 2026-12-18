@@ -5,9 +5,9 @@ import re
 from dataclasses import dataclass
 from decimal import Decimal
 
-from statement_generator.answers import Answers
-from statement_generator.keywords import INCOME_KEYWORDS, PLACES, SPENDING_KEYWORDS
-from statement_generator.model import Account, Statement, Transaction
+from flowstate.answers import Answers
+from flowstate.keywords import INCOME_KEYWORDS, PLACES, SPENDING_KEYWORDS
+from flowstate.model import Account, Statement, Transaction
 
 UNCATEGORISED = "Uncategorised"
 TRANSFERS = "Transfers"

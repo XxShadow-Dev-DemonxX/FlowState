@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from statement_generator.errors import StatementFormatError
-from statement_generator.model import Statement
-from statement_generator.parsers import asb
+from flowstate.errors import StatementFormatError
+from flowstate.model import Statement
+from flowstate.parsers import asb
 
 # (detector, parser) for each supported bank
 _PARSERS = [

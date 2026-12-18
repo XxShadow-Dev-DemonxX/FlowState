@@ -3,7 +3,7 @@
 
 from decimal import Decimal
 
-from statement_generator.model import Statement
+from flowstate.model import Statement
 
 
 def opening_balance(statement: Statement) -> Decimal:

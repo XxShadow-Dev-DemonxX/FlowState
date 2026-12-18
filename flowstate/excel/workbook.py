@@ -4,9 +4,9 @@ from pathlib import Path
 
 from openpyxl import Workbook
 
-from statement_generator.excel.statement_sheet import write_statement_sheet
-from statement_generator.excel.summary_sheet import write_balances_sheet, write_summary_sheet
-from statement_generator.model import Statement
+from flowstate.excel.statement_sheet import write_statement_sheet
+from flowstate.excel.summary_sheet import write_balances_sheet, write_summary_sheet
+from flowstate.model import Statement
 
 SUMMARY_TITLE = "Summary"
 BALANCES_TITLE = "Daily Balances"

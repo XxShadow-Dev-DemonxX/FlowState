@@ -3,9 +3,9 @@ import json
 import pytest
 from conftest import ACCOUNT, statement, tx
 
-from statement_generator.answers import Answers, default_path
-from statement_generator.categories import move, sort_transactions
-from statement_generator.errors import StatementError
+from flowstate.answers import Answers, default_path
+from flowstate.categories import move, sort_transactions
+from flowstate.errors import StatementError
 
 
 @pytest.fixture

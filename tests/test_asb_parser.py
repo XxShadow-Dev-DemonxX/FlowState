@@ -3,8 +3,8 @@ from decimal import Decimal
 
 import pytest
 
-from statement_generator.errors import StatementFormatError
-from statement_generator.parsers import asb, parse_file
+from flowstate.errors import StatementFormatError
+from flowstate.parsers import asb, parse_file
 
 HEADER = """Created date / time : 31 July 2025 / 14:05:51
 Bank 12; Branch 1234; Account 0000001-50 (Everyday1)

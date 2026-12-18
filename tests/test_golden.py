@@ -7,7 +7,7 @@ import os
 from conftest import GOLDEN
 from workbook_snapshot import load_golden, save_golden, snapshot
 
-from statement_generator.convert import convert_files
+from flowstate.convert import convert_files
 
 GOLDEN_FILE = GOLDEN / "samples.json"
 

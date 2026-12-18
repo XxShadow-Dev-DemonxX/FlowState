@@ -5,8 +5,8 @@ from conftest import statement, tx
 from hypothesis import given
 from hypothesis import strategies as st
 
-from statement_generator import ledger, summary
-from statement_generator.model import Account
+from flowstate import ledger, summary
+from flowstate.model import Account
 
 SAVINGS = Account("ASB", "12", "1234", "0000009-00", "Savings")
 cents = st.integers(min_value=-10_000_000, max_value=10_000_000).map(lambda c: Decimal(c) / 100)

@@ -4,9 +4,9 @@ from decimal import Decimal
 from hypothesis import given
 from hypothesis import strategies as st
 
-from statement_generator import ledger
-from statement_generator.model import Account, Statement, Transaction
-from statement_generator.parsers import parse_file
+from flowstate import ledger
+from flowstate.model import Account, Statement, Transaction
+from flowstate.parsers import parse_file
 
 ACCOUNT = Account("ASB", "12", "1234", "0000001-50", "Test")
 cents = st.integers(min_value=-10_000_000, max_value=10_000_000).map(lambda c: Decimal(c) / 100)

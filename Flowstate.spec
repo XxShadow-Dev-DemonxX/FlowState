@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['statement_generator/__main__.py'],
+    ['flowstate/__main__.py'],
     pathex=['.'],
     binaries=[],
     datas=[],
@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Financial Statement Generator',
+    name='Flowstate',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

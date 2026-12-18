@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from statement_generator.errors import StatementError
+from flowstate.errors import StatementError
 
 
 def default_path() -> Path:

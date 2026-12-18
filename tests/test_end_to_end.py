@@ -6,7 +6,7 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 from openpyxl import load_workbook
 
-from statement_generator.convert import convert_files
+from flowstate.convert import convert_files
 
 text = st.text(alphabet=st.characters(blacklist_categories=("Cs", "Cc")), max_size=30)
 amounts = st.integers(min_value=-10_000_000, max_value=10_000_000).map(lambda c: Decimal(c) / 100)

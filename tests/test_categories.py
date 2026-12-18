@@ -6,9 +6,9 @@ from conftest import ACCOUNT, statement, tx
 from hypothesis import given
 from hypothesis import strategies as st
 
-from statement_generator import ledger
-from statement_generator.answers import Answers
-from statement_generator.categories import (
+from flowstate import ledger
+from flowstate.answers import Answers
+from flowstate.categories import (
     INCOME,
     SPENDING,
     UNCATEGORISED,
@@ -18,8 +18,8 @@ from statement_generator.categories import (
     questions,
     sort_transactions,
 )
-from statement_generator.keywords import INCOME_KEYWORDS, SPENDING_KEYWORDS
-from statement_generator.model import Account
+from flowstate.keywords import INCOME_KEYWORDS, SPENDING_KEYWORDS
+from flowstate.model import Account
 
 SAVINGS = Account("ASB", "12", "1234", "0000001-00", "Savings")
 

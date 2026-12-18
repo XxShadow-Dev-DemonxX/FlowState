@@ -1,13 +1,13 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from statement_generator.checks import check_statement
-from statement_generator.combine import combine
-from statement_generator.dates import date_text
-from statement_generator.errors import OutputExistsError, StatementError
-from statement_generator.excel import write_workbook
-from statement_generator.model import Notice, Statement
-from statement_generator.parsers import parse_file
+from flowstate.checks import check_statement
+from flowstate.combine import combine
+from flowstate.dates import date_text
+from flowstate.errors import OutputExistsError, StatementError
+from flowstate.excel import write_workbook
+from flowstate.model import Notice, Statement
+from flowstate.parsers import parse_file
 
 
 @dataclass

@@ -4,10 +4,10 @@ import pytest
 from conftest import ACCOUNT, statement, tx
 from openpyxl import load_workbook
 
-from statement_generator.excel import write_workbook
-from statement_generator.excel.statement_sheet import statement_rows
-from statement_generator.excel.workbook import sheet_title
-from statement_generator.model import Account
+from flowstate.excel import write_workbook
+from flowstate.excel.statement_sheet import statement_rows
+from flowstate.excel.workbook import sheet_title
+from flowstate.model import Account
 
 
 def written(tmp_path, *statements):

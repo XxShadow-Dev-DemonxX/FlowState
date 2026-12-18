@@ -6,12 +6,12 @@ from decimal import Decimal
 import pytest
 from openpyxl import load_workbook
 
-from statement_generator import ledger
-from statement_generator.checks import check_statement
-from statement_generator.combine import combine
-from statement_generator.convert import convert_files
-from statement_generator.errors import StatementFormatError
-from statement_generator.parsers import asb, parse_file
+from flowstate import ledger
+from flowstate.checks import check_statement
+from flowstate.combine import combine
+from flowstate.convert import convert_files
+from flowstate.errors import StatementFormatError
+from flowstate.parsers import asb, parse_file
 
 # The ledger balance is for the day of the export, not the To date
 TEXT = """Created date / time : 19 December 2025 / 02:33:15

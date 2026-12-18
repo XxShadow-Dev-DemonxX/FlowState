@@ -2,9 +2,9 @@
 
 from openpyxl.worksheet.worksheet import Worksheet
 
-from statement_generator import ledger
-from statement_generator.excel import styles
-from statement_generator.model import Statement
+from flowstate import ledger
+from flowstate.excel import styles
+from flowstate.model import Statement
 
 # (header, column width)
 COLUMNS = [

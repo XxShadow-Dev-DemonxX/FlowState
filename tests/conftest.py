@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from statement_generator.model import Account, Statement, Transaction
+from flowstate.model import Account, Statement, Transaction
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = sorted((ROOT / "samples").glob("asb_*.csv"))

@@ -1,4 +1,4 @@
-# Financial Statement Generator
+# Flowstate
 
 _README last updated: 19 December 2026 (version 0.5.0)_
 
@@ -35,8 +35,8 @@ The tool is built with privacy first:
 You'll need Git and Python 3.11 or newer (developed and tested on Python 3.14, on Windows).
 
 ```powershell
-git clone https://github.com/XxShadow-Dev-DemonxX/forYanda.git
-cd forYanda
+git clone https://github.com/XxShadow-Dev-DemonxX/flowstate.git
+cd flowstate
 python -m venv .venv
 .venv\Scripts\python -m pip install --require-hashes -r requirements.txt
 ```
@@ -49,7 +49,7 @@ Then:
    (To try out some samples, copy the sample statements from `samples/` into `data/` instead.)
 3. Start the app from the project folder and click **Generate**:
    ```powershell
-   .venv\Scripts\python -m statement_generator
+   .venv\Scripts\python -m flowstate
    ```
 4. The workbook is saved in the project folder, named after the dates it covers, e.g.
    `01 Jul 2025 to 31 Jul 2025 Financial Statement.xlsx`. It asks before replacing an existing file.
@@ -60,10 +60,10 @@ On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`.
 
 ```powershell
 .venv\Scripts\python -m pip install -r requirements-dev.txt
-.venv\Scripts\python -m PyInstaller --noconfirm "Financial Statement Generator.spec"
+.venv\Scripts\python -m PyInstaller --noconfirm Flowstate.spec
 ```
 
-This makes `dist\Financial Statement Generator.exe`, a single file (about 14 MB) that runs without Python installed.
+This makes `dist\Flowstate.exe`, a single file (about 14 MB) that runs without Python installed.
 It isn't code-signed, so Windows SmartScreen may show an "unknown publisher" warning the first time.
 
 ### Checking your own export files

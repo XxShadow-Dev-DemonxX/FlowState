@@ -4,7 +4,7 @@
 import re
 from dataclasses import replace
 
-from statement_generator.model import Account, Statement, Transaction
+from flowstate.model import Account, Statement, Transaction
 
 
 def _names(t: Transaction, account: Account) -> bool:

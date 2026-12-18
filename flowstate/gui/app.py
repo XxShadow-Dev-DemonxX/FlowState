@@ -2,9 +2,9 @@ import glob
 import tkinter as tk
 from tkinter import messagebox
 
-from statement_generator import __version__
-from statement_generator.convert import convert_files
-from statement_generator.errors import OutputExistsError, StatementError
+from flowstate import __version__
+from flowstate.convert import convert_files
+from flowstate.errors import OutputExistsError, StatementError
 
 
 def generate_reports():
@@ -35,7 +35,7 @@ def generate_reports():
 
 def main():
     root = tk.Tk()
-    root.title(f"Financial Statement Generator {__version__}")
+    root.title(f"Flowstate {__version__}")
     tk.Label(root, text="Click button to generate financial statements from CSVs").pack(pady=10)
     tk.Button(root, text="Generate", command=generate_reports).pack(pady=5)
     root.mainloop()

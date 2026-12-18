@@ -1,7 +1,7 @@
 # Sanity checks on a single statement - these warn rather than stop the export
 
-from statement_generator import ledger
-from statement_generator.model import Notice, Statement
+from flowstate import ledger
+from flowstate.model import Notice, Statement
 
 
 def check_statement(s: Statement) -> list[Notice]:

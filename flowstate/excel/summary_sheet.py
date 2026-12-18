@@ -8,10 +8,10 @@ from openpyxl.chart.axis import DateAxis
 from openpyxl.chart.data_source import AxDataSource, StrRef
 from openpyxl.worksheet.worksheet import Worksheet
 
-from statement_generator import summary, transfers
-from statement_generator.dates import date_text
-from statement_generator.excel import styles
-from statement_generator.model import Statement
+from flowstate import summary, transfers
+from flowstate.dates import date_text
+from flowstate.excel import styles
+from flowstate.model import Statement
 
 TOTALS_COLUMNS = [
     ("Account", 30),

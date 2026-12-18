@@ -3,13 +3,13 @@ from pathlib import Path
 
 from conftest import ROOT
 
-from statement_generator.convert import convert_files
+from flowstate.convert import convert_files
 
 NETWORK = re.compile(r"^\s*(import|from)\s+(socket|ssl|urllib|http|requests|httpx|ftplib|smtplib|webbrowser)\b", re.M)
 
 
 def test_app_has_no_network_code():
-    offenders = [p.name for p in (ROOT / "statement_generator").rglob("*.py") if NETWORK.search(p.read_text("utf-8"))]
+    offenders = [p.name for p in (ROOT / "flowstate").rglob("*.py") if NETWORK.search(p.read_text("utf-8"))]
     assert offenders == []
 
 
