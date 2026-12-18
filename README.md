@@ -32,7 +32,7 @@ The tool is built with privacy first:
 
 ## How to run
 
-You'll need [Git] and [Python] 3.11 (developed and tested on Python 3.14, on Windows).
+You'll need Git and Python 3.11 or newer (developed and tested on Python 3.14, on Windows).
 
 ```powershell
 git clone https://github.com/XxShadow-Dev-DemonxX/forYanda.git
@@ -43,8 +43,7 @@ python -m venv .venv
 
 Then:
 
-1. In ASB internet banking, open **Search and Export**, pick the account and dates, and export as **CSV**. If there's
-   more than one CSV option, choose the one that includes balances: the file has a `Balance` column and starts with an
+1. In ASB internet banking, open your desired account, pick the dates, apply filters, then download and export as **CSV - Generic (Opening/Closing + Running)**. If there's more than one CSV option, choose the one that includes balances: the file has a `Balance` column and starts with an
    `Opening Balance` row. The CSV without balances works too, but its balances can be wrong if your dates end before today.
 2. Make a folder called `data` in the project folder and put your CSV file(s) in it.
    (To try out some samples, copy the sample statements from `samples/` into `data/` instead.)
@@ -60,6 +59,7 @@ On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`.
 ### Building the .exe yourself
 
 ```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\python -m PyInstaller --noconfirm "Financial Statement Generator.spec"
 ```
 
@@ -98,7 +98,7 @@ Next:
 
 Later:
 - Other New Zealand banks (ANZ, Westpac, BNZ, Kiwibank).
-- An optional personal library that keeps your own statements over time, for long-term trends and an in-app view.
+- An optional personal library that keeps your own statements over time, for long-term trends.
 - Sorting spending into categories with a local AI model (running on your own computer) and simple financial advice.
 - Choosing the workbook's columns and colours before exporting.
 
