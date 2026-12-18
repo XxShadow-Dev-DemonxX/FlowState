@@ -1,6 +1,6 @@
 # Flowstate: a personal finance analyser
 
-_README last updated: 19 December 2026 (version 0.6.0)_
+_README last updated: 19 December 2026 (version 3.0.0)_
 
 Shows where your money comes from and where it goes, from the CSV files your bank lets you download (currently only ASB).
 Everything happens on your own computer.
@@ -115,18 +115,29 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 [D3](https://d3js.org) (licences in `flowstate/gui/web/d3/LICENSES.txt`). The window uses
 [pywebview](https://pywebview.flowrl.com).
 
-## History
+## Versions
 
-**19 December 2026:** Renamed to Flowstate. It now shows your money in its own window, and the Excel workbook is optional.
+**Version 3: Flowstate** (December 2026, current)
 
-**16 December 2026:** README rewritten for version 0.4.0. Since the first version the tool has been restructured and
-tested, gained merging of multiple statements, error checking and the Summary sheet with charts, and is heading
-towards a general personal finance tool.
+The tool is now about seeing your money, and the Excel workbook is an optional extra.
 
-**July 2025:** Original README:
+- New window with drag & drop, replacing the one with a single Generate button that read everything in a `data` folder.
+- Flow diagrams of where money came from and went, for all accounts together or each one.
+- Transactions are sorted into categories, which you can correct and the app remembers.
+- You choose where to save the workbook, and can save the diagram as a picture.
+- Renamed from Financial Statement Generator.
 
-> Program to automate work I help my father with
->
-> Takes multiple bank statements and formats them into an Excel spreadsheet in a pre-customised format for my father.
-> Allows for easy viewing of information, patterns, etc.
-> You might be thinking, "oh, how kind of him to make use of his skills to help his father". Don't be mistaken, this is for my sake. I'm automating this to help myself...
+**Version 2: Financial Statement Generator** (December 2026)
+
+Still turned bank CSVs into an Excel workbook, but rebuilt to be reliable and to show more than the transactions.
+
+- New Summary sheet with totals and charts of money in, money out and balances, plus a Daily Balances sheet.
+- Several exports for the same account are merged in date order, without counting anything twice.
+- Reads ASB's newer CSV that includes balances, and leaves transfers between your own accounts out of the combined totals.
+- Warns you when something in a file doesn't add up, and asks before replacing a workbook.
+- Amounts and dates became real Excel numbers and dates.
+
+**Version 1** (July 2025)
+
+A small program to automate work I help my father with. It took bank statement CSVs and formatted them into an Excel
+workbook that looked like a printed bank statement, with a sheet for each one and a running balance.
