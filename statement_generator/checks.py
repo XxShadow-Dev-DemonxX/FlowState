@@ -1,5 +1,6 @@
 # Sanity checks on a single statement - these warn rather than stop the export
 
+from statement_generator import ledger
 from statement_generator.model import Notice, Statement
 
 
@@ -16,7 +17,13 @@ def check_statement(s: Statement) -> list[Notice]:
     # Balances are worked out back from the closing balance, which only works if it's as of the end date
     if s.balance_date and s.balance_date != s.end:
         notices.append(Notice(s.source_name, f"the ledger balance is as of {s.balance_date:%d/%m/%Y}, not the statement "
-                                             f"end date {s.end:%d/%m/%Y}, so the balance column may be wrong."))
+                                             f"end date {s.end:%d/%m/%Y}, so the balance column may be wrong. "
+                                             "Export it again as the CSV with a Balance column to fix this."))
+
+    worked_out = ledger.opening_balance(s)
+    if s.opening_balance is not None and s.opening_balance != worked_out:
+        notices.append(Notice(s.source_name, f"the opening balance is ${s.opening_balance:,.2f} in the file but "
+                                             f"${worked_out:,.2f} from adding up the transactions, so some may be missing."))
 
     if not s.transactions:
         notices.append(Notice(s.source_name, "no transactions in this statement."))

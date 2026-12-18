@@ -73,10 +73,12 @@ def check(path):
     print(f"date formats: {dict(Counter(describe_text(d) for d in dates))}")
     parsed = []
     for d in dates:
-        try:
-            parsed.append(datetime.strptime(d, "%Y/%m/%d"))
-        except ValueError:
-            pass
+        for date_format in ("%Y/%m/%d", "%m/%d/%y"):
+            try:
+                parsed.append(datetime.strptime(d, date_format))
+                break
+            except ValueError:
+                pass
     if len(set(parsed)) > 1:
         ascending = all(a <= b for a, b in zip(parsed, parsed[1:]))
         descending = all(a >= b for a, b in zip(parsed, parsed[1:]))

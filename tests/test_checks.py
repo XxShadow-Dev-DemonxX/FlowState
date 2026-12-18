@@ -21,7 +21,7 @@ def test_transactions_outside_period():
 def test_balance_not_as_of_end_date():
     s = statement([tx(1, -1)], closing=5, balance_date=date(2025, 12, 1))
     assert messages(s) == ["the ledger balance is as of 01/12/2025, not the statement end date 31/07/2025, "
-                           "so the balance column may be wrong."]
+                           "so the balance column may be wrong. Export it again as the CSV with a Balance column to fix this."]
 
 
 def test_missing_balance_date_is_fine():

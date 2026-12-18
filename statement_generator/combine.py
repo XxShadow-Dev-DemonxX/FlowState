@@ -41,7 +41,9 @@ def combine(statements: list[Statement]) -> tuple[list[Statement], list[Notice]]
 
 
 def _merge(group: list[Statement]) -> tuple[Statement, list[Notice]]:
-    group = sorted(group, key=lambda s: (s.end, s.start))
+    # The last one gives the closing balance, so if two end on the same day put one whose
+    # balance is for that day after one that isn't
+    group = sorted(group, key=lambda s: (s.end, s.balance_date in (None, s.end), s.start))
     latest = group[-1]
     label = latest.account.label
     notices = []

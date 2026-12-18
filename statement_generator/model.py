@@ -53,6 +53,7 @@ class Statement:
     created: datetime | None = None
     source_name: str = ""  # file name only, for messages
     balance_date: date | None = None  # date the closing balance is "as of", if the export says
+    opening_balance: Decimal | None = None  # only if the export says, for checking our own sums
 
 
 @dataclass(frozen=True)

@@ -56,3 +56,12 @@ def test_parser_failure_shows_where_not_what(report):
 def test_not_utf8(report):
     out = report(asb_csv([(date(2025, 7, 3), "-1.00", "CAF\u00c9", "", "1")], "1.00"), encoding="cp1252")
     assert "encoding: NOT utf-8" in out
+
+
+def test_layout_with_balances(report):
+    from test_asb_balance_layout import TEXT
+    out = report(TEXT)
+    assert "date order: oldest first" in out
+    assert "parser: OK" in out
+    for private in ["GYM", "JANE", "1,115", "1,065", "0000002"]:
+        assert private not in out, private
