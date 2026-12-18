@@ -35,11 +35,14 @@ def convert_files(paths: list[str | Path], output_dir: str | Path, overwrite: bo
     path = Path(output_dir) / default_filename(statements)
     if path.exists() and not overwrite:
         raise OutputExistsError(path)
+    save_workbook(statements, path)
+    return Result(path, statements, notices + merge_notices)
+
+
+def save_workbook(statements: list[Statement], path: Path) -> None:
     try:
         write_workbook(statements, path)
     except PermissionError:
         raise StatementError(f"Couldn't save \"{path.name}\". If it's open in Excel, close it and try again.") from None
     except OSError as e:
         raise StatementError(f"Couldn't save \"{path.name}\": {e.strerror or e}") from None
-
-    return Result(path, statements, notices + merge_notices)

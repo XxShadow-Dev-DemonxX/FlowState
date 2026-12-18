@@ -5,7 +5,7 @@ a = Analysis(
     ['flowstate/__main__.py'],
     pathex=['.'],
     binaries=[],
-    datas=[],
+    datas=[('flowstate/gui/web', 'flowstate/gui/web')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

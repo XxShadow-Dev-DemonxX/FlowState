@@ -1,13 +1,23 @@
-# Flowstate
+# Flowstate: a personal finance analyser
 
-_README last updated: 19 December 2026 (version 0.5.0)_
+_README last updated: 19 December 2026 (version 0.6.0)_
 
-Turns ASB bank account CSV exports into a custom Excel workbook. Currently formatted like a printed bank statement, with charts and summary of income/outcome.
+Shows where your money comes from and where it goes, from the CSV files your bank lets you download (currently only ASB).
+Everything happens on your own computer.
+
 I often find it difficult to track my financials. This tool is made to visualise where my money comes and goes, by reading straight from transaction statements. SPOILER: It's mostly food...
 
 ## What the tool does
 
-Give it (currently only ASB accounts) transaction CSV exports, and it creates a single `.xlsx` file:
+Drop your transaction CSV exports onto the window and it shows:
+
+- A **flow diagram** of where the money came from and what it was spent on, for all your accounts together or one diagram
+  per account. Click a band to see the transactions in it.
+- Opening balance, money in, money out, net and closing balance, and a chart of each account's balance over time.
+- Every transaction, sorted into categories like Groceries, Eating out and Bills. It asks about payees it doesn't know and
+  remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category.
+
+You can save the diagram as a picture, or save an **Excel workbook** (`.xlsx`) with:
 
 - **Summary** sheet: opening balance, money in, money out, net and closing balance for each account (and all accounts
   together), a bar chart of money in vs money out by week or month, and a line chart of each account's balance over time.
@@ -25,14 +35,17 @@ sum, filter and sort them, and the charts are normal Excel charts you can edit.
 The tool is built with privacy first:
 
 - Does not connect to internet. There are no updates, no tracking and no accounts.
-- Files are read and processed in memory. The only thing it writes is the workbook you asked for. No copies, temp files
-  or logs of your data are left behind.
+- Files are read and processed in memory. It only saves a workbook or picture when you ask it to, where you choose.
+- The categories you pick are remembered in `%LOCALAPPDATA%\Flowstate\categories.json`, on your computer only. That file has
+  payee names (which can include people's names and account numbers), and the bank id and account number of any single
+  transaction you moved. It never has amounts, and **Forget them** at the bottom of the window deletes your answers.
 - Text from the bank file (like a payee name) is always stored as plain text, so it can't run as an Excel formula.
 - The `data/` folder and all `.xlsx` files are ignored by git, so real statements don't get committed by accident.
 
 ## How to run
 
-You'll need Git and Python 3.11 or newer (developed and tested on Python 3.14, on Windows).
+You'll need Windows, Git and Python 3.11 or newer (developed and tested on Python 3.14). The window uses Microsoft's WebView2,
+which most Windows 10 and 11 computers already have. The app tells you if it's missing.
 
 ```powershell
 git clone https://github.com/XxShadow-Dev-DemonxX/flowstate.git
@@ -45,16 +58,12 @@ Then:
 
 1. In ASB internet banking, open your desired account, pick the dates, apply filters, then download and export as **CSV - Generic (Opening/Closing + Running)**. If there's more than one CSV option, choose the one that includes balances: the file has a `Balance` column and starts with an
    `Opening Balance` row. The CSV without balances works too, but its balances can be wrong if your dates end before today.
-2. Make a folder called `data` in the project folder and put your CSV file(s) in it.
-   (To try out some samples, copy the sample statements from `samples/` into `data/` instead.)
-3. Start the app from the project folder and click **Generate**:
+2. Start the app from the project folder:
    ```powershell
    .venv\Scripts\python -m flowstate
    ```
-4. The workbook is saved in the project folder, named after the dates it covers, e.g.
-   `01 Jul 2025 to 31 Jul 2025 Financial Statement.xlsx`. It asks before replacing an existing file.
-
-On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`.
+3. Drop your CSV file(s) onto the window, or click **Browse**. To try it out first, use the made-up statements in `samples/`.
+4. Pick categories for the payees it asks about. **Save as Excel** and **Save diagram** are there if you want to keep a copy.
 
 ### Building the .exe yourself
 
@@ -79,21 +88,19 @@ printing any amounts, names or account numbers, so its output is safe to share w
 
 - Only **ASB everyday and savings account** CSV exports are supported. Credit cards and other banks aren't yet.
   Everyday accounts have been checked against a real export, savings accounts haven't been tested yet.
-- The window is basic for now: it reads every CSV in `data/` and saves to the folder you run it from. There's no file
-  picker or drag & drop yet.
+- Categories come from a list of keywords, so some payees will be missed or sorted wrongly until you correct them.
+- If your files cover different dates for different accounts, the "All accounts" closing balance adds up balances from
+  different days. The app tells you when that happens.
 - Money moved between accounts you've loaded is left out of the "All accounts" totals. If you only load one of the
   accounts, the transfer still counts as money in or out.
 - With the older CSV that has no `Balance` column, balances are worked out backwards from the one balance in the file. The
   app warns you if that balance is for a different day.
 - There's no download of the `.exe` yet. For now you run it from source or build it yourself (see above).
-- Only tested on Windows.
+- Windows only.
 
 ## Plans
 
 Next:
-- A new window that shows your money: drag & drop your files, then see a flow diagram of where it came from and went, for
-  each account or all of them together. Exporting to Excel becomes optional.
-- Sorting transactions into categories that you can correct.
 - A ready-made `.exe` to download from the GitHub Releases page, plus a sample workbook to look at.
 
 Later:
@@ -102,7 +109,15 @@ Later:
 - Sorting spending into categories with a local AI model (running on your own computer) and simple financial advice.
 - Choosing the workbook's columns and colours before exporting.
 
+## Credits
+
+The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and are laid out with
+[D3](https://d3js.org) (licences in `flowstate/gui/web/d3/LICENSES.txt`). The window uses
+[pywebview](https://pywebview.flowrl.com).
+
 ## History
+
+**19 December 2026:** Renamed to Flowstate. It now shows your money in its own window, and the Excel workbook is optional.
 
 **16 December 2026:** README rewritten for version 0.4.0. Since the first version the tool has been restructured and
 tested, gained merging of multiple statements, error checking and the Summary sheet with charts, and is heading

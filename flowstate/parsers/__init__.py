@@ -15,15 +15,20 @@ _PARSERS = [
 def parse_file(path: str | Path) -> Statement:
     path = Path(path)
     try:
-        with open(path, encoding="utf-8-sig", newline="") as f:
-            text = f.read()
-    except UnicodeDecodeError:
-        raise StatementFormatError(path.name, "this isn't a text/CSV file.") from None
+        data = path.read_bytes()
     except OSError as e:
         raise StatementFormatError(path.name, f"couldn't open the file ({e.strerror or e}).") from None
+    return parse_bytes(data, path.name)
+
+
+def parse_bytes(data: bytes, name: str) -> Statement:
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise StatementFormatError(name, "this isn't a text/CSV file.") from None
 
     first_lines = text.splitlines()[:20]
     for detect, parse in _PARSERS:
         if detect(first_lines):
-            return parse(text, path.name)
-    raise StatementFormatError(path.name, "this isn't a bank export format we recognise (currently: ASB account CSV).")
+            return parse(text, name)
+    raise StatementFormatError(name, "this isn't a bank export format we recognise (currently: ASB account CSV).")
