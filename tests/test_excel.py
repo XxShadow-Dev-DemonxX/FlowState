@@ -124,7 +124,7 @@ def test_summary_totals_for_one_account(tmp_path):
     assert rows[4] == [ACCOUNT.label, 100, 150, 12.5, 137.5, 237.5]
     assert wb["Summary"]["C5"].number_format == "$#,##0.00"
     # no "All accounts" row or transfer note for a single account
-    assert not any(r[0] == "All accounts" or (r[0] or "").startswith("Money moved") for r in rows)
+    assert not any(r[0] == "All accounts" or "transfers" in str(r[0]) for r in rows)
 
 
 def test_summary_totals_for_several_accounts(tmp_path):
@@ -133,7 +133,7 @@ def test_summary_totals_for_several_accounts(tmp_path):
     ws = written(tmp_path, a, b)["Summary"]
     assert [c.value for c in ws[7]] == ["All accounts", 125, 40, 15, 25, 150]
     assert ws["A7"].font.b
-    assert ws["A8"].value.startswith("Money moved between your own accounts")
+    assert ws["A8"].value == "No transfers between these accounts were found."
 
 
 def test_period_table_feeds_the_bar_chart(tmp_path):

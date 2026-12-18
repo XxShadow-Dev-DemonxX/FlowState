@@ -75,7 +75,7 @@
     {"value": 1789.22, "type": "n", "number_format": "$#,##0.00", "bold": true, "fill": null, "border": ["thin", "thin", "thin", "thin"], "wrap": false}
    ],
    [
-    {"value": "Money moved between your own accounts counts as both money in and money out in the All accounts row and the charts.", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
+    {"value": "No transfers between these accounts were found.", "type": "s", "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
     {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
     {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},
     {"value": null, "type": null, "number_format": "General", "bold": false, "fill": null, "border": [null, null, null, null], "wrap": false},

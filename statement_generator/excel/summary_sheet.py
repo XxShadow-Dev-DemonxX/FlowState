@@ -1,12 +1,14 @@
 # Front sheet with totals for each account and charts of money in/out and balances,
 # plus the daily balances sheet the line chart is drawn from
 
+from decimal import Decimal
+
 from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.chart.axis import DateAxis
 from openpyxl.chart.data_source import AxDataSource, StrRef
 from openpyxl.worksheet.worksheet import Worksheet
 
-from statement_generator import summary
+from statement_generator import summary, transfers
 from statement_generator.dates import date_text
 from statement_generator.excel import styles
 from statement_generator.model import Statement
@@ -24,8 +26,6 @@ MONEY_OUT_COLOUR = "B5533C"
 CHART_WIDTH = 20  # cm, about the width of the tables
 CHART_HEIGHT = 8.5
 CHART_ROWS = 18  # rows to leave for each chart
-TRANSFER_NOTE = ("Money moved between your own accounts counts as both money in and money out "
-                 "in the All accounts row and the charts.")
 
 
 def _write_row(ws, row, values, bold=False):
@@ -72,21 +72,25 @@ def write_summary_sheet(ws: Worksheet, statements: list[Statement], balances: Wo
     row = 4
     _write_header(ws, row, [header for header, _ in TOTALS_COLUMNS])
     totals = [summary.account_totals(s) for s in statements]
-    rows = totals + ([summary.combined_totals(totals)] if len(totals) > 1 else [])
+    pairs = transfers.own_transfers(statements)
+    moved = sum((into.amount for _, into in pairs), Decimal(0))
+    rows = totals + ([summary.combined_totals(totals, moved)] if len(totals) > 1 else [])
     for i, t in enumerate(rows):
         row += 1
         _write_row(ws, row, [t.name, t.opening, t.money_in, t.money_out, t.net, t.closing],
                    bold=i == len(totals))
     if len(totals) > 1:
         row += 1
-        ws.cell(row, 1, TRANSFER_NOTE).font = styles.NOTE_FONT
+        note = (f"${moved:,.2f} moved between these accounts is left out of the All accounts row and the bar chart."
+                if pairs else "No transfers between these accounts were found.")
+        ws.cell(row, 1, note).font = styles.NOTE_FONT
 
     # Charts, then the money in/out table the bar chart is drawn from
     weekly = summary.is_weekly(statements)
     charts_row = row + 2
     table_row = charts_row + 2 * CHART_ROWS
     _write_header(ws, table_row, ["Week Starting" if weekly else "Month", "Money In", "Money Out", "Net"])
-    periods = summary.periods(statements)
+    periods = summary.periods(transfers.leave_out(statements, pairs))
     for i, p in enumerate(periods, start=1):
         _write_row(ws, table_row + i, [p.label, p.money_in, p.money_out, p.net])
 

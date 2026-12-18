@@ -42,10 +42,12 @@ def account_totals(statement: Statement) -> Totals:
                   ledger.money_out(statement), statement.closing_balance)
 
 
-def combined_totals(totals: list[Totals]) -> Totals:
+def combined_totals(totals: list[Totals], moved: Decimal = Decimal(0)) -> Totals:
+    # moved is money that went between these accounts, so it's neither income nor spending
     def total(field):
         return sum((getattr(t, field) for t in totals), Decimal(0))
-    return Totals("All accounts", total("opening"), total("money_in"), total("money_out"), total("closing"))
+    return Totals("All accounts", total("opening"), total("money_in") - moved, total("money_out") - moved,
+                  total("closing"))
 
 
 def date_range(statement: Statement) -> tuple[date, date]:
