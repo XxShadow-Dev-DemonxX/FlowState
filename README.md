@@ -2,33 +2,31 @@
 
 _README last updated: 19 December 2026 (version 3.0.0)_
 
-Shows where your money comes from and where it goes, from the CSV files your bank lets you download (currently only ASB).
-Everything happens on your own computer.
+A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
+Built with privacy first - everything happens on your own computer.
 
-I often find it difficult to track my financials. This tool is made to visualise where my money comes and goes, by reading straight from transaction statements. SPOILER: It's mostly food...
+I built this tool to help me solve a mystery. My money just seemed to keep disappearing, it was the strangest thing! In all seriousness, I just prefer a visual to better understand things. This tool is made to visualise where my money comes and goes, by reading straight from transaction statements. SPOILER: It's mostly food...
 
 ## What the tool does
 
 Drop your transaction CSV exports onto the window and it shows:
 
-- A **flow diagram** of where the money came from and what it was spent on, for all your accounts together or one diagram
-  per account. Click a band to see the transactions in it.
+- A **flow diagram (sankey)** of where the money came from and what it was spent on, for all your accounts together or one diagram  
+per account. Click a band to see the transactions in it.
 - Opening balance, money in, money out, net and closing balance, and a chart of each account's balance over time.
-- Every transaction, sorted into categories like Groceries, Eating out and Bills. It asks about payees it doesn't know and
-  remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category.
+- Every transaction, sorted into categories like Groceries, Eating out and Bills. It asks you about transactions it doesn't know how to categorise, and remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category.
 
 You can save the diagram as a picture, or save an **Excel workbook** (`.xlsx`) with:
 
 - **Summary** sheet: opening balance, money in, money out, net and closing balance for each account (and all accounts
-  together), a bar chart of money in vs money out by week or month, and a line chart of each account's balance over time.
+together), a bar chart of money in vs money out by week or month, and a line chart of each account's balance over time.
 - One sheet **per account**: Date, Transaction Description, Debit, Credit and running Balance, with opening and closing
-  balance rows.
+balance rows.
 - **Daily Balances** sheet: each account's balance at the end of every day (the data behind the line chart).
 
 Several exports for the same account (e.g. one for each month) are merged into one sheet in date order, and transactions
 that appear in more than one file are only counted once. Amounts and dates are Excel numbers and dates, so you can
 sum, filter and sort them, and the charts are normal Excel charts you can edit.
-
 
 ## Privacy
 
@@ -37,8 +35,8 @@ The tool is built with privacy first:
 - Does not connect to internet. There are no updates, no tracking and no accounts.
 - Files are read and processed in memory. It only saves a workbook or picture when you ask it to, where you choose.
 - The categories you pick are remembered in `%LOCALAPPDATA%\Flowstate\categories.json`, on your computer only. That file has
-  payee names (which can include people's names and account numbers), and the bank id and account number of any single
-  transaction you moved. It never has amounts, and **Forget them** at the bottom of the window deletes your answers.
+payee names (which can include people's names and account numbers), and the bank id and account number of any single
+transaction you moved. It never has amounts, and **Forget them** at the bottom of the window deletes your answers.
 - Text from the bank file (like a payee name) is always stored as plain text, so it can't run as an Excel formula.
 - The `data/` folder and all `.xlsx` files are ignored by git, so real statements don't get committed by accident.
 
@@ -87,23 +85,25 @@ printing any amounts, names or account numbers, so its output is safe to share w
 ## Current Limitations
 
 - Only **ASB everyday and savings account** CSV exports are supported. Credit cards and other banks aren't yet.
-  Everyday accounts have been checked against a real export, savings accounts haven't been tested yet.
+Everyday accounts have been checked against a real export, savings accounts haven't been tested yet.
 - Categories come from a list of keywords, so some payees will be missed or sorted wrongly until you correct them.
 - If your files cover different dates for different accounts, the "All accounts" closing balance adds up balances from
-  different days. The app tells you when that happens.
+different days. The app tells you when that happens.
 - Money moved between accounts you've loaded is left out of the "All accounts" totals. If you only load one of the
-  accounts, the transfer still counts as money in or out.
+accounts, the transfer still counts as money in or out.
 - With the older CSV that has no `Balance` column, balances are worked out backwards from the one balance in the file. The
-  app warns you if that balance is for a different day.
+app warns you if that balance is for a different day.
 - There's no download of the `.exe` yet. For now you run it from source or build it yourself (see above).
 - Windows only.
 
 ## Plans
 
 Next:
+
 - A ready-made `.exe` to download from the GitHub Releases page, plus a sample workbook to look at.
 
 Later:
+
 - Other New Zealand banks (ANZ, Westpac, BNZ, Kiwibank).
 - An optional personal library that keeps your own statements over time, for long-term trends.
 - Sorting spending into categories with a local AI model (running on your own computer) and simple financial advice.
