@@ -126,6 +126,18 @@ def test_balances_and_json(session):
     assert view["daily"][8] == [0, 8000]
 
 
+def test_daily_money_adds_up_to_the_totals(session):
+    session.add_files([EVERYDAY, SAVINGS])
+    view = session.view()
+    assert [sum(day) for day in zip(*view["daily"])] == [view["combined"]["in"], view["combined"]["out"]]
+    assert len(view["daily"]) == len(view["balances"])
+
+
+def test_transfer_counts_when_the_other_account_isnt_loaded(session):
+    session.add_files([SAVINGS])
+    assert session.view()["daily"][2] == [5000, 0]
+
+
 def test_saving_excel(session, tmp_path):
     session.add_files([EVERYDAY])
     assert session.filename() == "01 Jul 2025 to 31 Jul 2025 Financial Statement.xlsx"

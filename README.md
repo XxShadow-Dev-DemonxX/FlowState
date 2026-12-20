@@ -1,6 +1,6 @@
 # Flowstate: a personal finance analyser
 
-_README last updated: 19 December 2026 (version 3.1.0)_
+_README last updated: 20 December 2026 (version 3.1.0)_
 
 A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
 Built with privacy first - everything happens on your own computer.
@@ -12,8 +12,8 @@ I built this tool to solve a personal mystery. Every week I’d try to save mone
 Drop your transaction CSV exports onto the window and it shows:
 
 - A **flow diagram (sankey)** of where the money came from and what it was spent on, for all your accounts together or one diagram  
-per account. Click a band to see the transactions in it.
-- Opening balance, money in, money out, net and closing balance, and a chart of each account's balance over time.
+per account, with the share each part makes up. Click a band to see the transactions in it.
+- Opening balance, money in, money out, net and closing balance, and a chart of each account's balance over time. You can add each day's money in and out to the chart.
 - Every transaction, sorted into categories like Groceries, Eating out and Bills. It asks you about transactions it doesn't know how to categorise, and remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category.
 
 You can save the diagram as a picture, or save an **Excel workbook** (`.xlsx`) with:
@@ -102,7 +102,8 @@ app warns you if that balance is for a different day.
 
 Next:
 
-- Small improvements to the window.
+- Adding your own categories (like Stocks for income) and renaming the ones that are there.
+- Subcategories, shown when you click a category in the diagram.
 
 Later:
 

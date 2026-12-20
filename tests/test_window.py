@@ -4,8 +4,10 @@ import base64
 import re
 
 import pytest
+from conftest import ROOT
 from test_session import EVERYDAY
 
+from flowstate import __version__
 from flowstate.answers import Answers
 from flowstate.categories import INCOME, SPENDING, UNCATEGORISED
 from flowstate.gui.app import SCRIPTS, WEB, Api, page, window_size
@@ -42,6 +44,18 @@ def test_page_only_runs_its_own_scripts_and_loads_nothing():
 def test_page_never_builds_html_from_text():
     ours = "".join((WEB / name).read_text("utf-8") for name in ("page.js", "diagrams.js"))
     assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(", ours)
+
+
+def test_readme_is_for_this_version():
+    readme = (ROOT / "README.md").read_text("utf-8")
+    assert f"(version {__version__})" in readme
+    assert f"**Version {__version__.removesuffix('.0')}" in readme
+
+
+def test_window_fits_a_big_screen(monkeypatch):
+    user32 = type("User32", (), {"GetDpiForSystem": lambda self: 96, "GetSystemMetrics": lambda self, i: (2560, 1440)[i]})()
+    monkeypatch.setattr("flowstate.gui.app.ctypes.windll", type("Dll", (), {"user32": user32}))
+    assert window_size() == (1440, 940)
 
 
 def test_window_fits_the_screen(monkeypatch):
