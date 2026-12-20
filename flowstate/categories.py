@@ -165,6 +165,18 @@ def category_totals(items: list[Sorted]) -> dict[str, dict[str, Decimal]]:
     return {w: dict(sorted(group.items(), key=lambda x: -x[1])) for w, group in totals.items()}
 
 
+def payee_totals(items: list[Sorted]) -> dict[str, dict[str, list[tuple[str, Decimal, int]]]]:
+    # {"in": {category: [(payee, amount, how many)]}, "out": ...}, biggest first, amounts all positive
+    found: dict[str, dict[str, dict[str, list[Decimal]]]] = {"in": {}, "out": {}}
+    for i in items:
+        t = i.transaction
+        if t.amount:
+            found[way(t)].setdefault(i.category, {}).setdefault(payee_name(t), []).append(abs(t.amount))
+    return {w: {category: sorted(((name, sum(amounts, Decimal(0)), len(amounts)) for name, amounts in payees.items()),
+                                 key=lambda p: -p[1])
+                for category, payees in categories.items()} for w, categories in found.items()}
+
+
 def move(item: Sorted, category: str, answers: Answers, whole_payee: bool) -> None:
     # Puts one transaction, or everything from its payee, in a category and remembers it
     t = item.transaction

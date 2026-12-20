@@ -2,16 +2,18 @@
 // ever goes in as textContent, so it can't become part of the page
 
 const $ = id => document.getElementById(id);
-const FEW = 6, PAGE = 150, NEW = 'new';
+const FEW = 6, PAGE = 150, NEW = 'new', FEW_PAYEES = 5;
 let data = { loaded: false };
 let view = 'combined';  // or 'accounts'
-let picked = null;  // the band that was clicked, {way, category, account}
+let picked = null;  // the band that was clicked, {way, category, account}, and payee if one was too
 let asking = null;  // the transaction being moved, {index, category}
-let allQuestions = false, shownRows = PAGE;
+let allPayees = false, allQuestions = false, shownRows = PAGE;
 
 // Categories have an id that stays the same and a name the user can change.
 // Uncategorised, From balance and Left over aren't in the list, and their id is their name
 const nameOf = (way, id) => data.categories[way].find(category => category.id === id)?.name ?? id;
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 function make(tag, text, attributes = {}) {
   const element = document.createElement(tag);
@@ -185,6 +187,7 @@ function drawFlows() {
     drawFlow(svg, flow, scale, width, nameOf, (way, category) => {
       const same = picked && picked.way === way && picked.category === category && picked.account === account;
       picked = same ? null : { way, category, account };
+      allPayees = false;
       asking = null;
       shownRows = PAGE;
       markPicked();
@@ -253,20 +256,50 @@ function isShown(t, search) {
   if (picked) {
     if (t.way !== picked.way || t.category !== picked.category) return false;
     if (picked.account === null ? t.own : t.account_index !== picked.account) return false;
+    if (picked.payee && t.name !== picked.payee) return false;
   }
   return !search || [t.payee, t.memo, nameOf(t.way, t.category), t.date, t.name, t.account, money(t.cents)]
     .some(value => value.toLowerCase().includes(search));
 }
 
+// Who the money in the clicked category went to or came from. Clicking one shows only its transactions
+function drawPayees() {
+  const flow = picked && (picked.account === null ? data.combined : data.accounts[picked.account]);
+  const payees = flow?.payees[picked.way][picked.category] ?? [];
+  if (picked && !payees.some(([name]) => name === picked.payee)) delete picked.payee;  // it was moved somewhere else
+  $('payees-box').hidden = payees.length < 2;
+  const whole = payees.reduce((sum, [, cents]) => sum + cents, 0);
+  const shown = payees.filter(([name], i) => allPayees || i < FEW_PAYEES || name === picked.payee);
+  $('payees').replaceChildren(...shown.map(([name, cents, count]) => {
+    const row = make('li'), button = make('button', undefined, { 'aria-pressed': name === picked.payee });
+    const bar = make('i', '', { style: `width:${cents / whole * 100}%;background:${colourOf(picked.category)}` });
+    const about = make('span', name);
+    if (count > 1) about.append(make('small', plural(count, 'transaction')));
+    button.append(about, make('span', `${money(cents)} (${percent(cents, whole)})`), bar);
+    button.onclick = () => {
+      if (picked.payee === name) delete picked.payee;
+      else picked.payee = name;
+      asking = null;
+      shownRows = PAGE;
+      drawRows();
+    };
+    row.append(button);
+    return row;
+  }));
+  $('more-payees').hidden = payees.length <= FEW_PAYEES;
+  $('more-payees').textContent = allPayees ? 'Show fewer' : `Show all ${payees.length} payees`;
+}
+
 function drawRows() {
+  drawPayees();
   const search = $('search').value.trim().toLowerCase();
   const rows = data.transactions.filter(t => isShown(t, search))
     .sort((a, b) => b.day.localeCompare(a.day) || b.index - a.index);
   const where = picked && picked.account !== null ? `, ${data.accounts[picked.account].name}` : '';
-  const total = rows.reduce((sum, t) => sum + t.cents, 0), count = `${rows.length} ${rows.length === 1 ? 'transaction' : 'transactions'}`;
+  const total = rows.reduce((sum, t) => sum + t.cents, 0), count = plural(rows.length, 'transaction');
   $('list-title').textContent = picked ? nameOf(picked.way, picked.category) + where : 'All transactions';
   $('list-about').textContent = picked
-    ? `${count}, ${money(Math.abs(total))} ${picked.way}` : `${count}. Click a band in the diagram to see what's in it.`;
+    ? `${count}, ${money(Math.abs(total))} ${picked.way}${picked.payee ? `, only ${picked.payee}` : ''}` : `${count}. Click a band in the diagram to see what's in it.`;
   $('show-all').hidden = !picked;
   const several = data.accounts.length > 1;
   $('rows').replaceChildren(...rows.slice(0, shownRows).flatMap(t => {
@@ -303,7 +336,6 @@ function askWhich(t, category) {
 
 // --- categories ---
 
-const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const SIDES = { in: 'Money in', out: 'Money out' };
 
 // Adds a category and returns its id, or shows why it couldn't
@@ -404,6 +436,7 @@ new ResizeObserver(() => {
 }).observe($('flows'));
 $('search').oninput = () => { shownRows = PAGE; asking = null; drawRows(); };
 $('show-all').onclick = () => { picked = null; markPicked(); drawRows(); };
+$('more-payees').onclick = () => { allPayees = !allPayees; drawRows(); };
 $('more-rows').onclick = () => { shownRows += PAGE; drawRows(); };
 $('forget').onclick = () => { $('forget').hidden = true; $('forget-yes').hidden = $('forget-no').hidden = false; };
 $('forget-no').onclick = () => { $('forget').hidden = false; $('forget-yes').hidden = $('forget-no').hidden = true; };

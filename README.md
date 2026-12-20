@@ -1,6 +1,6 @@
 # Flowstate: a personal finance analyser
 
-_README last updated: 20 December 2026 (version 3.2.0)_
+_README last updated: 20 December 2026 (version 3.3.0)_
 
 A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
 Built with privacy first - everything happens on your own computer.
@@ -12,7 +12,7 @@ I built this tool to solve a personal mystery. Every week I’d try to save mone
 Drop your transaction CSV exports onto the window and it shows:
 
 - A **flow diagram (sankey)** of where the money came from and what it was spent on, for all your accounts together or one diagram  
-per account, with the share each part makes up. Click a band to see the transactions in it.
+per account, with the share each part makes up. Click a band to see its transactions and the payees that make up most of it.
 - Opening balance, money in, money out, net and closing balance, and a chart of each account's balance over time. You can add each day's money in and out to the chart.
 - Every transaction, sorted into categories like Groceries, Eating out and Bills. It asks you about transactions it doesn't know how to categorise, and remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category, and add or rename categories to suit you.
 
@@ -103,7 +103,7 @@ app warns you if that balance is for a different day.
 
 Next:
 
-- Subcategories, shown when you click a category in the diagram.
+- Your own subcategories, if grouping by payee turns out not to be enough.
 
 Later:
 
@@ -120,7 +120,11 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 
 ## Versions
 
-**Version 3.2** (December 2026, current)
+**Version 3.3** (December 2026, current)
+
+- Clicking a category lists its biggest payees, with totals and percentages. Click a payee to see only its transactions.
+
+**Version 3.2** (December 2026)
 
 - Add your own categories, for money in or money out, and rename or delete them.
 - "New category" is in every category list, so you can add one while sorting a transaction.

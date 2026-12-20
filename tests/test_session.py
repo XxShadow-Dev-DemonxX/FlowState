@@ -125,6 +125,17 @@ def test_own_categories(session):
     assert stocks["id"] not in [c["id"] for c in view["categories"]["in"]]
 
 
+def test_payees_in_each_category(session):
+    session.add_files([EVERYDAY, SAVINGS])
+    view = session.view()
+    assert view["combined"]["payees"]["out"]["Uncategorised"] == [["MYSTERY LTD", 8000, 1], ["BOOK NOOK", 1500, 2]]
+    assert "Transfers" not in view["combined"]["payees"]["out"]
+    assert view["accounts"][0]["payees"]["out"]["Transfers"] == [["MB TRANSFER", 5000, 1]]
+    for flow in (view["combined"], *view["accounts"]):
+        for way, side in (("in", "income"), ("out", "spending")):
+            assert {c: sum(p[1] for p in payees) for c, payees in flow["payees"][way].items()} == dict(flow[side])
+
+
 def test_start_again_keeps_answers(session):
     session.add_files([EVERYDAY])
     session.move(index_of(session.view(), "BOOK NOOK"), "Shopping", whole_payee=True)

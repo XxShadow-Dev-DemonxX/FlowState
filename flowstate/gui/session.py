@@ -15,6 +15,7 @@ from flowstate.categories import (
     delete_category,
     move,
     payee_name,
+    payee_totals,
     questions,
     rename_category,
     single_key,
@@ -139,6 +140,8 @@ class Session:
             "out": cents(totals.money_out), "net": net, "closing": cents(totals.closing),
             "income": [[c, cents(a)] for c, a in by_category["in"].items()],
             "spending": [[c, cents(a)] for c, a in by_category["out"].items()],
+            "payees": {w: {c: [[name, cents(a), count] for name, a, count in payees] for c, payees in found.items()}
+                       for w, found in payee_totals(items).items()},
             # Whatever makes both sides of the diagram the same size
             "from_balance": max(-net, 0), "left_over": max(net, 0),
         }
