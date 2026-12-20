@@ -78,6 +78,12 @@ class Session:
         moved = sum((into.amount for _, into in pairs), Decimal(0))
         totals = [summary.account_totals(s) for s in self.statements]
         position = {id(item): i for i, item in enumerate(self.items)}
+        days = summary.daily_balances(self.statements)
+        daily = {day: [0, 0] for day, _ in days}  # money in and out, without transfers between these accounts
+        for item in self.items:
+            t = item.transaction
+            if id(t) not in own:
+                daily[t.date][t.amount < 0] += abs(cents(t.amount))
 
         flows = [self._flow(summary.combined_totals(totals, moved),
                             [i for i in self.items if id(i.transaction) not in own])]
@@ -96,7 +102,8 @@ class Session:
             if len(periods) > 1 else [],
             "notices": [str(n) for n in self.notices],
             "balances": [[day.isoformat(), date_text(day), [None if b is None else cents(b) for b in values]]
-                         for day, values in summary.daily_balances(self.statements)],
+                         for day, values in days],
+            "daily": list(daily.values()),
             "transactions": [self._transaction(i, item, id(item.transaction) in own)
                              for i, item in enumerate(self.items)],
             "questions": [{

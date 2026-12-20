@@ -86,9 +86,8 @@ async function save(button, action) {
 }
 $('save-excel').onclick = () => save($('save-excel'), () => pywebview.api.save_excel());
 $('save-image').onclick = () => save($('save-image'), async () => {
-  const flows = [...document.querySelectorAll('.flow')].filter(box => box.querySelector('svg'))
-    .map(box => ({ svg: box.querySelector('svg'), title: box.dataset.title }));
-  return flows.length ? pywebview.api.save_image(await flowsAsPng(flows)) : { error: "There's no diagram to save." };
+  const flows = shownFlows();
+  return flows.some(f => flowSize(f.flow)) ? pywebview.api.save_image(await flowsAsPng(flows)) : { error: "There's no diagram to save." };
 });
 
 // --- page ---
@@ -115,17 +114,7 @@ function draw() {
   drawFlows();
   drawQuestions();
 
-  const onDay = i => {
-    const [, date, balances] = data.balances[i];
-    // Doubles as the colour key
-    $('balance-now').replaceChildren(make('span', date), ...data.accounts.map((account, a) => {
-      const part = make('span', `${several ? account.name + ' ' : ''}${balances[a] === null ? 'not covered' : money(balances[a])}`);
-      part.prepend(make('i', '', { style: `background:${ACCOUNT_COLOURS[a % ACCOUNT_COLOURS.length]}` }));
-      return part;
-    }));
-  };
-  drawBalances($('balance'), data.balances, data.accounts.map(a => a.name), onDay);
-  onDay(data.balances.length - 1);
+  drawBalance();
   drawRows();
 
   const count = data.remembered;
@@ -135,12 +124,42 @@ function draw() {
   $('forget-yes').hidden = $('forget-no').hidden = true;
 }
 
+function shownFlows() {
+  if (view === 'accounts') return data.accounts.map(flow => ({ flow, title: flow.name }));
+  return [{ flow: data.combined, title: data.accounts.length === 1 ? data.accounts[0].name : data.combined.name }];
+}
+
+function drawBalance() {
+  const several = data.accounts.length > 1, showIn = $('show-in').checked, showOut = $('show-out').checked;
+  const key = (colour, text) => {
+    const part = make('span', text);
+    part.prepend(make('i', '', { style: `background:${colour}` }));
+    return part;
+  };
+  const onDay = i => {
+    const [, date, balances] = data.balances[i], [moneyIn, moneyOut] = data.daily[i];
+    // Doubles as the colour key
+    $('balance-now').replaceChildren(make('span', date),
+      ...data.accounts.map((account, a) => key(ACCOUNT_COLOURS[a % ACCOUNT_COLOURS.length],
+        `${several ? account.name : 'Balance'} ${balances[a] === null ? 'not covered' : money(balances[a])}`)),
+      ...(showIn ? [key(IN_COLOUR, `In ${money(moneyIn)}`)] : []),
+      ...(showOut ? [key(OUT_COLOUR, `Out ${money(moneyOut)}`)] : []));
+  };
+  drawBalances($('balance'), data.balances, data.accounts.length, data.daily, showIn, showOut, $('flows').clientWidth, onDay);
+  onDay(data.balances.length - 1);
+}
+
+function balanceNote(flow) {
+  if (flow.from_balance) return `${money(flow.from_balance)} more went out than came in. That part was paid from money already in your `
+    + `${view === 'combined' && data.accounts.length > 1 ? 'accounts' : 'account'}, shown as "From balance".`;
+  if (flow.left_over) return `${money(flow.left_over)} of the money that came in wasn't spent, shown as "Left over".`;
+  return '';
+}
+
 function drawFlows() {
-  const flows = view === 'combined' ? [data.combined] : data.accounts;
-  const scale = 300 / Math.max(1, ...flows.map(flowSize));
-  $('flows').replaceChildren(...flows.map((flow, i) => {
+  const flows = shownFlows(), scale = flowScale(flows.map(f => f.flow)), width = $('flows').clientWidth;
+  $('flows').replaceChildren(...flows.map(({ flow, title }, i) => {
     const box = make('div', undefined, { class: 'flow' });
-    box.dataset.title = view === 'combined' && data.accounts.length === 1 ? data.accounts[0].name : flow.name;
     if (view === 'accounts') box.append(make('h2', flow.name));
     const totals = make('dl');
     for (const [label, value] of [['Opening balance', flow.opening], ['Money in', flow.in], ['Money out', flow.out],
@@ -150,22 +169,25 @@ function drawFlows() {
       totals.append(pair);
     }
     box.append(totals);
-    if (view === 'combined' && data.moved) {
-      box.append(make('p', `${money(data.moved)} moved between these accounts isn't counted.`));
-    }
+    const notes = [balanceNote(flow)];
+    if (view === 'combined' && data.moved) notes.push(`${money(data.moved)} moved between these accounts isn't counted.`);
+    if (notes.some(Boolean)) box.append(make('p', notes.filter(Boolean).join(' ')));
     if (!flowSize(flow)) {
       box.append(make('p', 'No money moved in this period.'));
       return box;
     }
-    const svg = svgEl('svg', { role: 'img', 'aria-label': `Where the money came from and went, ${box.dataset.title}` });
+    const svg = svgEl('svg', { role: 'img', 'aria-label': `Where the money came from and went, ${title}` });
     const account = view === 'combined' ? null : i;
-    drawFlow(svg, flow, scale, (way, category) => {
+    drawFlow(svg, flow, scale, width, (way, category) => {
       const same = picked && picked.way === way && picked.category === category && picked.account === account;
       picked = same ? null : { way, category, account };
       asking = null;
       shownRows = PAGE;
       markPicked();
       drawRows();
+      // Next to the diagram already, unless the window is narrow
+      if (picked) $('list').scrollIntoView({ block: 'nearest' });
+      $('list').scrollTop = 0;
     });
     box.append(svg);
     return box;
@@ -222,7 +244,7 @@ function isShown(t, search) {
     if (t.way !== picked.way || t.category !== picked.category) return false;
     if (picked.account === null ? t.own : t.account_index !== picked.account) return false;
   }
-  return !search || [t.payee, t.memo, t.category, t.date, t.account, money(t.cents)]
+  return !search || [t.payee, t.memo, t.category, t.date, t.name, t.account, money(t.cents)]
     .some(value => value.toLowerCase().includes(search));
 }
 
@@ -231,20 +253,24 @@ function drawRows() {
   const rows = data.transactions.filter(t => isShown(t, search))
     .sort((a, b) => b.day.localeCompare(a.day) || b.index - a.index);
   const where = picked && picked.account !== null ? `, ${data.accounts[picked.account].name}` : '';
-  $('list-title').textContent = `${picked ? picked.category + where : 'All transactions'} (${rows.length})`;
+  const total = rows.reduce((sum, t) => sum + t.cents, 0), count = `${rows.length} ${rows.length === 1 ? 'transaction' : 'transactions'}`;
+  $('list-title').textContent = picked ? picked.category + where : 'All transactions';
+  $('list-about').textContent = picked
+    ? `${count}, ${money(Math.abs(total))} ${picked.way}` : `${count}. Click a band in the diagram to see what's in it.`;
   $('show-all').hidden = !picked;
-  $('rows').closest('table').classList.toggle('several', data.accounts.length > 1);
+  const several = data.accounts.length > 1;
   $('rows').replaceChildren(...rows.slice(0, shownRows).flatMap(t => {
-    const row = make('tr'), payee = make('td', t.payee), category = make('td');
-    if (t.memo && t.memo !== 'EFTPOS') payee.append(make('small', t.memo));
-    if (t.own) payee.append(make('small', 'Between your accounts, so not counted in All accounts'));
+    const row = make('li'), about = make('div', t.payee, { class: 'about' }), side = make('div', money(t.cents), { class: 'side' });
+    if (t.memo && t.memo !== 'EFTPOS') about.append(make('small', t.memo));
+    about.append(make('small', several ? `${t.date}, ${t.account}` : t.date));
+    if (t.own) about.append(make('small', 'Between your accounts, so not counted in All accounts'));
     const select = categorySelect(t.way, t.category, `Category for ${t.payee}, ${t.date}`, chosen => {
       asking = { index: t.index, category: chosen };
       drawRows();
       document.querySelector('.asking button').focus();
     });
-    category.append(select);
-    row.append(make('td', t.date), payee, make('td', t.account, { class: 'account' }), category, make('td', money(t.cents)));
+    side.append(select);
+    row.append(about, side);
     if (!asking || asking.index !== t.index) return [row];
     select.value = asking.category;
     return [row, askWhich(t, asking.category)];
@@ -254,18 +280,27 @@ function drawRows() {
 
 // Just this one (a gift, say) or everything from the payee?
 function askWhich(t, category) {
-  const row = make('tr', undefined, { class: 'asking' }), cell = make('td', undefined, { colspan: 5 });
+  const row = make('li', undefined, { class: 'asking' });
   const count = data.transactions.filter(other => other.name === t.name && other.way === t.way).length;
   const one = make('button', 'Just this one'), every = make('button', `Everything from ${t.name} (${count})`);
   const cancel = make('button', 'Cancel');
   one.onclick = () => moveTo(t.index, category, false);
   every.onclick = () => moveTo(t.index, category, true);
   cancel.onclick = () => { asking = null; drawRows(); };
-  cell.append(make('p', `Move to ${category}:`), ...(t.single ? [one] : []), every, cancel);
-  row.append(cell);
+  row.append(make('p', `Move to ${category}:`), ...(t.single ? [one] : []), every, cancel);
   return row;
 }
 
+$('show-in').onchange = $('show-out').onchange = drawBalance;
+// The diagrams are drawn to fit, so draw them again when there's more or less room
+let drawnWidth = 0;
+new ResizeObserver(() => {
+  const width = $('flows').clientWidth;
+  if (!data.loaded || !width || width === drawnWidth) return;
+  drawnWidth = width;
+  drawFlows();
+  drawBalance();
+}).observe($('flows'));
 $('search').oninput = () => { shownRows = PAGE; asking = null; drawRows(); };
 $('show-all').onclick = () => { picked = null; markPicked(); drawRows(); };
 $('more-rows').onclick = () => { shownRows += PAGE; drawRows(); };

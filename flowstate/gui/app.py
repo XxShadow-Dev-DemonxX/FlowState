@@ -94,6 +94,14 @@ def has_webview2() -> bool:
     return winforms.renderer == "edgechromium"
 
 
+def window_size() -> tuple[int, int]:
+    # Big enough for everything side by side, but not bigger than the screen at its current scaling
+    user32 = ctypes.windll.user32
+    scale = user32.GetDpiForSystem() / 96
+    screen_width, screen_height = (int(user32.GetSystemMetrics(i) / scale) for i in (0, 1))
+    return min(1440, screen_width - 40), min(940, screen_height - 80)
+
+
 def main():
     if not has_webview2():
         message = ("Flowstate needs the Microsoft Edge WebView2 Runtime, which is free from Microsoft's website. "
@@ -111,6 +119,8 @@ def main():
     if port := os.environ.get("FLOWSTATE_TEST_PORT"):  # lets a test drive the window
         webview.settings["REMOTE_DEBUGGING_PORT"] = int(port)
     api = Api(Session(answers), problem)
-    api._window = webview.create_window(f"Flowstate {__version__}", html=page(), js_api=api, width=1180, height=900,
+    width, height = window_size()
+    api._window = webview.create_window(f"Flowstate {__version__}", html=page(), js_api=api,
+                                        width=width, height=height,
                                         min_size=(820, 600), background_color="#F6F6F3")
     webview.start()

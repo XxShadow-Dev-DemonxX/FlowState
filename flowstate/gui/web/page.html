@@ -9,10 +9,33 @@
 <body>
 <main>
   <section id="start">
-    <h1>Drop your bank CSV files here</h1>
-    <p>You can drop several at once, for one account or more. They're read on this computer and never uploaded.</p>
-    <button id="browse">Browse…</button>
-    <p class="problem" id="start-problem" role="alert"></p>
+    <div id="drop">
+      <h1>Drop your bank CSV files here</h1>
+      <p>You can drop several at once, for one account or more.</p>
+      <button id="browse">Browse…</button>
+      <p class="problem" id="start-problem" role="alert"></p>
+    </div>
+    <div id="guide">
+      <div>
+        <h2>Getting your files from ASB</h2>
+        <ol>
+          <li>In ASB internet banking, open an account and choose the dates you want.</li>
+          <li>Export it as <b>CSV - Generic (Opening/Closing + Running)</b>. If the names are different, pick the CSV that includes balances.</li>
+          <li>Do the same for your other accounts, so money moved between them isn't counted as income or spending.</li>
+          <li>Drop the files above.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>What you'll see</h2>
+        <ul>
+          <li>A diagram of where your money came from and what it went on. Click any part of it to see the transactions behind it.</li>
+          <li>Your transactions sorted into categories. You're asked about the ones it doesn't recognise, and it remembers your answers.</li>
+          <li>Your balance over time, with money in and out each day.</li>
+          <li>An Excel workbook or a picture of the diagram, if you want to keep one.</li>
+        </ul>
+      </div>
+    </div>
+    <p id="private">Only ASB is supported for now. Your files are read on this computer and never uploaded.</p>
   </section>
 
   <div id="money" hidden>
@@ -28,44 +51,50 @@
     <p id="message" role="status"></p>
     <ul id="notices"></ul>
 
-    <div class="tabs" id="tabs" role="group" aria-label="Accounts to show">
-      <button data-view="combined">All accounts together</button>
-      <button data-view="accounts">By account</button>
-    </div>
-    <div id="flows"></div>
+    <div id="panes">
+      <div id="picture">
+        <div class="tabs" id="tabs" role="group" aria-label="Accounts to show">
+          <button data-view="combined">All accounts together</button>
+          <button data-view="accounts">By account</button>
+        </div>
+        <div id="flows"></div>
 
-    <section id="questions-section">
-      <h2 id="questions-title"></h2>
-      <p>Pick a category and it's used for everything from that payee, now and next time.</p>
-      <ul id="questions"></ul>
-      <button id="more-questions"></button>
-    </section>
+        <section>
+          <div class="list-head">
+            <h2>Balance</h2>
+            <label><input type="checkbox" id="show-in"> Money in</label>
+            <label><input type="checkbox" id="show-out"> Money out</label>
+          </div>
+          <p id="balance-now"></p>
+          <svg id="balance" role="img" aria-label="Balance at the end of each day"></svg>
+        </section>
 
-    <section>
-      <h2>Balance</h2>
-      <p id="balance-now"></p>
-      <svg id="balance" role="img" aria-label="Balance at the end of each day"></svg>
-    </section>
+        <section id="questions-section">
+          <h2 id="questions-title"></h2>
+          <p>Pick a category and it's used for everything from that payee, now and next time.</p>
+          <ul id="questions"></ul>
+          <button id="more-questions"></button>
+        </section>
 
-    <section>
-      <div class="list-head">
-        <h2 id="list-title"></h2>
-        <button id="show-all">Show all</button>
-        <input id="search" type="search" placeholder="Search transactions" aria-label="Search transactions">
+        <footer>
+          <span id="remembered"></span>
+          <button id="forget">Forget them</button>
+          <button id="forget-yes" hidden>Yes, forget them</button>
+          <button id="forget-no" hidden>Keep them</button>
+        </footer>
       </div>
-      <table>
-        <thead><tr><th>Date</th><th>Payee</th><th class="account">Account</th><th>Category</th><th>Amount</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <button id="more-rows">Show more</button>
-    </section>
 
-    <footer>
-      <span id="remembered"></span>
-      <button id="forget">Forget them</button>
-      <button id="forget-yes" hidden>Yes, forget them</button>
-      <button id="forget-no" hidden>Keep them</button>
-    </footer>
+      <div id="list">
+        <div class="list-head">
+          <h2 id="list-title"></h2>
+          <button id="show-all">Show all</button>
+        </div>
+        <p id="list-about"></p>
+        <input id="search" type="search" placeholder="Search transactions" aria-label="Search transactions">
+        <ul id="rows"></ul>
+        <button id="more-rows">Show more</button>
+      </div>
+    </div>
   </div>
   <input type="file" id="picker" accept=".csv" multiple hidden>
 </main>

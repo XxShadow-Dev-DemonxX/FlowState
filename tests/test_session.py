@@ -120,6 +120,10 @@ def test_balances_and_json(session):
     assert len(view["balances"]) == 31
     assert view["balances"][0] == ["2025-07-01", "01 Jul 2025", [10750, 5000]]
     assert view["balances"][-1][2] == [3000, 2000]
+    # The transfer between the accounts on the 3rd isn't money in or out
+    assert len(view["daily"]) == 31
+    assert [d for d in view["daily"] if any(d)] == [[10000, 0], [0, 1250], [0, 750], [0, 750], [0, 8000]]
+    assert view["daily"][8] == [0, 8000]
 
 
 def test_saving_excel(session, tmp_path):

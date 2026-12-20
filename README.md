@@ -1,6 +1,6 @@
 # Flowstate: a personal finance analyser
 
-_README last updated: 19 December 2026 (version 3.0.0)_
+_README last updated: 19 December 2026 (version 3.1.0)_
 
 A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
 Built with privacy first - everything happens on your own computer.
@@ -119,7 +119,14 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 
 ## Versions
 
-**Version 3: Flowstate** (December 2026, current)
+**Version 3.1** (December 2026, current)
+
+- Transactions sit beside the diagram, so clicking a band shows them straight away.
+- Percentages on the diagram, and an explanation of "From balance" and "Left over".
+- Money in and out for each day can be shown on the balance chart.
+- The first screen explains how to get your files from ASB and what you'll see.
+
+**Version 3: Flowstate** (December 2026)
 
 The tool is now about seeing your money, and the Excel workbook is an optional extra.
 

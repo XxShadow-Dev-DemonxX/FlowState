@@ -8,7 +8,7 @@ from test_session import EVERYDAY
 
 from flowstate.answers import Answers
 from flowstate.categories import INCOME, SPENDING, UNCATEGORISED
-from flowstate.gui.app import SCRIPTS, WEB, Api, page
+from flowstate.gui.app import SCRIPTS, WEB, Api, page, window_size
 from flowstate.gui.session import Session
 
 
@@ -42,6 +42,18 @@ def test_page_only_runs_its_own_scripts_and_loads_nothing():
 def test_page_never_builds_html_from_text():
     ours = "".join((WEB / name).read_text("utf-8") for name in ("page.js", "diagrams.js"))
     assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(", ours)
+
+
+def test_window_fits_the_screen(monkeypatch):
+    class Screen:  # 1920 x 1080 at 150%
+        def GetDpiForSystem(self):
+            return 144
+
+        def GetSystemMetrics(self, i):
+            return (1920, 1080)[i]
+
+    monkeypatch.setattr("flowstate.gui.app.ctypes.windll", type("Dll", (), {"user32": Screen()}))
+    assert window_size() == (1240, 640)
 
 
 def test_every_category_has_a_colour():
