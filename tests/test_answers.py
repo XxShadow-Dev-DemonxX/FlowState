@@ -4,7 +4,7 @@ import pytest
 from conftest import ACCOUNT, statement, tx
 
 from flowstate.answers import Answers, default_path
-from flowstate.categories import move, sort_transactions
+from flowstate.categories import add_category, move, rename_category, sort_transactions
 from flowstate.errors import StatementError
 
 
@@ -52,7 +52,9 @@ def test_nothing_is_written_until_an_answer(path):
     assert not path.parent.exists()
 
 
-@pytest.mark.parametrize("content", ["", "not json", "[]", '{"payees": {}}', '{"payees": {"in": {"A": 1}, "out": {}}, "single": {}}'])
+@pytest.mark.parametrize("content", ["", "not json", "[]", '{"payees": {}}', '{"payees": {"in": {"A": 1}, "out": {}}, "single": {}}',
+                                     '{"payees": {"in": {}, "out": {}}, "single": {}, "names": []}',
+                                     '{"payees": {"in": {}, "out": {}}, "single": {}, "names": {"in": {"added-1": ""}}}'])
 def test_damaged_file_is_reported_and_left_alone(path, content):
     path.parent.mkdir()
     path.write_text(content, encoding="utf-8")
@@ -78,3 +80,40 @@ def test_folder_that_cant_be_made(tmp_path):
 def test_default_path(monkeypatch):
     monkeypatch.setenv("LOCALAPPDATA", "C:/Somewhere")
     assert default_path().as_posix() == "C:/Somewhere/Flowstate/categories.json"
+
+
+def test_own_categories_are_there_next_time(path):
+    answers = Answers(path)
+    stocks = add_category("Stocks", "in", answers)
+    rename_category("Health", "Gym", "out", answers)
+    again = Answers(path)
+    assert again.names == {"in": {stocks: "Stocks"}, "out": {"Health": "Gym"}}
+
+
+def test_file_from_before_own_categories(path):
+    path.parent.mkdir()
+    path.write_text('{"payees": {"in": {}, "out": {"BOOK NOOK": "Shopping"}}, "single": {"1/2": "Gifts"}}', encoding="utf-8")
+    answers = Answers(path)
+    assert answers.payees["out"] == {"BOOK NOOK": "Shopping"} and answers.single == {"1/2": "Gifts"}
+    assert answers.names == {"in": {}, "out": {}}
+
+
+def test_clear_keeps_own_categories(path):
+    save_some(path)
+    answers = Answers(path)
+    stocks = add_category("Stocks", "in", answers)
+    answers.clear()
+    again = Answers(path)
+    assert again.names["in"] == {stocks: "Stocks"}
+    assert again.payees == {"in": {}, "out": {}} and again.single == {}
+
+
+def test_nothing_changes_if_it_cant_be_saved(tmp_path):
+    (tmp_path / "file").write_text("")
+    answers = Answers(tmp_path / "file" / "categories.json")
+    [item] = sort_transactions([statement([tx(1, -5, "BOOK NOOK")], closing=0)], answers)
+    for change in (lambda: add_category("Stocks", "in", answers), lambda: rename_category("Health", "Gym", "out", answers),
+                   lambda: move(item, "Shopping", answers, whole_payee=True)):
+        with pytest.raises(StatementError, match="Couldn't save"):
+            change()
+    assert answers.payees == answers.names == {"in": {}, "out": {}}

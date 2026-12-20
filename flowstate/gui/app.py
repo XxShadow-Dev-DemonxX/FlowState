@@ -50,6 +50,15 @@ class Api:
     def move(self, index: int, category: str, whole_payee: bool) -> dict:
         return self._do(self._session.move, index, category, whole_payee)
 
+    def add_category(self, way: str, name: str) -> dict:
+        return self._do(self._session.add_category, way, name)
+
+    def rename_category(self, way: str, category: str, name: str) -> dict:
+        return self._do(self._session.rename_category, way, category, name)
+
+    def delete_category(self, way: str, category: str) -> dict:
+        return self._do(self._session.delete_category, way, category)
+
     def forget_answers(self) -> dict:
         return self._do(self._session.forget_answers)
 

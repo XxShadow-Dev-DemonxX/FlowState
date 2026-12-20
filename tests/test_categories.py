@@ -12,12 +12,17 @@ from flowstate.categories import (
     INCOME,
     SPENDING,
     UNCATEGORISED,
+    add_category,
+    category_names,
     category_totals,
+    delete_category,
     move,
     payee_name,
     questions,
+    rename_category,
     sort_transactions,
 )
+from flowstate.errors import StatementError
 from flowstate.keywords import INCOME_KEYWORDS, SPENDING_KEYWORDS
 from flowstate.model import Account
 
@@ -144,3 +149,88 @@ def test_every_cent_lands_in_one_category(rows):
     assert len(items) == len(rows)
     assert sum(totals["in"].values()) == ledger.money_in(s)
     assert sum(totals["out"].values()) == ledger.money_out(s)
+
+
+def names(way, answers):
+    return list(category_names(way, answers).values())
+
+
+def test_adding_a_category():
+    answers = Answers()
+    stocks = add_category("  Stocks ", "in", answers)
+    assert names("in", answers) == ["Wages", "Allowance", "Payments from people", "Gifts", "Refunds", "Stocks", "Transfers", "Other"]
+    assert "Stocks" not in names("out", answers)
+    [item] = sort(tx(1, 50, "BROKER LTD"), answers=answers)
+    move(item, stocks, answers, whole_payee=True)
+    [item] = sort(tx(9, 80, "Broker Ltd"), answers=answers)
+    assert (item.category, item.source) == (stocks, "you")
+
+
+def test_same_name_on_both_sides_is_two_categories():
+    answers = Answers()
+    assert add_category("Stocks", "in", answers) != add_category("Stocks", "out", answers)
+
+
+@pytest.mark.parametrize("name, message", [
+    ("", "Type a name"), ("  ", "Type a name"), ("a\x00b", "Type a name"), ("x" * 25, "too long"),
+    ("health", "already used"), ("Uncategorised", "already used"), ("from balance", "already used"), ("Left over", "already used"),
+])
+def test_names_that_arent_allowed(name, message):
+    answers = Answers()
+    with pytest.raises(StatementError, match=message):
+        add_category(name, "out", answers)
+    with pytest.raises(StatementError, match=message):
+        rename_category("Bills", name, "out", answers)
+    assert names("out", answers) == SPENDING
+
+
+def test_keywords_and_answers_follow_a_rename():
+    answers = Answers()
+    txs = [tx(1, -5, "CITYFITNESS"), tx(2, -6, "SOME SHOP", bank_id="1")]
+    move(sort(*txs)[1], "Health", answers, whole_payee=False)
+    rename_category("Health", "Gym", "out", answers)
+    assert [i.category for i in sort(*txs, answers=answers)] == ["Health", "Health"]
+    assert category_names("out", answers)["Health"] == "Gym"
+    rename_category("Health", "gym", "out", answers)  # only the case
+    rename_category("Health", "Health", "out", answers)
+    assert answers.names["out"] == {}
+
+
+def test_renaming_one_side_leaves_the_other():
+    answers = Answers()
+    rename_category("Gifts", "Presents", "in", answers)
+    assert "Presents" in names("in", answers) and "Gifts" in names("out", answers)
+
+
+def test_a_freed_name_can_be_used_again():
+    answers = Answers()
+    rename_category("Health", "Gym", "out", answers)
+    health = add_category("Health", "out", answers)
+    assert sort(tx(1, -5, "CITYFITNESS"), answers=answers)[0].category == "Health"  # still the one called Gym
+    assert category_names("out", answers)[health] == "Health"
+    with pytest.raises(StatementError, match="already used"):
+        rename_category("Health", "Health", "out", answers)
+
+
+def test_deleting_sorts_its_transactions_again():
+    answers = Answers()
+    mine, other = add_category("Mine", "out", answers), add_category("Other mine", "out", answers)
+    txs = [tx(1, -5, "CORNER CAFE"), tx(2, -6, "SOMETHING NEW", bank_id="1"), tx(3, -7, "BOOK NOOK")]
+    items = sort(*txs, answers=answers)
+    move(items[0], mine, answers, whole_payee=True)
+    move(items[1], mine, answers, whole_payee=False)
+    move(items[2], other, answers, whole_payee=True)
+    delete_category(mine, "out", answers)
+    assert [i.category for i in sort(*txs, answers=answers)] == ["Eating out", UNCATEGORISED, other]
+    assert add_category("Newer", "in", answers) == mine  # the id is free, and nothing points at it
+    assert answers.single == {}
+
+
+def test_categories_that_cant_be_changed():
+    answers = Answers()
+    mine = add_category("Mine", "out", answers)
+    for category, way in [("Health", "out"), (mine, "in"), ("added-9", "out")]:
+        with pytest.raises(ValueError):
+            delete_category(category, way, answers)
+    with pytest.raises(ValueError):
+        rename_category("Nope", "Something", "out", answers)

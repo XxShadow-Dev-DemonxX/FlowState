@@ -43,6 +43,7 @@
       <div><h1>Where your money went</h1><p id="period"></p></div>
       <div class="buttons">
         <button id="add">Add files…</button>
+        <button id="edit-categories">Categories…</button>
         <button id="save-excel">Save as Excel…</button>
         <button id="save-image">Save diagram…</button>
         <button id="again">Start again</button>
@@ -96,6 +97,25 @@
       </div>
     </div>
   </div>
+  <dialog id="categories" aria-labelledby="categories-title">
+    <div class="list-head">
+      <h2 id="categories-title">Categories</h2>
+      <button id="categories-done">Done</button>
+    </div>
+    <p>Rename them to suit you, or add your own. Anything already sorted stays where it is.</p>
+    <p class="problem" id="categories-problem" role="alert"></p>
+    <div id="categories-lists"></div>
+  </dialog>
+
+  <dialog id="new-category" aria-labelledby="new-title">
+    <form id="new-form">
+      <h2 id="new-title"></h2>
+      <input id="new-name" maxlength="24" aria-label="Name" autofocus>
+      <p class="problem" id="new-problem" role="alert"></p>
+      <button>Add</button>
+      <button type="button" id="new-cancel">Cancel</button>
+    </form>
+  </dialog>
   <input type="file" id="picker" accept=".csv" multiple hidden>
 </main>
 {{scripts}}

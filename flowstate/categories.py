@@ -1,11 +1,14 @@
 # Sorts transactions into categories: what the user said before, then what the bank says,
-# then keywords. Anything left is for the user to sort
+# then keywords. Anything left is for the user to sort.
+# Each category has an id that never changes: its first name, or added-1, added-2... for the user's
+# own. Renaming only changes the name shown, so keywords and saved answers still work
 
 import re
 from dataclasses import dataclass
 from decimal import Decimal
 
 from flowstate.answers import Answers
+from flowstate.errors import StatementError
 from flowstate.keywords import INCOME_KEYWORDS, PLACES, SPENDING_KEYWORDS
 from flowstate.model import Account, Statement, Transaction
 
@@ -14,8 +17,12 @@ TRANSFERS = "Transfers"
 SPENDING = ["Groceries", "Eating out", "Transport", "Subscriptions", "Bills", "Rent", "Shopping", "Entertainment",
             "Health", "Gifts", "Payments to people", TRANSFERS, "Other"]
 INCOME = ["Wages", "Allowance", "Payments from people", "Gifts", "Refunds", TRANSFERS, "Other"]
+BUILT_IN = {"in": INCOME, "out": SPENDING}
+NOT_ALLOWED = [UNCATEGORISED, "From balance", "Left over"]  # these mean something else in the diagram
+LONGEST_NAME = 24
 
 _CARD_REFUND = re.compile(r"D/C FROM [A-Z]{3} [\d,.]+$")  # e.g. D/C FROM USD 30.00, with the shop in the memo
+_ADDED = re.compile(r"added-(\d+)")
 _PLACE = re.compile(rf"\s*({'|'.join(PLACES)})$")
 
 
@@ -43,8 +50,54 @@ def way(t: Transaction) -> str:
     return "in" if t.amount > 0 else "out"
 
 
-def choices(t: Transaction) -> list[str]:
-    return INCOME if t.amount > 0 else SPENDING
+def category_names(way: str, answers: Answers) -> dict[str, str]:
+    # {id: name}, with the user's own before Transfers and Other
+    names = answers.names[way]
+    built_in = [(c, names.get(c, c)) for c in BUILT_IN[way]]
+    added = [(c, name) for c, name in names.items() if _ADDED.fullmatch(c)]
+    return dict(built_in[:-2] + added + built_in[-2:])
+
+
+def _checked_name(name: str, way: str, answers: Answers, category: str | None = None) -> str:
+    name = " ".join(name.split())
+    if not name or not name.isprintable():
+        raise StatementError("Type a name for the category.")
+    if len(name) > LONGEST_NAME:
+        raise StatementError(f"That name is too long. Keep it to {LONGEST_NAME} characters.")
+    others = [n for c, n in category_names(way, answers).items() if c != category]
+    if name.casefold() in (n.casefold() for n in others + NOT_ALLOWED):
+        raise StatementError(f"\"{name}\" is already used. Pick another name.")
+    return name
+
+
+def add_category(name: str, way: str, answers: Answers) -> str:
+    name = _checked_name(name, way, answers)
+    used = {c for names in answers.names.values() for c in names}
+    number = next(n for n in range(1, len(used) + 2) if f"added-{n}" not in used)
+    with answers.changes():
+        answers.names[way][f"added-{number}"] = name
+    return f"added-{number}"
+
+
+def rename_category(category: str, name: str, way: str, answers: Answers) -> None:
+    if category not in category_names(way, answers):
+        raise ValueError(f"no category {category}")
+    name = _checked_name(name, way, answers, category)
+    with answers.changes():
+        if name == category:
+            answers.names[way].pop(category, None)  # back to its first name
+        else:
+            answers.names[way][category] = name
+
+
+def delete_category(category: str, way: str, answers: Answers) -> None:
+    # Only the user's own. What was in it gets sorted again
+    if not _ADDED.fullmatch(category) or category not in answers.names[way]:
+        raise ValueError(f"{category} can't be deleted")
+    with answers.changes():
+        del answers.names[way][category]
+        answers.payees[way] = {payee: c for payee, c in answers.payees[way].items() if c != category}
+        answers.single = {key: c for key, c in answers.single.items() if c != category}
 
 
 def payee_name(t: Transaction) -> str:
@@ -77,7 +130,7 @@ def _keyword_category(text: str, keywords: dict[str, list[str]]) -> str | None:
 def _sort(account: Account, t: Transaction, answers: Answers) -> tuple[str, str]:
     name = payee_name(t)
     for answer in (answers.single.get(single_key(account, t)), answers.payees[way(t)].get(name)):
-        if answer in choices(t):
+        if answer in category_names(way(t), answers):
             return answer, "you"
     if t.type.startswith("TFR"):
         return TRANSFERS, "bank"
@@ -115,14 +168,14 @@ def category_totals(items: list[Sorted]) -> dict[str, dict[str, Decimal]]:
 def move(item: Sorted, category: str, answers: Answers, whole_payee: bool) -> None:
     # Puts one transaction, or everything from its payee, in a category and remembers it
     t = item.transaction
-    if category not in choices(t):
+    if category not in category_names(way(t), answers):
         raise ValueError(f"{category} isn't a category for this transaction")
     key = single_key(item.account, t)
-    if whole_payee:
-        answers.payees[way(t)][payee_name(t)] = category
-        answers.single.pop(key, None)  # or its own earlier answer would still win
-    elif key:
-        answers.single[key] = category
-    else:
+    if not whole_payee and not key:
         raise ValueError("this transaction has no bank id, so it can't be moved on its own")
-    answers.save()
+    with answers.changes():
+        if whole_payee:
+            answers.payees[way(t)][payee_name(t)] = category
+            answers.single.pop(key, None)  # or its own earlier answer would still win
+        else:
+            answers.single[key] = category

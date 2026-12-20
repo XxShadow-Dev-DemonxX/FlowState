@@ -2,12 +2,16 @@
 // ever goes in as textContent, so it can't become part of the page
 
 const $ = id => document.getElementById(id);
-const FEW = 6, PAGE = 150;
+const FEW = 6, PAGE = 150, NEW = 'new';
 let data = { loaded: false };
 let view = 'combined';  // or 'accounts'
 let picked = null;  // the band that was clicked, {way, category, account}
 let asking = null;  // the transaction being moved, {index, category}
 let allQuestions = false, shownRows = PAGE;
+
+// Categories have an id that stays the same and a name the user can change.
+// Uncategorised, From balance and Left over aren't in the list, and their id is their name
+const nameOf = (way, id) => data.categories[way].find(category => category.id === id)?.name ?? id;
 
 function make(tag, text, attributes = {}) {
   const element = document.createElement(tag);
@@ -87,7 +91,7 @@ async function save(button, action) {
 $('save-excel').onclick = () => save($('save-excel'), () => pywebview.api.save_excel());
 $('save-image').onclick = () => save($('save-image'), async () => {
   const flows = shownFlows();
-  return flows.some(f => flowSize(f.flow)) ? pywebview.api.save_image(await flowsAsPng(flows)) : { error: "There's no diagram to save." };
+  return flows.some(f => flowSize(f.flow)) ? pywebview.api.save_image(await flowsAsPng(flows, nameOf)) : { error: "There's no diagram to save." };
 });
 
 // --- page ---
@@ -178,7 +182,7 @@ function drawFlows() {
     }
     const svg = svgEl('svg', { role: 'img', 'aria-label': `Where the money came from and went, ${title}` });
     const account = view === 'combined' ? null : i;
-    drawFlow(svg, flow, scale, width, (way, category) => {
+    drawFlow(svg, flow, scale, width, nameOf, (way, category) => {
       const same = picked && picked.way === way && picked.category === category && picked.account === account;
       picked = same ? null : { way, category, account };
       asking = null;
@@ -207,11 +211,17 @@ function markPicked() {
 
 function categorySelect(way, current, label, onChoose) {
   const select = make('select', undefined, { 'aria-label': label });
-  const sorted = data.choices[way].includes(current);
+  const sorted = data.categories[way].some(category => category.id === current);
   if (!sorted) select.append(make('option', current ?? 'Choose…', { value: '' }));
-  for (const category of data.choices[way]) select.append(make('option', category, { value: category }));
+  for (const { id, name } of data.categories[way]) select.append(make('option', name, { value: id }));
+  select.append(make('option', 'New category…', { value: NEW }));
   select.value = sorted ? current : '';
-  select.onchange = () => select.value && onChoose(select.value);
+  select.onchange = () => {
+    if (select.value === NEW) {
+      select.value = sorted ? current : '';
+      askNew(way, onChoose);
+    } else if (select.value) onChoose(select.value);
+  };
   return select;
 }
 
@@ -233,9 +243,9 @@ function drawQuestions() {
 }
 
 async function moveTo(index, category, wholePayee) {
-  const name = data.transactions[index].name;
+  const { name, way } = data.transactions[index];
   if (show(await pywebview.api.move(index, category, wholePayee))) {
-    say(wholePayee ? `${name} is now in ${category}.` : `Moved one transaction to ${category}.`);
+    say(wholePayee ? `${name} is now in ${nameOf(way, category)}.` : `Moved one transaction to ${nameOf(way, category)}.`);
   }
 }
 
@@ -244,7 +254,7 @@ function isShown(t, search) {
     if (t.way !== picked.way || t.category !== picked.category) return false;
     if (picked.account === null ? t.own : t.account_index !== picked.account) return false;
   }
-  return !search || [t.payee, t.memo, t.category, t.date, t.name, t.account, money(t.cents)]
+  return !search || [t.payee, t.memo, nameOf(t.way, t.category), t.date, t.name, t.account, money(t.cents)]
     .some(value => value.toLowerCase().includes(search));
 }
 
@@ -254,7 +264,7 @@ function drawRows() {
     .sort((a, b) => b.day.localeCompare(a.day) || b.index - a.index);
   const where = picked && picked.account !== null ? `, ${data.accounts[picked.account].name}` : '';
   const total = rows.reduce((sum, t) => sum + t.cents, 0), count = `${rows.length} ${rows.length === 1 ? 'transaction' : 'transactions'}`;
-  $('list-title').textContent = picked ? picked.category + where : 'All transactions';
+  $('list-title').textContent = picked ? nameOf(picked.way, picked.category) + where : 'All transactions';
   $('list-about').textContent = picked
     ? `${count}, ${money(Math.abs(total))} ${picked.way}` : `${count}. Click a band in the diagram to see what's in it.`;
   $('show-all').hidden = !picked;
@@ -287,9 +297,100 @@ function askWhich(t, category) {
   one.onclick = () => moveTo(t.index, category, false);
   every.onclick = () => moveTo(t.index, category, true);
   cancel.onclick = () => { asking = null; drawRows(); };
-  row.append(make('p', `Move to ${category}:`), ...(t.single ? [one] : []), every, cancel);
+  row.append(make('p', `Move to ${nameOf(t.way, category)}:`), ...(t.single ? [one] : []), every, cancel);
   return row;
 }
+
+// --- categories ---
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const SIDES = { in: 'Money in', out: 'Money out' };
+
+// Adds a category and returns its id, or shows why it couldn't
+async function addCategory(way, name, problem) {
+  const before = data.categories[way].map(category => category.id);
+  const result = await pywebview.api.add_category(way, name);
+  if (result.error) { problem.textContent = result.error; return null; }
+  show(result);
+  return data.categories[way].find(category => !before.includes(category.id)).id;
+}
+
+// A small box for a new name, from one of the category lists
+function askNew(way, onAdded) {
+  $('new-title').textContent = `New category for ${SIDES[way].toLowerCase()}`;
+  $('new-name').value = $('new-problem').textContent = '';
+  $('new-form').onsubmit = async event => {
+    event.preventDefault();
+    const id = await addCategory(way, $('new-name').value, $('new-problem'));
+    if (!id) return;
+    $('new-category').close();
+    onAdded(id);
+  };
+  $('new-category').showModal();
+}
+
+let changing = null;  // the category being renamed or deleted, {way, id, deleting}
+
+function drawCategories() {
+  $('categories-lists').replaceChildren(...Object.keys(SIDES).map(way => {
+    const side = make('div'), list = make('ul'), form = make('form'), input = make('input', undefined,
+      { placeholder: 'New category', 'aria-label': `New category for ${SIDES[way].toLowerCase()}`, maxlength: 24 });
+    list.append(...data.categories[way].map(category => categoryRow(way, category)));
+    form.append(input, make('button', 'Add'));
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (!await addCategory(way, input.value, $('categories-problem'))) return;
+      redrawCategories(null);
+      $('categories-lists').querySelectorAll('form.adding input')[way === 'in' ? 0 : 1].focus();
+    };
+    form.className = 'adding';
+    side.append(make('h3', SIDES[way]), list, form);
+    return side;
+  }));
+}
+
+function redrawCategories(next) {
+  changing = next;
+  $('categories-problem').textContent = '';
+  drawCategories();
+}
+
+async function changeCategory(call) {
+  const result = await call;
+  if (result.error) { $('categories-problem').textContent = result.error; return; }
+  show(result);
+  redrawCategories(null);
+}
+
+function categoryRow(way, { id, name, count }) {
+  const row = make('li'), swatch = make('i', '', { style: `background:${colourOf(id)}` });
+  const button = (text, onclick) => Object.assign(make('button', text, { type: 'button' }), { onclick });
+  const here = changing && changing.way === way && changing.id === id;
+  if (here && changing.deleting) {
+    row.append(swatch, make('span', `Delete ${name}?${count ? ` ${plural(count, 'transaction')} will be sorted again.` : ''}`),
+      button('Delete', () => {
+        if (picked && picked.way === way && picked.category === id) picked = null;
+        changeCategory(pywebview.api.delete_category(way, id));
+      }), button('Keep', () => redrawCategories(null)));
+  } else if (here) {
+    const form = make('form'), input = make('input', undefined, { 'aria-label': `New name for ${name}`, maxlength: 24 });
+    input.value = name;
+    form.append(swatch, input, make('button', 'Save'), button('Cancel', () => redrawCategories(null)));
+    form.onsubmit = event => { event.preventDefault(); changeCategory(pywebview.api.rename_category(way, id, input.value)); };
+    row.append(form);
+    setTimeout(() => input.select());
+  } else {
+    const about = make('span', name);
+    if (count) about.append(make('small', plural(count, 'transaction')));
+    row.append(swatch, about, button('Rename', () => redrawCategories({ way, id })));
+    if (id.startsWith('added-')) row.append(button('Delete', () => redrawCategories({ way, id, deleting: true })));
+  }
+  return row;
+}
+
+$('edit-categories').onclick = () => { redrawCategories(null); $('categories').showModal(); };
+$('categories-done').onclick = () => $('categories').close();
+$('new-cancel').onclick = () => $('new-category').close();
 
 $('show-in').onchange = $('show-out').onchange = drawBalance;
 // The diagrams are drawn to fit, so draw them again when there's more or less room

@@ -1,19 +1,22 @@
 # What the window shows and does, without any window code so it can be tested.
 # Everything goes to the page as plain lists and dicts, with money in cents
 
+from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
 from flowstate import summary, transfers
 from flowstate.answers import Answers
 from flowstate.categories import (
-    INCOME,
-    SPENDING,
     Sorted,
+    add_category,
+    category_names,
     category_totals,
+    delete_category,
     move,
     payee_name,
     questions,
+    rename_category,
     single_key,
     sort_transactions,
     way,
@@ -55,6 +58,16 @@ class Session:
 
     def move(self, index: int, category: str, whole_payee: bool) -> None:
         move(self.items[index], category, self.answers, whole_payee)
+        self._sort()
+
+    def add_category(self, way: str, name: str) -> None:
+        add_category(name, way, self.answers)
+
+    def rename_category(self, way: str, category: str, name: str) -> None:
+        rename_category(category, name, way, self.answers)
+
+    def delete_category(self, way: str, category: str) -> None:
+        delete_category(category, way, self.answers)
         self._sort()
 
     def forget_answers(self) -> None:
@@ -110,9 +123,13 @@ class Session:
                 "payee": q.payee, "way": q.way, "cents": cents(q.total), "count": len(q.items),
                 "memo": q.items[0].transaction.memo, "index": position[id(q.items[0])],
             } for q in questions(self.items)],
-            "choices": {"in": INCOME, "out": SPENDING},
+            "categories": {w: self._categories(w) for w in ("in", "out")},
             "remembered": sum(map(len, self.answers.payees.values())) + len(self.answers.single),
         }
+
+    def _categories(self, w: str) -> list[dict]:
+        used = Counter(i.category for i in self.items if way(i.transaction) == w)
+        return [{"id": c, "name": name, "count": used[c]} for c, name in category_names(w, self.answers).items()]
 
     def _flow(self, totals: summary.Totals, items: list[Sorted]) -> dict:
         by_category = category_totals(items)

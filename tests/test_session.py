@@ -105,6 +105,26 @@ def test_questions_and_moving(session):
     assert len(session.view()["questions"]) == 2
 
 
+def test_own_categories(session):
+    session.add_files([SAVINGS])
+    session.add_category("in", "Stocks")
+    session.rename_category("out", "Bills", "Power and phone")
+    view = session.view()
+    stocks = next(c for c in view["categories"]["in"] if c["name"] == "Stocks")
+    assert stocks["count"] == 0
+    assert {"id": "Bills", "name": "Power and phone", "count": 0} in view["categories"]["out"]
+
+    session.move(index_of(view, "MB TRANSFER"), stocks["id"], whole_payee=False)
+    view = session.view()
+    assert view["combined"]["income"] == [[stocks["id"], 5000]]
+    assert {**stocks, "count": 1} in view["categories"]["in"]
+
+    session.delete_category("in", stocks["id"])
+    view = session.view()
+    assert view["combined"]["income"] == [["Transfers", 5000]]
+    assert stocks["id"] not in [c["id"] for c in view["categories"]["in"]]
+
+
 def test_start_again_keeps_answers(session):
     session.add_files([EVERYDAY])
     session.move(index_of(session.view(), "BOOK NOOK"), "Shopping", whole_payee=True)

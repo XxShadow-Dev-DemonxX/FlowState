@@ -8,6 +8,9 @@ const COLOURS = {
   'Allowance': '#78a35a', 'Refunds': '#4f9aa8', 'Transfers': '#6674b0', 'From balance': '#2f8c93',
   'Left over': '#2f8c93', 'Other': '#7b736b', 'Uncategorised': '#969c98',
 };
+// For categories the user adds, which have ids like added-1
+const ADDED_COLOURS = ['#4a7bd0', '#d4953a', '#a14f8f', '#5b8f8a', '#b5483a', '#8fa03a', '#7a5cc0', '#a87f62'];
+const colourOf = category => COLOURS[category] ?? ADDED_COLOURS[(category.split('-')[1] - 1) % ADDED_COLOURS.length];
 const ACCOUNT_COLOURS = ['#3a6ea5', '#d08a2e', '#8a6a9e', '#b8607f', '#2f8c93', '#8c7a3d', '#6674b0', '#59615d'];
 const FONT = 'Segoe UI, sans-serif';
 const NODE = 16, GAP = 22, TOP = 30, PICTURE_WIDTH = 1120;
@@ -38,8 +41,9 @@ function percent(part, whole) {
 
 const flowScale = flows => 260 / Math.max(1, ...flows.map(flowSize));
 
-// scale is pixels per cent, so diagrams given the same scale can be compared
-function drawFlow(svg, flow, scale, width, onPick) {
+// scale is pixels per cent, so diagrams given the same scale can be compared.
+// nameOf(way, category) gives the name to show
+function drawFlow(svg, flow, scale, width, nameOf, onPick) {
   svg.replaceChildren();
   const income = [...flow.income], spending = [...flow.spending];
   if (flow.from_balance) income.push(['From balance', flow.from_balance]);
@@ -58,8 +62,9 @@ function drawFlow(svg, flow, scale, width, onPick) {
   // Room for the longest label on each side
   const whole = flowSize(flow);
   const amount = value => `${money(value)} (${percent(value, whole)})`;
-  const room = side => Math.ceil(Math.max(0, ...side.map(([name, value]) => textWidth(name + amount(value), 14))) + 26);
-  const left = room(income), right = width - room(spending);
+  const room = (side, way) => Math.ceil(Math.max(0, ...side.map(([category, value]) =>
+    textWidth(nameOf(way, category) + amount(value), 14))) + 26);
+  const left = room(income, 'in'), right = width - room(spending, 'out');
   const most = Math.max(income.length, spending.length);
   const bottom = TOP + flowSize(flow) * scale + (most - 1) * GAP;
   svg.setAttribute('viewBox', `0 0 ${width} ${Math.ceil(bottom + 14)}`);
@@ -69,10 +74,10 @@ function drawFlow(svg, flow, scale, width, onPick) {
 
   for (const link of graph.links) {
     const band = svgEl('path', {
-      class: 'band', d: path(link), fill: 'none', stroke: COLOURS[link.category],
+      class: 'band', d: path(link), fill: 'none', stroke: colourOf(link.category),
       'stroke-width': Math.max(1.5, link.width), opacity: .42,
     });
-    band.append(svgEl('title', {}, `${link.category}: ${money(link.value)}, ${percent(link.value, whole)} of ${money(whole)}`));
+    band.append(svgEl('title', {}, `${nameOf(link.way, link.category)}: ${money(link.value)}, ${percent(link.value, whole)} of ${money(whole)}`));
     if (!onPick || link.category === 'From balance' || link.category === 'Left over') {
       band.style.cursor = 'default';
     } else {
@@ -85,13 +90,13 @@ function drawFlow(svg, flow, scale, width, onPick) {
     const hub = node.id === 'hub', onLeft = node.id.startsWith('in ');
     svg.append(svgEl('rect', {
       x: node.x0, y: node.y0, width: NODE, height: Math.max(1.5, node.y1 - node.y0),
-      fill: hub ? HUB : COLOURS[node.category],
+      fill: hub ? HUB : colourOf(node.category),
     }));
     const place = hub
       ? { x: (node.x0 + node.x1) / 2, y: node.y0 - 10, 'text-anchor': 'middle' }
       : { x: onLeft ? node.x0 - 10 : node.x1 + 10, y: (node.y0 + node.y1) / 2 + 5, 'text-anchor': onLeft ? 'end' : 'start' };
     const label = svgEl('text', { ...place, 'font-size': 14, 'font-family': FONT });
-    const name = hub ? (flow.from_balance ? 'Money out' : 'Money in') : node.category;
+    const name = hub ? (flow.from_balance ? 'Money out' : 'Money in') : nameOf(onLeft ? 'in' : 'out', node.category);
     label.append(svgEl('tspan', { fill: INK }, name), svgEl('tspan', { fill: SOFT, dx: 7 }, hub ? money(node.value) : amount(node.value)));
     svg.append(label);
   }
@@ -156,10 +161,10 @@ function drawBalances(svg, days, accounts, flows, showIn, showOut, width, onDay)
 }
 
 // The diagrams one above the other as a PNG, in base64. Drawn again, so it doesn't depend on the window's size
-async function flowsAsPng(flows) {
+async function flowsAsPng(flows, nameOf) {
   const scale = flowScale(flows.map(f => f.flow)), drawn = flows.filter(f => flowSize(f.flow)).map(({ flow, title }) => {
     const svg = svgEl('svg', {});
-    drawFlow(svg, flow, scale, PICTURE_WIDTH);
+    drawFlow(svg, flow, scale, PICTURE_WIDTH, nameOf);
     return { svg, title, height: Number(svg.getAttribute('viewBox').split(' ')[3]) };
   });
   const height = drawn.reduce((sum, part) => sum + part.height + 50, 10);

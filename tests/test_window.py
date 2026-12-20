@@ -80,6 +80,13 @@ def test_errors_are_returned_not_raised(api):
     assert api.move(999, "Gifts", True) == {"error": "Something went wrong (IndexError)."}
 
 
+def test_category_mistakes_are_explained(api):
+    assert api.add_category("out", "Health") == {"error": "\"Health\" is already used. Pick another name."}
+    assert api.add_category("in", "Stocks")["loaded"]
+    assert api.rename_category("in", "added-1", "Shares")["loaded"]
+    assert "added-1" not in [c["id"] for c in api.delete_category("in", "added-1")["categories"]["in"]]
+
+
 def test_saved_answers_problem_is_shown_at_the_start():
     assert Api(Session(Answers()), "Couldn't read them.").start() == {"error": "Couldn't read them."}
     assert Api(Session(Answers())).start() == {"loaded": False}
