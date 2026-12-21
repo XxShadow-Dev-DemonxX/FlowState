@@ -164,8 +164,9 @@ function drawBalance() {
 }
 
 function balanceNote(flow) {
-  if (flow.from_balance) return `${money(flow.from_balance)} more went out than came in. That part was paid from money already in your `
-    + `${view === 'combined' && data.accounts.length > 1 ? 'accounts' : 'account'}, shown as "From balance".`;
+  if (flow.from_balance) return `${money(flow.from_balance)} more went out than came in. That part was paid from money that `
+    + `already existed in your ${view === 'combined' && data.accounts.length > 1 ? 'account balances' : 'account balance'}, `
+    + 'shown as "From balance".';
   if (flow.left_over) return `${money(flow.left_over)} of the money that came in wasn't spent, shown as "Left over".`;
   return '';
 }
