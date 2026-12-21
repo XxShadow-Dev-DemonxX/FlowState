@@ -1,6 +1,6 @@
 # Flowstate: a personal finance analyser
 
-_README last updated: 20 December 2026 (version 3.3.0)_
+_README last updated: 21 December 2026 (version 3.4.0)_
 
 A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
 Built with privacy first - everything happens on your own computer.
@@ -14,7 +14,7 @@ Drop your transaction CSV exports onto the window and it shows:
 - A **flow diagram (sankey)** of where the money came from and what it was spent on, for all your accounts together or one diagram  
 per account, with the share each part makes up. Click a band to see its transactions and the payees that make up most of it.
 - Opening balance, money in, money out, net and closing balance, and a chart of each account's balance over time. You can add each day's money in and out to the chart.
-- Every transaction, sorted into categories like Groceries, Eating out and Bills. It asks you about transactions it doesn't know how to categorise, and remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category, and add or rename categories to suit you.
+- Every transaction, sorted into categories like Groceries, Eating out and Bills. It guesses payments to and from people, asks you about transactions it doesn't know how to categorise, and remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category, and add or rename categories to suit you. Any of these can be undone.
 
 You can save the diagram as a picture, or save an **Excel workbook** (`.xlsx`) with:
 
@@ -120,7 +120,13 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 
 ## Versions
 
-**Version 3.3** (December 2026, current)
+**Version 3.4** (December 2026, current)
+
+- Payments to and from people are guessed from how they were paid, and marked "Guessed". **Keep** saves a guess as your answer.
+- **Undo** (or Ctrl+Z) takes back moving a transaction, keeping a guess, changing categories or forgetting your answers.
+- Warnings about the files fold into one line. Click it to read them all.
+
+**Version 3.3** (December 2026)
 
 - Clicking a category lists its biggest payees, with totals and percentages. Click a payee to see only its transactions.
 - Payees show the bank's note, so a payment to an account number says who it was for.
