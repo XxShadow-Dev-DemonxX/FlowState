@@ -34,7 +34,12 @@ header { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 #message-line { display: flex; align-items: center; gap: 12px; }
 #message-line:has(:not([hidden]):not(:empty)) { margin-top: 12px; }
 #undo { padding: 1px 10px; }
-p.problem, #notices { color: var(--red); }
+p.problem, #warnings { color: var(--red); }
+/* Folded to one line, which shows as much of the first warning as fits */
+#warnings { margin-top: 12px; }
+#warnings summary { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#warnings-title { font-weight: 600; }
+#warnings[open] #warnings-first { display: none; }
 #notices li { margin-top: 8px; }
 
 .tabs { display: flex; margin-top: 18px; }

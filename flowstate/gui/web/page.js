@@ -113,7 +113,13 @@ function draw() {
     notices.unshift('These accounts cover different dates, so their closing balances are from different days. '
       + `${data.periods.join('; ')}.`);
   }
+  // Folded at first, and opened again only when there's a new warning
+  const seen = $('notices').textContent;
   $('notices').replaceChildren(...notices.map(notice => make('li', notice)));
+  if ($('notices').textContent !== seen) $('warnings').open = false;
+  $('warnings').hidden = !notices.length;
+  $('warnings-title').textContent = notices.length === 1 ? 'Check this:' : `${notices.length} things to check:`;
+  $('warnings-first').textContent = notices[0] || '';
   $('tabs').hidden = !several;
   for (const tab of $('tabs').children) {
     tab.setAttribute('aria-pressed', tab.dataset.view === view);
