@@ -59,7 +59,8 @@ dd { font-size: 20px; font-variant-numeric: tabular-nums; }
 svg { display: block; width: 100%; height: auto; margin-top: 4px; }
 .band { cursor: pointer; transition: opacity .12s; }
 .band:hover, .band.picked, .band:focus-visible { opacity: .78; }
-.band:focus-visible { outline: none; stroke-dasharray: 6 3; }
+.band { outline: none; }  /* the browser would draw a box around it */
+.band:focus-visible { stroke-dasharray: 6 3; }  /* shows where Tab is */
 .picking .band:not(.picked):not(:hover) { opacity: .15; }
 
 #questions { margin: 10px 0; }
