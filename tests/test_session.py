@@ -80,6 +80,14 @@ def test_files_can_be_added_later_and_the_same_file_counts_once(session):
     assert view["notices"] == []
 
 
+def test_same_files_again_are_pointed_out(session):
+    session.add_files([EVERYDAY])
+    with pytest.raises(StatementError, match="already loaded"):
+        session.add_files([EVERYDAY])
+    session.add_files([EVERYDAY, SAVINGS])  # fine if one of them is new
+    assert len(session.view()["accounts"]) == 2
+
+
 def test_bad_file_changes_nothing(session):
     session.add_files([EVERYDAY])
     before = session.view()
@@ -128,9 +136,10 @@ def test_own_categories(session):
 def test_payees_in_each_category(session):
     session.add_files([EVERYDAY, SAVINGS])
     view = session.view()
-    assert view["combined"]["payees"]["out"]["Uncategorised"] == [["MYSTERY LTD", 8000, 1], ["BOOK NOOK", 1500, 2]]
+    assert view["combined"]["payees"]["out"]["Uncategorised"] == [["MYSTERY LTD", 8000, 1, ""], ["BOOK NOOK", 1500, 2, ""]]
+    assert view["combined"]["payees"]["in"]["Allowance"] == [["D/C FROM A PERSON", 10000, 1, "allowance"]]
     assert "Transfers" not in view["combined"]["payees"]["out"]
-    assert view["accounts"][0]["payees"]["out"]["Transfers"] == [["MB TRANSFER", 5000, 1]]
+    assert view["accounts"][0]["payees"]["out"]["Transfers"] == [["MB TRANSFER", 5000, 1, TO_SAVINGS]]
     for flow in (view["combined"], *view["accounts"]):
         for way, side in (("in", "income"), ("out", "spending")):
             assert {c: sum(p[1] for p in payees) for c, payees in flow["payees"][way].items()} == dict(flow[side])

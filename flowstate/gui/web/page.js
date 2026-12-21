@@ -270,11 +270,12 @@ function drawPayees() {
   $('payees-box').hidden = payees.length < 2;
   const whole = payees.reduce((sum, [, cents]) => sum + cents, 0);
   const shown = payees.filter(([name], i) => allPayees || i < FEW_PAYEES || name === picked.payee);
-  $('payees').replaceChildren(...shown.map(([name, cents, count]) => {
+  $('payees').replaceChildren(...shown.map(([name, cents, count, memo]) => {
     const row = make('li'), button = make('button', undefined, { 'aria-pressed': name === picked.payee });
     const bar = make('i', '', { style: `width:${cents / whole * 100}%;background:${colourOf(picked.category)}` });
     const about = make('span', name);
-    if (count > 1) about.append(make('small', plural(count, 'transaction')));
+    const details = [memo && `"${memo}"`, count > 1 && plural(count, 'transaction')].filter(Boolean);
+    if (details.length) about.append(make('small', details.join(', ')));
     button.append(about, make('span', `${money(cents)} (${percent(cents, whole)})`), bar);
     button.onclick = () => {
       if (picked.payee === name) delete picked.payee;

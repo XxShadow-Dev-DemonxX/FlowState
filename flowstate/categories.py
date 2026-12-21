@@ -4,6 +4,7 @@
 # own. Renaming only changes the name shown, so keywords and saved answers still work
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 from decimal import Decimal
 
@@ -165,15 +166,20 @@ def category_totals(items: list[Sorted]) -> dict[str, dict[str, Decimal]]:
     return {w: dict(sorted(group.items(), key=lambda x: -x[1])) for w, group in totals.items()}
 
 
-def payee_totals(items: list[Sorted]) -> dict[str, dict[str, list[tuple[str, Decimal, int]]]]:
-    # {"in": {category: [(payee, amount, how many)]}, "out": ...}, biggest first, amounts all positive
-    found: dict[str, dict[str, dict[str, list[Decimal]]]] = {"in": {}, "out": {}}
+def payee_totals(items: list[Sorted]) -> dict[str, dict[str, list[tuple[str, Decimal, int, str]]]]:
+    # {"in": {category: [(payee, amount, how many, usual memo)]}, "out": ...}, biggest first, amounts all positive.
+    # The memo often says who a payment to an account number was for
+    found: dict[str, dict[str, dict[str, list[Transaction]]]] = {"in": {}, "out": {}}
     for i in items:
         t = i.transaction
         if t.amount:
-            found[way(t)].setdefault(i.category, {}).setdefault(payee_name(t), []).append(abs(t.amount))
-    return {w: {category: sorted(((name, sum(amounts, Decimal(0)), len(amounts)) for name, amounts in payees.items()),
-                                 key=lambda p: -p[1])
+            found[way(t)].setdefault(i.category, {}).setdefault(payee_name(t), []).append(t)
+
+    def summed(name, txs):
+        memos = Counter(t.memo for t in txs if t.memo and t.memo != "EFTPOS")
+        return name, sum((abs(t.amount) for t in txs), Decimal(0)), len(txs), memos.most_common(1)[0][0] if memos else ""
+
+    return {w: {category: sorted((summed(name, txs) for name, txs in payees.items()), key=lambda p: -p[1])
                 for category, payees in categories.items()} for w, categories in found.items()}
 
 

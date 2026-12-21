@@ -83,6 +83,15 @@ function drawFlow(svg, flow, scale, width, nameOf, onPick) {
     } else {
       band.dataset.key = link.way + ' ' + link.category;
       band.addEventListener('click', () => onPick(link.way, link.category));
+      // Reachable with Tab, and opened with Enter or Space
+      band.setAttribute('tabindex', 0);
+      band.setAttribute('role', 'button');
+      band.setAttribute('aria-label', `${nameOf(link.way, link.category)}, ${money(link.value)}. Show its transactions`);
+      band.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        onPick(link.way, link.category);
+      });
     }
     svg.append(band);
   }

@@ -123,6 +123,8 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 **Version 3.3** (December 2026, current)
 
 - Clicking a category lists its biggest payees, with totals and percentages. Click a payee to see only its transactions.
+- Payees show the bank's note, so a payment to an account number says who it was for.
+- The diagram can be used with the keyboard, and dropping a file that's already loaded says so.
 
 **Version 3.2** (December 2026)
 

@@ -46,6 +46,8 @@ class Session:
     def add_files(self, files: list[tuple[str, bytes]]) -> None:
         # All or nothing, so a bad file doesn't change what's already showing
         added = {data: parse_bytes(data, name) for name, data in files if data not in self.files}
+        if files and self.files and not added:
+            raise StatementError("Those files are already loaded.")
         loaded = {**self.files, **added}
         if not loaded:
             raise StatementError("No files were selected.")
@@ -140,7 +142,7 @@ class Session:
             "out": cents(totals.money_out), "net": net, "closing": cents(totals.closing),
             "income": [[c, cents(a)] for c, a in by_category["in"].items()],
             "spending": [[c, cents(a)] for c, a in by_category["out"].items()],
-            "payees": {w: {c: [[name, cents(a), count] for name, a, count in payees] for c, payees in found.items()}
+            "payees": {w: {c: [[name, cents(a), count, memo] for name, a, count, memo in payees] for c, payees in found.items()}
                        for w, found in payee_totals(items).items()},
             # Whatever makes both sides of the diagram the same size
             "from_balance": max(-net, 0), "left_over": max(net, 0),

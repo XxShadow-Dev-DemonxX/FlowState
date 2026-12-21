@@ -101,6 +101,11 @@ def test_saving(api, tmp_path):
     assert (tmp_path / "mine.png").read_bytes() == b"picture"
 
 
+def test_unexpected_save_problem(api, tmp_path):
+    api._window = FakeWindow([str(tmp_path / "mine.png")])
+    assert api.save_image("not base64!") == {"error": "Couldn't save \"mine.png\" (Error)."}
+
+
 def test_cancelling_or_failing_to_save(api, tmp_path):
     api._window = FakeWindow(None)
     assert api.save_excel() == {}

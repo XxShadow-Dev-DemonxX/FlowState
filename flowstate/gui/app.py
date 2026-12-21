@@ -81,6 +81,8 @@ class Api:
             return {"error": str(e)}
         except OSError as e:
             return {"error": f"Couldn't save \"{Path(path).name}\": {e.strerror or e}"}
+        except Exception as e:
+            return {"error": f"Couldn't save \"{Path(path).name}\" ({type(e).__name__})."}
         return {"saved": Path(path).name}
 
 
