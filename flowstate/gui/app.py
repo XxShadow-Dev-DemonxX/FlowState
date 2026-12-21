@@ -62,6 +62,9 @@ class Api:
     def delete_category(self, way: str, category: str) -> dict:
         return self._do(self._session.delete_category, way, category)
 
+    def undo(self) -> dict:
+        return self._do(self._session.undo_last)
+
     def forget_answers(self) -> dict:
         return self._do(self._session.forget_answers)
 

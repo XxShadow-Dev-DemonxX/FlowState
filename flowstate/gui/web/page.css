@@ -31,7 +31,9 @@ body.dropping main { outline: 3px solid var(--green); outline-offset: -8px; }
 
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-#message:not(:empty) { margin-top: 12px; }
+#message-line { display: flex; align-items: center; gap: 12px; }
+#message-line:has(:not([hidden]):not(:empty)) { margin-top: 12px; }
+#undo { padding: 1px 10px; }
 p.problem, #notices { color: var(--red); }
 #notices li { margin-top: 8px; }
 

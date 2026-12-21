@@ -36,6 +36,8 @@ function show(result) {
   asking = null;
   draw();
   say('');
+  $('undo').hidden = !data.undo;
+  $('undo').title = data.undo && `Undo ${data.undo}`;
   return true;
 }
 
@@ -432,6 +434,21 @@ function categoryRow(way, { id, name, count }) {
 $('edit-categories').onclick = () => { redrawCategories(null); $('categories').showModal(); };
 $('categories-done').onclick = () => $('categories').close();
 $('new-cancel').onclick = () => $('new-category').close();
+
+async function undo() {
+  if (!data.undo) return;
+  const done = data.undo;
+  if (show(await pywebview.api.undo())) say(`Undid ${done}.`);
+}
+$('undo').onclick = undo;
+// Ctrl+Z, except while typing, where it undoes the typing
+addEventListener('keydown', event => {
+  const typing = event.target instanceof Element && event.target.closest('input, textarea, select');
+  if (event.ctrlKey && event.key.toLowerCase() === 'z' && !typing && !$('categories').open) {
+    event.preventDefault();
+    undo();
+  }
+});
 
 $('show-in').onchange = $('show-out').onchange = drawBalance;
 // The diagrams are drawn to fit, so draw them again when there's more or less room

@@ -51,6 +51,14 @@ class Answers:
             self.payees, self.single, self.names = before
             raise
 
+    def copy(self):
+        return deepcopy((self.payees, self.single, self.names))
+
+    def put_back(self, copy):
+        # Back to how they were when copy() was called, and saved
+        with self.changes():
+            self.payees, self.single, self.names = deepcopy(copy)
+
     def save(self):
         if not self.path:
             return
@@ -67,13 +75,12 @@ class Answers:
 
     def clear(self):
         # Forgets the answers but keeps the user's own categories
-        if any(self.names.values()):
+        if any(self.names.values()) or self.path is None:
             with self.changes():
                 self.payees, self.single = {"in": {}, "out": {}}, {}
             return
-        if self.path:
-            try:
-                self.path.unlink(missing_ok=True)
-            except OSError as e:
-                raise StatementError(f"Couldn't delete your saved categories: {e.strerror or e}") from None
+        try:
+            self.path.unlink(missing_ok=True)
+        except OSError as e:
+            raise StatementError(f"Couldn't delete your saved categories: {e.strerror or e}") from None
         self.payees, self.single = {"in": {}, "out": {}}, {}

@@ -31,6 +31,8 @@ from flowstate.errors import StatementError
 from flowstate.model import Notice, Statement
 from flowstate.parsers import parse_bytes
 
+UNDO_LIMIT = 50
+
 
 def cents(amount: Decimal) -> int:
     return int((amount * 100).to_integral_value())
@@ -43,6 +45,24 @@ class Session:
         self.statements: list[Statement] = []
         self.notices: list[Notice] = []
         self.items: list[Sorted] = []
+        self.undo: list[tuple[str, tuple]] = []  # (what was done, the answers before it), newest last
+
+    def _change(self, done: str, change, *args) -> None:
+        # Makes a change to the saved answers that can be undone
+        before = self.answers.copy()
+        change(*args)
+        self.undo = [*self.undo[-(UNDO_LIMIT - 1):], (done, before)]
+        self._sort()
+
+    def undo_last(self) -> None:
+        if not self.undo:
+            raise StatementError("There's nothing to undo.")
+        self.answers.put_back(self.undo[-1][1])
+        self.undo.pop()
+        self._sort()
+
+    def _name(self, w: str, category: str) -> str:
+        return category_names(w, self.answers).get(category, category)
 
     def add_files(self, files: list[tuple[str, bytes]]) -> None:
         # All or nothing, so a bad file doesn't change what's already showing
@@ -61,26 +81,26 @@ class Session:
         self.files, self.statements, self.notices, self.items = {}, [], [], []
 
     def move(self, index: int, category: str, whole_payee: bool) -> None:
-        move(self.items[index], category, self.answers, whole_payee)
-        self._sort()
+        item = self.items[index]
+        what = payee_name(item.transaction) if whole_payee else "one transaction"
+        self._change(f"moving {what} to {self._name(way(item.transaction), category)}",
+                     move, item, category, self.answers, whole_payee)
 
     def keep_guess(self, index: int) -> None:
-        keep_guess(self.items[index], self.items, self.answers)
-        self._sort()
+        item = self.items[index]
+        self._change(f"keeping the guess for {payee_name(item.transaction)}", keep_guess, item, self.items, self.answers)
 
     def add_category(self, way: str, name: str) -> None:
-        add_category(name, way, self.answers)
+        self._change(f"adding {' '.join(name.split())}", add_category, name, way, self.answers)
 
     def rename_category(self, way: str, category: str, name: str) -> None:
-        rename_category(category, name, way, self.answers)
+        self._change(f"renaming {self._name(way, category)}", rename_category, category, name, way, self.answers)
 
     def delete_category(self, way: str, category: str) -> None:
-        delete_category(category, way, self.answers)
-        self._sort()
+        self._change(f"deleting {self._name(way, category)}", delete_category, category, way, self.answers)
 
     def forget_answers(self) -> None:
-        self.answers.clear()
-        self._sort()
+        self._change("forgetting your answers", self.answers.clear)
 
     def save_excel(self, path: str | Path) -> None:
         save_workbook(self.statements, Path(path))
@@ -132,6 +152,7 @@ class Session:
                 "memo": q.items[0].transaction.memo, "index": position[id(q.items[0])],
             } for q in questions(self.items)],
             "categories": {w: self._categories(w) for w in ("in", "out")},
+            "undo": self.undo[-1][0] if self.undo else "",
             "remembered": sum(map(len, self.answers.payees.values())) + len(self.answers.single),
         }
 

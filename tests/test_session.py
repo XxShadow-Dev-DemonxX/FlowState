@@ -185,3 +185,50 @@ def test_saving_excel(session, tmp_path):
     assert load_workbook(tmp_path / "mine.xlsx").sheetnames[0] == "Summary"
     with pytest.raises(StatementError, match="Couldn't save"):
         session.save_excel(tmp_path / "missing" / "mine.xlsx")
+
+
+def test_undo(session, tmp_path):
+    session.answers = Answers(tmp_path / "categories.json")
+    session.add_files([EVERYDAY])
+    view = session.view()
+    assert view["undo"] == ""
+    session.move(index_of(view, "BOOK NOOK"), "Shopping", whole_payee=True)
+    session.move(index_of(view, "CORNER CAFE"), "Gifts", whole_payee=False)
+    session.add_category("out", "  Hobbies ")
+    assert session.view()["undo"] == "adding Hobbies"
+
+    session.undo_last()
+    assert session.view()["undo"] == "moving one transaction to Gifts"
+    assert "Hobbies" not in [c["name"] for c in session.view()["categories"]["out"]]
+    session.undo_last()
+    session.undo_last()
+    assert session.view()["undo"] == ""
+    assert dict(session.view()["accounts"][0]["spending"]) == {"Transfers": 5000, "Uncategorised": 1500, "Eating out": 1250}
+    assert Answers(tmp_path / "categories.json").payees == {"in": {}, "out": {}}  # undone on disk too
+    with pytest.raises(StatementError, match="nothing to undo"):
+        session.undo_last()
+
+
+def test_forgetting_can_be_undone(session):
+    session.add_files([EVERYDAY])
+    session.move(index_of(session.view(), "BOOK NOOK"), "Shopping", whole_payee=True)
+    session.rename_category("out", "Health", "Gym")
+    session.forget_answers()
+    assert session.view()["undo"] == "forgetting your answers"
+    session.undo_last()
+    assert session.answers.payees["out"] == {"BOOK NOOK": "Shopping"}
+    assert session.view()["undo"] == "renaming Health"
+
+
+def test_failed_change_isnt_added_to_undo(session):
+    session.add_files([EVERYDAY])
+    with pytest.raises(StatementError):
+        session.add_category("out", "Health")
+    assert session.view()["undo"] == ""
+
+
+def test_undo_keeps_the_last_fifty(session):
+    session.add_files([EVERYDAY])
+    for n in range(60):
+        session.add_category("out", f"Mine {n}")
+    assert len(session.undo) == 50
