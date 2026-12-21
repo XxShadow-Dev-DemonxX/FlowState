@@ -50,6 +50,9 @@ class Api:
     def move(self, index: int, category: str, whole_payee: bool) -> dict:
         return self._do(self._session.move, index, category, whole_payee)
 
+    def keep_guess(self, index: int) -> dict:
+        return self._do(self._session.keep_guess, index)
+
     def add_category(self, way: str, name: str) -> dict:
         return self._do(self._session.add_category, way, name)
 

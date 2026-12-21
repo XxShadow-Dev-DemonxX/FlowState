@@ -16,6 +16,7 @@ from flowstate.categories import (
     category_names,
     category_totals,
     delete_category,
+    keep_guess,
     move,
     payee_name,
     questions,
@@ -78,7 +79,8 @@ def test_memo_is_used_when_the_payee_says_nothing():
 
 
 def test_spending_keywords_dont_apply_to_income():
-    assert category("D/C FROM SPARK NZ", 30) == UNCATEGORISED
+    assert category("SPARK NZ", 30) == UNCATEGORISED
+    assert category("D/C FROM SPARK NZ", 30) == "Payments from people"  # only a guess, as companies pay this way too
 
 
 def test_transfers_come_from_the_bank_type():
@@ -234,3 +236,49 @@ def test_categories_that_cant_be_changed():
             delete_category(category, way, answers)
     with pytest.raises(ValueError):
         rename_category("Nope", "Something", "out", answers)
+
+
+@pytest.mark.parametrize("payee, amount, memo, expected", [
+    ("D/C FROM A PERSON", 20, "", ("Payments from people", "guess")),
+    ("D/C FROM SOMEONE ELSE", 20, "pocket money", ("Payments from people", "guess")),
+    ("D/C FROM A PERSON", 20, "allowance", ("Allowance", "keyword")),
+    ("D/C FROM BIG EMPLOYER", 900, "SALARY", ("Wages", "keyword")),
+    ("D/C FROM USD 30.00", 40, "SOME SHOP", ("Refunds", "bank")),
+    ("PMT TO FC12-1234-0000009-00", -20, "BILL PAYMENT TO sam", ("Payments to people", "guess")),
+    ("PMT TO 12-1234-0000009-000", -20, "", ("Payments to people", "guess")),
+    ("PMT TO FC12-1234-0000009-00", -200, "rent", ("Rent", "keyword")),
+    ("PMT TO SOME COMPANY", -80, "", (UNCATEGORISED, "")),
+    ("D/C FROM A PERSON", -20, "", (UNCATEGORISED, "")),  # a guess only fits one way
+    ("PMT TO FC12-1234-0000009-00", 20, "", (UNCATEGORISED, "")),
+])
+def test_guesses_for_people(payee, amount, memo, expected):
+    [item] = sort(tx(1, amount, payee, memo))
+    assert (item.category, item.source) == expected
+
+
+def test_answers_beat_guesses_and_guesses_arent_asked_about():
+    answers = Answers()
+    items = sort(tx(1, 20, "D/C FROM A PERSON"), tx(2, 30, "D/C FROM A SHOP"), answers=answers)
+    assert questions(items) == []
+    move(items[1], "Refunds", answers, whole_payee=True)
+    assert [(i.category, i.source) for i in sort(tx(1, 20, "D/C FROM A PERSON"), tx(2, 30, "D/C FROM A SHOP"), answers=answers)] == [
+        ("Payments from people", "guess"), ("Refunds", "you")]
+
+
+def test_keeping_a_guess_leaves_what_keywords_sorted():
+    answers = Answers()
+    txs = [tx(1, 50, "D/C FROM A PERSON", "allowance", bank_id="1"), tx(2, 20, "D/C FROM A PERSON", bank_id="2"),
+           tx(3, 25, "D/C FROM A PERSON", bank_id="3")]
+    items = sort(*txs, answers=answers)
+    keep_guess(items[1], items, answers)
+    assert [(i.category, i.source) for i in sort(*txs, answers=answers)] == [
+        ("Allowance", "keyword"), ("Payments from people", "you"), ("Payments from people", "you")]
+    assert answers.payees["in"] == {}
+
+
+def test_keeping_a_guess_for_the_whole_payee():
+    answers = Answers()
+    items = sort(tx(1, 20, "D/C FROM A PERSON"), answers=answers)
+    keep_guess(items[0], items, answers)
+    assert answers.payees["in"] == {"D/C FROM A PERSON": "Payments from people"}
+    assert sort(tx(9, 70, "D/C FROM A PERSON"), answers=answers)[0].source == "you"

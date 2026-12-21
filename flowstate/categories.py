@@ -1,5 +1,5 @@
 # Sorts transactions into categories: what the user said before, then what the bank says,
-# then keywords. Anything left is for the user to sort.
+# then keywords, then guesses from how the payment was made. Anything left is for the user to sort.
 # Each category has an id that never changes: its first name, or added-1, added-2... for the user's
 # own. Renaming only changes the name shown, so keywords and saved answers still work
 
@@ -23,6 +23,9 @@ NOT_ALLOWED = [UNCATEGORISED, "From balance", "Left over"]  # these mean somethi
 LONGEST_NAME = 24
 
 _CARD_REFUND = re.compile(r"D/C FROM [A-Z]{3} [\d,.]+$")  # e.g. D/C FROM USD 30.00, with the shop in the memo
+# Money sent to or from a person shows their name or account number instead of a shop
+_FROM_SOMEONE = re.compile(r"D/C FROM \S")
+_TO_AN_ACCOUNT = re.compile(r"PMT TO [A-Z]*\d{2}-\d{4}-\d{7}-\d{2,3}$")
 _ADDED = re.compile(r"added-(\d+)")
 _PLACE = re.compile(rf"\s*({'|'.join(PLACES)})$")
 
@@ -32,7 +35,7 @@ class Sorted:
     account: Account
     transaction: Transaction
     category: str
-    source: str  # "you", "bank", "keyword" or "" if it isn't sorted
+    source: str  # "you", "bank", "keyword", "guess" or "" if it isn't sorted
 
 
 @dataclass(frozen=True)
@@ -139,7 +142,14 @@ def _sort(account: Account, t: Transaction, answers: Answers) -> tuple[str, str]
         return "Refunds", "bank"
     keywords = INCOME_KEYWORDS if t.amount > 0 else SPENDING_KEYWORDS
     category = _keyword_category(name, keywords) or _keyword_category(t.memo, keywords)
-    return (category, "keyword") if category else (UNCATEGORISED, "")
+    if category:
+        return category, "keyword"
+    payee = " ".join(t.payee.upper().split())
+    if t.amount > 0 and _FROM_SOMEONE.match(payee):
+        return "Payments from people", "guess"
+    if t.amount < 0 and _TO_AN_ACCOUNT.match(payee):
+        return "Payments to people", "guess"
+    return UNCATEGORISED, ""
 
 
 def sort_transactions(statements: list[Statement], answers: Answers) -> list[Sorted]:
@@ -181,6 +191,20 @@ def payee_totals(items: list[Sorted]) -> dict[str, dict[str, list[tuple[str, Dec
 
     return {w: {category: sorted((summed(name, txs) for name, txs in payees.items()), key=lambda p: -p[1])
                 for category, payees in categories.items()} for w, categories in found.items()}
+
+
+def keep_guess(item: Sorted, items: list[Sorted], answers: Answers) -> None:
+    # Saves a guess as the user's answer. For the whole payee only if everything from it was guessed,
+    # so its transactions that a keyword sorted don't move
+    t = item.transaction
+    same = [i for i in items if way(i.transaction) == way(t) and payee_name(i.transaction) == payee_name(t)]
+    guessed = [i for i in same if i.source == "guess" and i.category == item.category]
+    if len(guessed) == len(same) or not all(single_key(i.account, i.transaction) for i in guessed):
+        move(item, item.category, answers, whole_payee=True)
+        return
+    with answers.changes():
+        for i in guessed:
+            answers.single[single_key(i.account, i.transaction)] = i.category
 
 
 def move(item: Sorted, category: str, answers: Answers, whole_payee: bool) -> None:

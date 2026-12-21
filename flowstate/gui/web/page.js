@@ -314,6 +314,14 @@ function drawRows() {
       document.querySelector('.asking button').focus();
     });
     side.append(select);
+    // Guesses can be kept as they are, which saves them like any other answer
+    if (t.source === 'guess') {
+      const keep = make('button', 'Keep', { class: 'keep', 'aria-label': `Keep ${nameOf(t.way, t.category)} for ${t.name}` });
+      keep.onclick = async () => {
+        if (show(await pywebview.api.keep_guess(t.index))) say(`Kept ${nameOf(t.way, t.category)} for ${t.name}.`);
+      };
+      side.append(make('small', 'Guessed', { class: 'guessed' }), keep);
+    }
     row.append(about, side);
     if (!asking || asking.index !== t.index) return [row];
     select.value = asking.category;

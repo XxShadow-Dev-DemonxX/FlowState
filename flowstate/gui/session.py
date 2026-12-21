@@ -13,6 +13,7 @@ from flowstate.categories import (
     category_names,
     category_totals,
     delete_category,
+    keep_guess,
     move,
     payee_name,
     payee_totals,
@@ -61,6 +62,10 @@ class Session:
 
     def move(self, index: int, category: str, whole_payee: bool) -> None:
         move(self.items[index], category, self.answers, whole_payee)
+        self._sort()
+
+    def keep_guess(self, index: int) -> None:
+        keep_guess(self.items[index], self.items, self.answers)
         self._sort()
 
     def add_category(self, way: str, name: str) -> None:
