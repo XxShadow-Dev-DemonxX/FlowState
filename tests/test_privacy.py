@@ -9,8 +9,18 @@ NETWORK = re.compile(r"^\s*(import|from)\s+(socket|ssl|urllib|http|requests|http
 
 
 def test_app_has_no_network_code():
-    offenders = [p.name for p in (ROOT / "flowstate").rglob("*.py") if NETWORK.search(p.read_text("utf-8"))]
+    # Except the optional AI suggestions, which only talk to Ollama on this computer
+    offenders = [p.name for p in (ROOT / "flowstate").rglob("*.py")
+                 if NETWORK.search(p.read_text("utf-8")) and p != ROOT / "flowstate" / "ai.py"]
     assert offenders == []
+
+
+def test_ai_only_talks_to_this_computer():
+    code = (ROOT / "flowstate" / "ai.py").read_text("utf-8")
+    assert re.findall(r"\w+://[^\s\"']*", code) == ["http://127.0.0.1:11434"]
+    assert set(re.findall(r"^\s*(?:import|from)\s+([\w.]+)", code, re.M)) <= {
+        "json", "urllib.error", "urllib.request", "collections", "dataclasses", "threading",
+        "flowstate.categories", "flowstate.errors"}
 
 
 def test_only_the_workbook_is_written(sample_paths, tmp_path):
