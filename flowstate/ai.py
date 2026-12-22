@@ -19,7 +19,29 @@ TIMEOUT = 300  # seconds. The first request can take minutes while the model loa
 
 _SYSTEM = ("You sort payees from a New Zealand bank account into spending or income categories. "
            "Pick the category each payee most likely belongs to, going by its name, its payment type and the "
-           f"bank's note. If you can't tell, answer {UNSURE}. Answer for every number.")
+           "bank's note. Names are often cut short or have the town on the end, e.g. MANUKAU, ALBANY. "
+           f"If you don't recognise the business or can't tell what it sells, answer {UNSURE}. "
+           "Use Other only for something you recognise that fits none of the categories. For each payee, first say in "
+           "a few words what the business is, then whether you're sure, then the category. Answer for every number.")
+
+# What the built-in categories cover, to help the model. Not used once the user renames one
+_ABOUT = {
+    "Groceries": "supermarkets, butchers, fruit and vegetable shops, Asian food markets",
+    "Eating out": "restaurants, cafes, takeaways, bakeries, bubble tea, food delivery, bars",
+    "Transport": "fuel, parking, buses, trains, ferries, taxis and rides, car costs",
+    "Subscriptions": "streaming, music, apps, software and cloud storage paid every month",
+    "Bills": "power, gas, water, phone, internet, insurance, rates",
+    "Rent": "rent, board, property managers",
+    "Shopping": "clothes, shoes, electronics, homeware, hardware, department stores, online shops",
+    "Entertainment": "movies, games, events, tickets, attractions, hobbies",
+    "Health": "pharmacies, doctors, dentists, physio, gyms",
+    "Gifts": "presents and donations",
+    "Payments to people": "money sent to a person",
+    "Wages": "pay from an employer",
+    "Allowance": "regular pocket money",
+    "Payments from people": "money from a person",
+    "Refunds": "money back from a shop",
+}
 
 
 class AIError(StatementError):
@@ -100,7 +122,7 @@ class Ollama:
             if stop and stop.is_set():
                 break
             names = list(choices[w].values())
-            reply = self._call("/api/chat", request(model, batch, names), timeout=self.timeout)
+            reply = self._call("/api/chat", request(model, batch, choices[w]), timeout=self.timeout)
             ids = {name: c for c, name in choices[w].items()}
             for n, name in read_reply(reply, len(batch), names).items():
                 found[(batch[n - 1].name, w)] = ids[name]
@@ -110,7 +132,8 @@ class Ollama:
         return found
 
 
-def request(model: str, payees: list[Payee], names: list[str]) -> dict:
+def request(model: str, payees: list[Payee], choices: dict[str, str]) -> dict:
+    # choices is {category id: name}
     way = "money coming in" if payees[0].way == "in" else "money going out"
     lines = []
     for n, p in enumerate(payees, 1):
@@ -118,10 +141,15 @@ def request(model: str, payees: list[Payee], names: list[str]) -> dict:
         if p.memo:
             details.append(f'note "{p.memo}"')
         lines.append(f"{n}. {p.name}" + (f" ({', '.join(details)})" if details else ""))
-    prompt = (f"These payees are all {way}.\nCategories: {', '.join(names)}, {UNSURE}\n\nPayees:\n" + "\n".join(lines))
+    names = list(choices.values())
+    categories = [f"- {name}" + (f": {_ABOUT[c]}" if c == name and c in _ABOUT else "") for c, name in choices.items()]
+    categories.append(f"- {UNSURE}: you don't recognise it")
+    prompt = f"These payees are all {way}.\n\nCategories:\n" + "\n".join(categories) + "\n\nPayees:\n" + "\n".join(lines)
     schema = {"type": "object", "required": ["answers"], "properties": {"answers": {"type": "array", "items": {
-        "type": "object", "required": ["number", "category"], "properties": {
-            "number": {"type": "integer"}, "category": {"type": "string", "enum": [*names, UNSURE]}}}}}}
+        "type": "object", "required": ["number", "business", "sure", "category"], "properties": {
+            # Saying what the business is first, then whether it's sure, makes small models pick better
+            "number": {"type": "integer"}, "business": {"type": "string", "maxLength": 60},
+            "sure": {"type": "boolean"}, "category": {"type": "string", "enum": [*names, UNSURE]}}}}}}
     return {"model": model, "stream": False, "format": schema, "options": {"temperature": 0}, "keep_alive": "10m",
             "messages": [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": prompt}]}
 
@@ -139,6 +167,8 @@ def read_reply(reply: dict, count: int, names: list[str]) -> dict[int, str]:
         if not isinstance(a, dict):
             continue
         n, name = a.get("number"), a.get("category")
+        if a.get("sure") is False:
+            continue
         if isinstance(n, int) and 1 <= n <= count and name in names and n not in found:
             found[n] = name
     return found

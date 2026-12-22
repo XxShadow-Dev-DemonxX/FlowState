@@ -1,4 +1,5 @@
 import json
+import re
 import threading
 import time
 from datetime import date
@@ -118,9 +119,11 @@ def test_what_is_sent(fake):
     assert money_in["model"] == "small:3b" and money_in["stream"] is False
     assert money_in["options"] == {"temperature": 0}
     assert money_in["messages"][1]["content"].endswith('1. D/C FROM SAM (D/C, note "for the concert")')
-    assert "Categories: Wages, From friends, Unsure" in money_in["messages"][1]["content"]
-    enum = money_out["format"]["properties"]["answers"]["items"]["properties"]["category"]["enum"]
-    assert enum == ["Groceries", "Eating out", "Hobbies", UNSURE]
+    assert ("Categories:\n- Wages: pay from an employer\n- From friends\n- Unsure: you don't recognise it\n"
+            in money_in["messages"][1]["content"])  # renamed ones aren't described, as they may mean something else
+    answer = money_out["format"]["properties"]["answers"]["items"]
+    assert answer["properties"]["category"]["enum"] == ["Groceries", "Eating out", "Hobbies", UNSURE]
+    assert list(answer["properties"]) == ["number", "business", "sure", "category"]  # in the order it writes them
     assert "1. THE NOODLE BAR (EFTPOS)" in money_out["messages"][1]["content"]
 
 
@@ -151,7 +154,7 @@ def test_payees_are_sent_in_batches_with_progress(fake):
     seen = []
     asked = payees(*(f"SHOP {n}" for n in range(45))) + payees("SAM", way="in")
     found = Ollama(fake.address).suggest("small:3b", asked, CHOICES, progress=lambda done, total: seen.append((done, total)))
-    assert [len(json.loads(json.dumps(b))["messages"][1]["content"].splitlines()) - 4 for b in fake.chats()] == [1, 20, 20, 5]
+    assert [len(re.findall(r"^\d+\. ", b["messages"][1]["content"], re.M)) for b in fake.chats()] == [1, 20, 20, 5]
     assert seen == [(1, 46), (21, 46), (41, 46), (46, 46)]
     assert len(found) == 46 and found[("SHOP 44", "out")] == "Groceries" and found[("SAM", "in")] == "Wages"
 
@@ -172,6 +175,12 @@ def test_stop_between_batches(fake):
 ])
 def test_odd_answers_are_left_out(answers):
     assert read_reply({"message": {"content": json.dumps({"answers": answers})}}, 2, ["Groceries"]) == {}
+
+
+def test_answers_it_isnt_sure_about_are_left_out():
+    answers = [{"number": 1, "business": "a cafe", "sure": True, "category": "Groceries"},
+               {"number": 2, "business": "no idea", "sure": False, "category": "Groceries"}]
+    assert read_reply({"message": {"content": json.dumps({"answers": answers})}}, 2, ["Groceries"]) == {1: "Groceries"}
 
 
 def test_first_answer_for_a_payee_wins():
@@ -216,8 +225,7 @@ def test_proxy_settings_are_ignored(fake, monkeypatch):
 def test_request_offers_the_users_names():
     answers = Answers()
     answers.names["out"] = {"Eating out": "Takeaways", "added-1": "Hobbies"}
-    names = list(category_names("out", answers).values())
-    body = request("small:3b", payees("SHOP"), names)
+    body = request("small:3b", payees("SHOP"), category_names("out", answers))
     assert {"Takeaways", "Hobbies", UNSURE} <= set(body["format"]["properties"]["answers"]["items"]["properties"]
                                                    ["category"]["enum"])
 
