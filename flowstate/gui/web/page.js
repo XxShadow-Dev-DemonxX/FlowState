@@ -15,6 +15,10 @@ const nameOf = (way, id) => data.categories[way].find(category => category.id ==
 
 // How guesses are marked in the list. Searching for these words finds them
 const GUESSES = { guess: 'Guessed', ai: 'AI guess' };
+const GUESS_ABOUT = {
+  guess: 'Guessed from how it was paid: money from or to a person, by name or account number. Keep it if that\'s right.',
+  ai: 'Suggested by the AI. Keep it if it\'s right, or pick another category.',
+};
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
@@ -80,6 +84,7 @@ $('browse').onclick = $('add').onclick = () => $('picker').click();
 $('picker').onchange = async () => { await addFiles($('picker').files); $('picker').value = ''; };
 $('again').onclick = async () => {
   picked = null;
+  aiResult = null;
   view = 'combined';
   $('search').value = '';
   show(await pywebview.api.start_again());
@@ -242,8 +247,11 @@ function categorySelect(way, current, label, onChoose) {
 
 function drawQuestions() {
   const all = data.questions;
-  $('questions-section').hidden = !all.length;
-  $('questions-title').textContent = `${all.length} ${all.length === 1 ? 'payee needs' : 'payees need'} a category`;
+  // Stays up after the AI has sorted everything, so its result can be seen next to the button
+  $('questions-section').hidden = !all.length && !aiResult;
+  $('questions-title').textContent = all.length
+    ? `${all.length} ${all.length === 1 ? 'payee needs' : 'payees need'} a category` : 'Every payee has a category';
+  $('questions-about').hidden = !all.length;
   $('questions').replaceChildren(...all.slice(0, allQuestions ? all.length : FEW).map(q => {
     const row = make('li'), about = make('div', q.payee);
     const memo = q.memo && q.memo !== 'EFTPOS' ? `, "${q.memo}"` : '';
@@ -252,11 +260,15 @@ function drawQuestions() {
     row.append(about, categorySelect(q.way, undefined, `Category for ${q.payee}`, category => moveTo(q.index, category, true)));
     return row;
   }));
-  $('ai-row').hidden = !data.ai.on && !data.ai.running;
-  $('suggest').hidden = data.ai.running;
-  $('ai-stop').hidden = !data.ai.running;
-  if (data.ai.running) watchAI();
-  else $('ai-progress').textContent = `Uses ${data.ai.model} in Ollama, on this computer.`;
+  const running = data.ai.running;
+  $('ai-row').hidden = !data.ai.on && !running && !aiResult;
+  $('suggest').hidden = running || !all.length;
+  $('ai-stop').hidden = !running;
+  $('ai-show').hidden = running || !aiResult?.guessed || !data.transactions.some(t => t.source === 'ai');
+  $('ai-undo').hidden = running || data.undo !== "the AI's suggestions";
+  $('ai-progress').classList.toggle('problem', !running && !!aiResult?.problem);
+  if (running) watchAI();
+  else $('ai-progress').textContent = aiResult ? aiResult.text : `Uses ${data.ai.model} in Ollama, on this computer.`;
   $('more-questions').hidden = all.length <= FEW;
   $('more-questions').textContent = allQuestions ? 'Show fewer' : `Show all ${all.length}`;
   $('more-questions').onclick = () => { allQuestions = !allQuestions; drawQuestions(); };
@@ -338,7 +350,7 @@ function drawRows() {
       keep.onclick = async () => {
         if (show(await pywebview.api.keep_guess(t.index))) say(`Kept ${nameOf(t.way, t.category)} for ${t.name}.`);
       };
-      side.append(make('small', GUESSES[t.source], { class: `guessed ${t.source}` }), keep);
+      side.append(make('small', GUESSES[t.source], { class: `guessed ${t.source}`, title: GUESS_ABOUT[t.source] }), keep);
     }
     row.append(about, side);
     if (!asking || asking.index !== t.index) return [row];
@@ -453,6 +465,7 @@ $('new-cancel').onclick = () => $('new-category').close();
 
 // AI suggestions. Python asks Ollama on another thread, and the page checks how it's going every so often
 let watching = false;
+let aiResult = null;  // what the AI last did, {text, guessed, problem}, shown next to its button
 
 async function watchAI() {
   if (watching) return;
@@ -460,11 +473,16 @@ async function watchAI() {
   try {
     for (;;) {
       const progress = await pywebview.api.ai_progress();
-      if (progress.error) { say(progress.error, true); break; }
+      if (progress.error) {
+        aiResult = { text: progress.error, problem: true };
+        say(progress.error, true);
+        break;
+      }
       if (progress.ai_message) {
         if (show(progress)) {
-          const any = data.transactions.some(t => t.source === 'ai');
-          say(progress.ai_message + (any ? ' They\'re marked "AI guess" in the list: search for that to check them.' : ''));
+          const guessed = data.transactions.some(t => t.source === 'ai');
+          aiResult = { text: progress.ai_message + (guessed ? ' They\'re marked "AI guess" in the list.' : ''), guessed };
+          say(progress.ai_message);
         }
         break;
       }
@@ -485,9 +503,20 @@ async function watchAI() {
 }
 
 $('suggest').onclick = async () => {
+  aiResult = null;
+  $('ai-progress').classList.remove('problem');
   $('ai-progress').textContent = 'Starting…';
   show(await pywebview.api.suggest());
 };
+// Lists the AI's guesses on the right (or below, in a small window) so they can be checked
+$('ai-show').onclick = () => {
+  picked = null;
+  markPicked();
+  $('search').value = 'AI guess';
+  $('search').oninput();
+  $('list').scrollIntoView({ block: 'start', behavior: 'smooth' });
+};
+$('ai-undo').onclick = undo;
 $('ai-stop').onclick = async () => {
   await pywebview.api.stop_suggesting();
   $('ai-progress').textContent = 'Stopping after this group…';
