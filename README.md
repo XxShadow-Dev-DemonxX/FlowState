@@ -1,6 +1,6 @@
 # Flowstate: a personal finance analyser
 
-_README last updated: 22 December 2026 (version 3.5.0)_
+_README last updated: 23 December 2026 (version 4.0.0)_
 
 A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
 Built with privacy first - everything happens on your own computer.
@@ -163,7 +163,7 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 
 ## Versions
 
-**Version 3.5** (December 2026, current)
+**Version 4.0** (December 2026, current)
 
 - Optional AI suggestions: a model running in Ollama on your own computer suggests categories for payees Flowstate doesn't
   recognise. Turn it on in **Categories**, then click **Suggest with AI**. Its guesses are marked, kept with **Keep**, and
@@ -172,6 +172,7 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 - Optionally, shops can be looked up in OpenStreetMap first, so the AI knows what kind of place each one is. Off unless
   you turn it on.
 - More shop words are recognised, even when the bank runs them onto the name (`PARKSIDEDAIRY`) or cuts them short.
+
 **Version 3.4** (December 2026)
 
 - Payments to and from people are guessed from how they were paid, and marked "Guessed". **Keep** saves a guess as your answer.
