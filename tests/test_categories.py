@@ -282,3 +282,33 @@ def test_keeping_a_guess_for_the_whole_payee():
     keep_guess(items[0], items, answers)
     assert answers.payees["in"] == {"D/C FROM A PERSON": "Payments from people"}
     assert sort(tx(9, 70, "D/C FROM A PERSON"), answers=answers)[0].source == "you"
+
+
+@pytest.mark.parametrize("payee, expected", [
+    ("PARKSIDEDAIRY HAMILTON", "Groceries"),  # run onto the name before
+    ("UNICHEMPHARMACY BOTANY", "Health"),
+    ("HELLPIZZA MT EDEN", "Eating out"),
+    ("WILSONPARKING CBD", "Transport"),
+    ("CORNER MARTLIMITED", "Groceries"),  # company ending stuck on
+    ("TOP GROCERLTD", "Groceries"),
+    ("24 HOUR CONVENIEAUCKLAND", "Groceries"),  # cut short at the end
+    ("GOLDEN DRAGON RESTAURA", "Eating out"),
+    ("KAI KOREAN BBQ", "Eating out"),
+    ("SEASIDE FISH & CHIPS", "Eating out"),
+])
+def test_shop_words_the_bank_mangled(payee, expected):
+    assert category(payee, -10) == expected
+
+
+@pytest.mark.parametrize("payee", [
+    "AMP SUPER",  # superannuation, not a cut-short SUPERMARKET
+    "PARENT TEACHER ASSN",  # RENT only counts as a whole word
+    "SMARTPAY LTD",  # MART only counts as a whole word
+    "BARTON HOLDINGS",
+    "XYZ PHARM",  # too short to be sure it was cut short
+    "MEDIC ALERT FOUNDATION",  # only the last word can be cut short
+    "ACME TRADING LTD",
+    "ACAFE",
+])
+def test_look_alikes_dont_match(payee):
+    assert category(payee, -10) == UNCATEGORISED

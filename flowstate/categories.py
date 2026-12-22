@@ -11,7 +11,7 @@ from decimal import Decimal
 
 from flowstate.answers import Answers
 from flowstate.errors import StatementError
-from flowstate.keywords import INCOME_KEYWORDS, PLACES, SPENDING_KEYWORDS
+from flowstate.keywords import INCOME_KEYWORDS, JOINED, PLACES, SPENDING_KEYWORDS
 from flowstate.model import Account, Statement, Transaction
 
 UNCATEGORISED = "Uncategorised"
@@ -127,8 +127,16 @@ def single_key(account: Account, t: Transaction) -> str | None:
 
 def _keyword_category(text: str, keywords: dict[str, list[str]]) -> str | None:
     text = text.upper().replace("'", "")
-    found = [(len(word), category) for category, words in keywords.items() for word in words
-             if re.search(rf"(?<![A-Z0-9]){re.escape(word)}(?![A-Z0-9])", text)]
+    text = re.sub(r"(?<=[A-Z])(LIMITED|LTD)(?![A-Z])", " ", text)  # e.g. CORNER MARTLIMITED
+    last = re.search(r"(?<![A-Z])([A-Z]{6,})\s*$", text)  # may have been cut short
+    found = []
+    for category, words in keywords.items():
+        for word in words:
+            whole = re.search(rf"(?<![A-Z0-9]){re.escape(word)}(?![A-Z0-9])", text)
+            joined = word in JOINED and (re.search(rf"[A-Z]{{3}}{word}(?![A-Z0-9])", text)
+                                         or (last and word.startswith(last[1]) and word != last[1]))
+            if whole or joined:
+                found.append((len(word), category))
     return max(found)[1] if found else None
 
 
