@@ -199,11 +199,13 @@ def payee_totals(items: list[Sorted]) -> dict[str, dict[str, list[tuple[str, Dec
 
 
 def keep_guess(item: Sorted, items: list[Sorted], answers: Answers) -> None:
-    # Saves a guess as the user's answer. For the whole payee only if everything from it was guessed,
-    # so its transactions that a keyword sorted don't move
+    if item.source not in ("guess", "ai"):
+        raise StatementError("That one isn't a guess.")
+    # Saves a guess (the app's own or the AI's) as the user's answer. For the whole payee only if everything
+    # from it was guessed the same way, so its transactions that a keyword sorted don't move
     t = item.transaction
     same = [i for i in items if way(i.transaction) == way(t) and payee_name(i.transaction) == payee_name(t)]
-    guessed = [i for i in same if i.source == "guess" and i.category == item.category]
+    guessed = [i for i in same if i.source == item.source and i.category == item.category]
     if len(guessed) == len(same) or not all(single_key(i.account, i.transaction) for i in guessed):
         move(item, item.category, answers, whole_payee=True)
         return

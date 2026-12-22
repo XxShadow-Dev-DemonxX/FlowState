@@ -13,6 +13,9 @@ let allPayees = false, allQuestions = false, shownRows = PAGE;
 // Uncategorised, From balance and Left over aren't in the list, and their id is their name
 const nameOf = (way, id) => data.categories[way].find(category => category.id === id)?.name ?? id;
 
+// How guesses are marked in the list. Searching for these words finds them
+const GUESSES = { guess: 'Guessed', ai: 'AI guess' };
+
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 function make(tag, text, attributes = {}) {
@@ -272,7 +275,8 @@ function isShown(t, search) {
     if (picked.account === null ? t.own : t.account_index !== picked.account) return false;
     if (picked.payee && t.name !== picked.payee) return false;
   }
-  return !search || [t.payee, t.memo, nameOf(t.way, t.category), t.date, t.name, t.account, money(t.cents)]
+  return !search || [t.payee, t.memo, nameOf(t.way, t.category), t.date, t.name, t.account, money(t.cents),
+    GUESSES[t.source] || '']
     .some(value => value.toLowerCase().includes(search));
 }
 
@@ -329,12 +333,12 @@ function drawRows() {
     });
     side.append(select);
     // Guesses can be kept as they are, which saves them like any other answer
-    if (t.source === 'guess') {
+    if (GUESSES[t.source]) {
       const keep = make('button', 'Keep', { class: 'keep', 'aria-label': `Keep ${nameOf(t.way, t.category)} for ${t.name}` });
       keep.onclick = async () => {
         if (show(await pywebview.api.keep_guess(t.index))) say(`Kept ${nameOf(t.way, t.category)} for ${t.name}.`);
       };
-      side.append(make('small', 'Guessed', { class: 'guessed' }), keep);
+      side.append(make('small', GUESSES[t.source], { class: `guessed ${t.source}` }), keep);
     }
     row.append(about, side);
     if (!asking || asking.index !== t.index) return [row];
@@ -457,7 +461,13 @@ async function watchAI() {
     for (;;) {
       const progress = await pywebview.api.ai_progress();
       if (progress.error) { say(progress.error, true); break; }
-      if (progress.ai_message) { if (show(progress)) say(progress.ai_message); break; }
+      if (progress.ai_message) {
+        if (show(progress)) {
+          const any = data.transactions.some(t => t.source === 'ai');
+          say(progress.ai_message + (any ? ' They\'re marked "AI guess" in the list: search for that to check them.' : ''));
+        }
+        break;
+      }
       if (!progress.running) break;
       // It hears back after each group of payees, so there's nothing to count until the first one
       $('ai-progress').textContent = progress.stopping ? 'Stopping after this group…'

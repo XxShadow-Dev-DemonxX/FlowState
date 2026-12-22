@@ -15,6 +15,7 @@ Drop your transaction CSV exports onto the window and it shows:
 per account, with the share each part makes up. Click a band to see its transactions and the payees that make up most of it.
 - Opening balance, money in, money out, net and closing balance, and a chart of each account's balance over time. You can add each day's money in and out to the chart.
 - Every transaction, sorted into categories like Groceries, Eating out and Bills. It guesses payments to and from people, asks you about transactions it doesn't know how to categorise, and remembers your answer. You can move a single transaction (a gift, say) or everything from a payee to another category, and add or rename categories to suit you. Any of these can be undone.
+- Optional **AI suggestions** for the payees it doesn't recognise, using a model that runs on your own computer (see below).
 
 You can save the diagram as a picture, or save an **Excel workbook** (`.xlsx`) with:
 
@@ -32,11 +33,15 @@ sum, filter and sort them, and the charts are normal Excel charts you can edit.
 
 The tool is built with privacy first:
 
-- Does not connect to internet. There are no updates, no tracking and no accounts.
+- Does not connect to internet. There are no updates, no tracking and no accounts. The optional AI suggestions only talk to
+Ollama on your own computer (`127.0.0.1`), and Ollama's cloud models are refused.
+- The AI is only sent payee names, the payment type and the bank's note, never amounts, dates, balances or account numbers.
+Its suggestions are marked and aren't saved until you press **Keep**.
 - Files are read and processed in memory. It only saves a workbook or picture when you ask it to, where you choose.
 - The categories you pick are remembered in `%LOCALAPPDATA%\Flowstate\categories.json`, on your computer only. That file has
 payee names (which can include people's names and account numbers), and the bank id and account number of any single
-transaction you moved. It also has the names of categories you added or renamed. It never has amounts, and **Forget them**
+transaction you moved. It also has the names of categories you added or renamed. Whether AI suggestions are on, and which
+model, is kept separately in `settings.json` in the same folder. It never has amounts, and **Forget them**
 at the bottom of the window deletes your answers but keeps your categories.
 - Text from the bank file (like a payee name) is always stored as plain text, so it can't run as an Excel formula.
 - The `data/` folder and all `.xlsx` files are ignored by git, so real statements don't get committed by accident.
@@ -55,6 +60,20 @@ Then:
    `Opening Balance` row. The CSV without balances works too, but its balances can be wrong if your dates end before today.
 2. Drop your CSV file(s) onto the window, or click **Browse**. To try it out first, use the made-up statements in `samples/`.
 3. Pick categories for the payees it asks about. **Save as Excel** and **Save diagram** are there if you want to keep a copy.
+
+### AI suggestions (optional)
+
+Flowstate can ask a language model to suggest categories for the payees it doesn't recognise. The model runs in
+[Ollama](https://ollama.com), a free app, on your own computer, so nothing is sent over the internet.
+
+1. Install Ollama, then download a small model by typing this in a terminal: `ollama pull llama3.2:3b` (about 2 GB).
+   Smaller models are faster, especially if they fit in your graphics card's memory.
+2. In Flowstate, open **Categories**, tick **Suggest categories with AI** and pick the model.
+3. Click **Suggest with AI** above the payees that need a category. The first time can take a minute while the model loads.
+4. Its suggestions are marked **AI guess** in the list (search for "AI guess" to see them all). Press **Keep** if it's right,
+   or pick another category. **Undo** takes all of them back.
+
+The AI can be wrong, especially about small local shops, so check its guesses before keeping them. It never does any sums.
 
 ### Running from source
 

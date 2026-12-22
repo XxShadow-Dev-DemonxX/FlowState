@@ -93,6 +93,7 @@ small { display: block; color: var(--soft); font-size: 13px; }
 #rows .side select { display: block; width: 158px; margin-top: 3px; padding: 1px 4px; font-size: 13px; }
 #rows li.asking { display: block; }
 #rows .guessed { display: inline; margin-right: 8px; font-style: italic; }
+#rows .guessed.ai { color: #3b6ea5; }
 #rows .keep { margin-top: 4px; padding: 0 8px; font-size: 13px; }
 .asking button { margin: 4px 8px 0 0; }
 #more-rows { margin-top: 12px; }

@@ -113,6 +113,24 @@ def test_nothing_to_undo_when_the_ai_found_nothing(session, ai):
     assert session.view()["undo"] == ""
 
 
+def test_keeping_an_ai_guess(session):
+    session.suggest()
+    finish(session)
+    session.keep_guess(index_of(session.view(), "BOOK NOOK"))
+    assert session.answers.payees["out"] == {"BOOK NOOK": "Shopping"}
+    assert session.view()["undo"] == "keeping the guess for BOOK NOOK"
+    assert {t["source"] for t in session.view()["transactions"] if t["payee"] == "BOOK NOOK"} == {"you"}
+    session.undo_last()
+    assert session.answers.payees["out"] == {}
+    assert {t["source"] for t in session.view()["transactions"] if t["payee"] == "BOOK NOOK"} == {"ai"}
+
+
+def test_only_guesses_can_be_kept(session):
+    with pytest.raises(StatementError, match="isn't a guess"):
+        session.keep_guess(index_of(session.view(), "CORNER CAFE"))
+    assert session.view()["undo"] == ""
+
+
 def test_answers_beat_ai_guesses(session):
     session.suggest()
     finish(session)
