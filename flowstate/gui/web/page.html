@@ -76,6 +76,11 @@
         <section id="questions-section">
           <h2 id="questions-title"></h2>
           <p>Pick a category and it's used for everything from that payee, now and next time.</p>
+          <div id="ai-row" hidden>
+            <button id="suggest">Suggest with AI</button>
+            <span id="ai-progress" role="status"></span>
+            <button id="ai-stop" hidden>Stop</button>
+          </div>
           <ul id="questions"></ul>
           <button id="more-questions"></button>
         </section>
@@ -112,6 +117,16 @@
     <p>Rename them to suit you, or add your own. Anything already sorted stays where it is.</p>
     <p class="problem" id="categories-problem" role="alert"></p>
     <div id="categories-lists"></div>
+    <section id="ai-settings">
+      <h3>AI suggestions</h3>
+      <p>An AI model can suggest categories for payees Flowstate doesn't recognise. It runs in Ollama, on this computer,
+        and only sees payee names and the bank's notes, never amounts. Its suggestions are marked, so you can check them.</p>
+      <div id="ai-choices">
+        <label><input type="checkbox" id="ai-on"> Suggest categories with AI</label>
+        <label id="ai-model-label">Model <select id="ai-model"></select></label>
+      </div>
+      <p id="ai-state" role="status"></p>
+    </section>
   </dialog>
 
   <dialog id="new-category" aria-labelledby="new-title">

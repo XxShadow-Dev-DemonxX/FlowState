@@ -249,6 +249,11 @@ function drawQuestions() {
     row.append(about, categorySelect(q.way, undefined, `Category for ${q.payee}`, category => moveTo(q.index, category, true)));
     return row;
   }));
+  $('ai-row').hidden = !data.ai.on && !data.ai.running;
+  $('suggest').hidden = data.ai.running;
+  $('ai-stop').hidden = !data.ai.running;
+  if (data.ai.running) watchAI();
+  else $('ai-progress').textContent = `Uses ${data.ai.model} in Ollama, on this computer.`;
   $('more-questions').hidden = all.length <= FEW;
   $('more-questions').textContent = allQuestions ? 'Show fewer' : `Show all ${all.length}`;
   $('more-questions').onclick = () => { allQuestions = !allQuestions; drawQuestions(); };
@@ -438,9 +443,76 @@ function categoryRow(way, { id, name, count }) {
   return row;
 }
 
-$('edit-categories').onclick = () => { redrawCategories(null); $('categories').showModal(); };
+$('edit-categories').onclick = () => { redrawCategories(null); drawAISettings(); $('categories').showModal(); };
 $('categories-done').onclick = () => $('categories').close();
 $('new-cancel').onclick = () => $('new-category').close();
+
+// AI suggestions. Python asks Ollama on another thread, and the page checks how it's going every so often
+let watching = false;
+
+async function watchAI() {
+  if (watching) return;
+  watching = true;
+  try {
+    for (;;) {
+      const progress = await pywebview.api.ai_progress();
+      if (progress.error) { say(progress.error, true); break; }
+      if (progress.ai_message) { if (show(progress)) say(progress.ai_message); break; }
+      if (!progress.running) break;
+      // It hears back after each group of payees, so there's nothing to count until the first one
+      $('ai-progress').textContent = progress.stopping ? 'Stopping after this group…'
+        : progress.done ? `Asking the AI… ${progress.done} of ${plural(progress.total, 'payee')}`
+          : `Asking the AI about ${plural(progress.total, 'payee')}…`;
+      await new Promise(resolve => setTimeout(resolve, 700));
+    }
+  } finally {
+    watching = false;
+  }
+  if (!data.loaded) return;
+  // Redraw, as the button and Stop depend on whether it's still running
+  data.ai.running = false;
+  drawQuestions();
+}
+
+$('suggest').onclick = async () => {
+  $('ai-progress').textContent = 'Starting…';
+  show(await pywebview.api.suggest());
+};
+$('ai-stop').onclick = async () => {
+  await pywebview.api.stop_suggesting();
+  $('ai-progress').textContent = 'Stopping after this group…';
+};
+
+async function drawAISettings() {
+  $('ai-state').textContent = 'Looking for Ollama…';
+  $('ai-choices').hidden = true;
+  const setup = await pywebview.api.ai_setup();
+  if (setup.error) { $('ai-state').textContent = setup.error; return; }
+  if (!setup.running) {
+    $('ai-state').textContent = "Ollama isn't running on this computer. To use this, install Ollama from ollama.com, "
+      + 'download a model (for example, type "ollama pull llama3.2:3b" in a terminal), then open Categories again.';
+    return;
+  }
+  if (!setup.models.length) {
+    $('ai-state').textContent = 'Ollama is running but has no models yet. Download one (for example, type '
+      + '"ollama pull llama3.2:3b" in a terminal), then open Categories again.';
+    return;
+  }
+  $('ai-choices').hidden = false;
+  $('ai-on').checked = setup.on;
+  $('ai-model').replaceChildren(...setup.models.map(name => make('option', name, { value: name })));
+  $('ai-model').value = setup.models.includes(setup.model) ? setup.model : setup.models[0];
+  $('ai-model').disabled = !setup.on;
+  $('ai-state').textContent = setup.on ? 'Use "Suggest with AI" above the payees that need a category.' : '';
+}
+
+$('ai-on').onchange = $('ai-model').onchange = async () => {
+  const result = await pywebview.api.set_ai($('ai-on').checked, $('ai-model').value);
+  if (result.error) { $('ai-state').textContent = result.error; return; }
+  show(result);
+  $('ai-model').disabled = !$('ai-on').checked;
+  $('ai-state').textContent = $('ai-on').checked ? 'Use "Suggest with AI" above the payees that need a category.' : '';
+};
 
 async function undo() {
   if (!data.undo) return;

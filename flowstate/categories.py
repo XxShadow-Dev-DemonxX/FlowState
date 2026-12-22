@@ -1,5 +1,6 @@
 # Sorts transactions into categories: what the user said before, then what the bank says,
-# then keywords, then guesses from how the payment was made. Anything left is for the user to sort.
+# then keywords, then guesses from how the payment was made, then the AI's guesses if it was asked.
+# Anything left is for the user to sort.
 # Each category has an id that never changes: its first name, or added-1, added-2... for the user's
 # own. Renaming only changes the name shown, so keywords and saved answers still work
 
@@ -35,7 +36,7 @@ class Sorted:
     account: Account
     transaction: Transaction
     category: str
-    source: str  # "you", "bank", "keyword", "guess" or "" if it isn't sorted
+    source: str  # "you", "bank", "keyword", "guess", "ai" or "" if it isn't sorted
 
 
 @dataclass(frozen=True)
@@ -131,7 +132,7 @@ def _keyword_category(text: str, keywords: dict[str, list[str]]) -> str | None:
     return max(found)[1] if found else None
 
 
-def _sort(account: Account, t: Transaction, answers: Answers) -> tuple[str, str]:
+def _sort(account: Account, t: Transaction, answers: Answers, ai: dict[tuple[str, str], str]) -> tuple[str, str]:
     name = payee_name(t)
     for answer in (answers.single.get(single_key(account, t)), answers.payees[way(t)].get(name)):
         if answer in category_names(way(t), answers):
@@ -149,11 +150,15 @@ def _sort(account: Account, t: Transaction, answers: Answers) -> tuple[str, str]
         return "Payments from people", "guess"
     if t.amount < 0 and _TO_AN_ACCOUNT.match(payee):
         return "Payments to people", "guess"
+    if ai.get((name, way(t))) in category_names(way(t), answers):
+        return ai[(name, way(t))], "ai"
     return UNCATEGORISED, ""
 
 
-def sort_transactions(statements: list[Statement], answers: Answers) -> list[Sorted]:
-    return [Sorted(s.account, t, *_sort(s.account, t, answers)) for s in statements for t in s.transactions]
+def sort_transactions(statements: list[Statement], answers: Answers,
+                      ai: dict[tuple[str, str], str] | None = None) -> list[Sorted]:
+    # ai is the AI's guesses, {(payee, way): category}
+    return [Sorted(s.account, t, *_sort(s.account, t, answers, ai or {})) for s in statements for t in s.transactions]
 
 
 def questions(items: list[Sorted]) -> list[Question]:

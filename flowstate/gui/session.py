@@ -2,12 +2,16 @@
 # Everything goes to the page as plain lists and dicts, with money in cents
 
 from collections import Counter
+from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
+from threading import Event, Thread
 
 from flowstate import summary, transfers
+from flowstate.ai import AIError, Ollama, payees_to_ask
 from flowstate.answers import Answers
 from flowstate.categories import (
+    TRANSFERS,
     Sorted,
     add_category,
     category_names,
@@ -30,6 +34,7 @@ from flowstate.dates import date_text
 from flowstate.errors import StatementError
 from flowstate.model import Notice, Statement
 from flowstate.parsers import parse_bytes
+from flowstate.settings import Settings
 
 UNDO_LIMIT = 50
 
@@ -38,26 +43,46 @@ def cents(amount: Decimal) -> int:
     return int((amount * 100).to_integral_value())
 
 
+@dataclass
+class Suggesting:
+    # One go at asking the AI, done on another thread. Only that thread changes it until finished is set
+    total: int
+    stop: Event = field(default_factory=Event)
+    done: int = 0
+    found: dict[tuple[str, str], str] = field(default_factory=dict)
+    error: str = ""
+    finished: bool = False
+
+
 class Session:
-    def __init__(self, answers: Answers):
+    def __init__(self, answers: Answers, settings: Settings | None = None, ollama: Ollama | None = None):
         self.answers = answers
+        self.settings = settings or Settings()
+        self.ollama = ollama or Ollama()
+        self.ai: dict[tuple[str, str], str] = {}  # the AI's guesses for this session, {(payee, way): category}
+        self.suggesting: Suggesting | None = None
         self.files: dict[bytes, Statement] = {}
         self.statements: list[Statement] = []
         self.notices: list[Notice] = []
         self.items: list[Sorted] = []
-        self.undo: list[tuple[str, tuple]] = []  # (what was done, the answers before it), newest last
+        self.undo: list[tuple[str, tuple, dict]] = []  # (what was done, answers and AI guesses before it), newest last
 
     def _change(self, done: str, change, *args) -> None:
         # Makes a change to the saved answers that can be undone
-        before = self.answers.copy()
+        before = self.answers.copy(), dict(self.ai)
         change(*args)
-        self.undo = [*self.undo[-(UNDO_LIMIT - 1):], (done, before)]
+        self._done(done, *before)
+
+    def _done(self, done: str, answers: tuple, ai: dict) -> None:
+        self.undo = [*self.undo[-(UNDO_LIMIT - 1):], (done, answers, ai)]
         self._sort()
 
     def undo_last(self) -> None:
         if not self.undo:
             raise StatementError("There's nothing to undo.")
-        self.answers.put_back(self.undo[-1][1])
+        _, answers, ai = self.undo[-1]
+        self.answers.put_back(answers)
+        self.ai = ai
         self.undo.pop()
         self._sort()
 
@@ -79,6 +104,79 @@ class Session:
 
     def start_again(self) -> None:
         self.files, self.statements, self.notices, self.items = {}, [], [], []
+        self.ai = {}
+        if self.suggesting:
+            self.suggesting.stop.set()
+            self.suggesting = None
+
+    def ai_setup(self) -> dict:
+        # For the settings: whether Ollama is running and which models it has
+        version = self.ollama.version()
+        return {"on": self.settings.ai_on, "model": self.settings.model, "running": version is not None,
+                "models": self.ollama.models() if version is not None else []}
+
+    def set_ai(self, on: bool, model: str) -> None:
+        before = self.settings.ai_on, self.settings.model
+        self.settings.ai_on, self.settings.model = bool(on), str(model)
+        try:
+            self.settings.save()
+        except StatementError:
+            self.settings.ai_on, self.settings.model = before
+            raise
+
+    def suggest(self) -> None:
+        # Starts asking the AI about the payees that still need a category. The page then calls
+        # ai_progress until it's done
+        if self.suggesting:
+            raise StatementError("The AI is already working on it.")
+        if not (self.settings.ai_on and self.settings.model):
+            raise StatementError("Turn on AI suggestions and pick a model in Categories first.")
+        payees = payees_to_ask(questions(self.items))
+        if not payees:
+            raise StatementError("There's nothing left for the AI to sort.")
+        # Transfers are left out, as they mean money moved between the user's own accounts
+        choices = {w: {c: name for c, name in category_names(w, self.answers).items() if c != TRANSFERS}
+                   for w in ("in", "out")}
+        job = self.suggesting = Suggesting(len(payees))
+        model = self.settings.model
+
+        def ask():
+            try:
+                job.found = self.ollama.suggest(model, payees, choices, job.stop,
+                                                lambda done, total: setattr(job, "done", done))
+            except AIError as e:
+                job.error = str(e)
+            except Exception as e:
+                job.error = f"Something went wrong asking the AI ({type(e).__name__})."
+            job.finished = True
+
+        Thread(target=ask, daemon=True).start()
+
+    def stop_suggesting(self) -> None:
+        if self.suggesting:
+            self.suggesting.stop.set()
+
+    def ai_progress(self) -> dict:
+        # {"running": True, "done", "total"} while it works. Once finished its guesses are added, and
+        # this gives the message to show
+        job = self.suggesting
+        if not job:
+            return {"running": False}
+        if not job.finished:
+            return {"running": True, "done": job.done, "total": job.total, "stopping": job.stop.is_set()}
+        self.suggesting = None
+        if job.error:
+            raise StatementError(job.error)
+        count = len(job.found)
+        if count:
+            before = self.answers.copy(), dict(self.ai)
+            self.ai.update(job.found)
+            self._done("the AI's suggestions", *before)
+        if job.stop.is_set() and job.done < job.total:
+            return {"running": False, "message": f"Stopped. The AI suggested a category for {count} of {job.total} payees."}
+        if not count:
+            return {"running": False, "message": "The AI wasn't sure about any of them."}
+        return {"running": False, "message": f"The AI suggested a category for {count} of {job.total} payees."}
 
     def move(self, index: int, category: str, whole_payee: bool) -> None:
         item = self.items[index]
@@ -109,7 +207,7 @@ class Session:
         return default_filename(self.statements)
 
     def _sort(self) -> None:
-        self.items = sort_transactions(self.statements, self.answers)
+        self.items = sort_transactions(self.statements, self.answers, self.ai)
 
     def view(self) -> dict:
         if not self.statements:
@@ -153,6 +251,8 @@ class Session:
             } for q in questions(self.items)],
             "categories": {w: self._categories(w) for w in ("in", "out")},
             "undo": self.undo[-1][0] if self.undo else "",
+            "ai": {"on": self.settings.ai_on and bool(self.settings.model), "model": self.settings.model,
+                   "running": self.suggesting is not None},
             "remembered": sum(map(len, self.answers.payees.values())) + len(self.answers.single),
         }
 

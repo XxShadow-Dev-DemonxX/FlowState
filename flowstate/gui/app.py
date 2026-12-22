@@ -13,6 +13,7 @@ from flowstate import __version__
 from flowstate.answers import Answers, default_path
 from flowstate.errors import StatementError
 from flowstate.gui.session import Session
+from flowstate.settings import Settings, settings_path
 
 WEB = Path(__file__).parent / "web"
 SCRIPTS = ["d3/d3-array.min.js", "d3/d3-path.min.js", "d3/d3-shape.min.js", "d3/d3-sankey.min.js",
@@ -64,6 +65,31 @@ class Api:
 
     def undo(self) -> dict:
         return self._do(self._session.undo_last)
+
+    def ai_setup(self) -> dict:
+        with self._lock:
+            try:
+                return self._session.ai_setup()
+            except StatementError as e:
+                return {"error": str(e)}
+
+    def set_ai(self, on: bool, model: str) -> dict:
+        return self._do(self._session.set_ai, on, model)
+
+    def suggest(self) -> dict:
+        return self._do(self._session.suggest)
+
+    def stop_suggesting(self) -> dict:
+        return self._do(self._session.stop_suggesting)
+
+    def ai_progress(self) -> dict:
+        # Called every second or so while the AI works. When it's done, the new view comes with a message
+        with self._lock:
+            try:
+                progress = self._session.ai_progress()
+                return {**self._session.view(), "ai_message": progress["message"]} if "message" in progress else progress
+            except StatementError as e:
+                return {"error": str(e)}
 
     def forget_answers(self) -> dict:
         return self._do(self._session.forget_answers)
@@ -135,7 +161,7 @@ def main():
     webview.settings["ALLOW_FILE_URLS"] = False
     if port := os.environ.get("FLOWSTATE_TEST_PORT"):  # lets a test drive the window
         webview.settings["REMOTE_DEBUGGING_PORT"] = int(port)
-    api = Api(Session(answers), problem)
+    api = Api(Session(answers, Settings(settings_path())), problem)
     width, height = window_size()
     api._window = webview.create_window(f"Flowstate {__version__}", html=page(), js_api=api,
                                         width=width, height=height,
