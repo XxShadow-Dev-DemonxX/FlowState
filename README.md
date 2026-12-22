@@ -1,6 +1,6 @@
 # Flowstate: a personal finance analyser
 
-_README last updated: 21 December 2026 (version 3.4.0)_
+_README last updated: 22 December 2026 (version 3.5.0)_
 
 A financial analysis tool that shows where your money comes from, and where it goes, by reading transaction history from CSV files your bank lets you download (currently only supports ASB).  
 Built with privacy first - everything happens on your own computer.
@@ -67,13 +67,15 @@ Flowstate can ask a language model to suggest categories for the payees it doesn
 [Ollama](https://ollama.com), a free app, on your own computer, so nothing is sent over the internet.
 
 1. Install Ollama, then download a small model by typing this in a terminal: `ollama pull llama3.2:3b` (about 2 GB).
-   Smaller models are faster, especially if they fit in your graphics card's memory.
+   Smaller models are faster, especially if they fit in your graphics card's memory. `llama3.2:3b` fits in a 4 GB card;
+   in testing, `gemma3:4b` got a few more right but was about three times slower on that card.
 2. In Flowstate, open **Categories**, tick **Suggest categories with AI** and pick the model.
 3. Click **Suggest with AI** above the payees that need a category. The first time can take a minute while the model loads.
 4. Its suggestions are marked **AI guess** in the list (search for "AI guess" to see them all). Press **Keep** if it's right,
    or pick another category. **Undo** takes all of them back.
 
-The AI can be wrong, especially about small local shops, so check its guesses before keeping them. It never does any sums.
+The AI only suggests a category when it says it's sure, but it can still be wrong, especially about small local shops it
+can't know. Check its guesses before keeping them. It never does any sums.
 
 ### Running from source
 
@@ -139,7 +141,14 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
 
 ## Versions
 
-**Version 3.4** (December 2026, current)
+**Version 3.5** (December 2026, current)
+
+- Optional AI suggestions: a model running in Ollama on your own computer suggests categories for payees Flowstate doesn't
+  recognise. Turn it on in **Categories**, then click **Suggest with AI**. Its guesses are marked, kept with **Keep**, and
+  can all be undone.
+- It's only sent payee names, payment types and the bank's notes, never amounts, and only talks to your own computer.
+
+**Version 3.4** (December 2026)
 
 - Payments to and from people are guessed from how they were paid, and marked "Guessed". **Keep** saves a guess as your answer.
 - **Undo** (or Ctrl+Z) takes back moving a transaction, keeping a guess, changing categories or forgetting your answers.
