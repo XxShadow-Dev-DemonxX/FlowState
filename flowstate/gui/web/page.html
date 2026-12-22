@@ -126,9 +126,28 @@
       <div id="ai-choices">
         <label><input type="checkbox" id="ai-on"> Suggest categories with AI</label>
         <label id="ai-model-label">Model <select id="ai-model"></select></label>
+        <label><input type="checkbox" id="lookup-on"> Look up shops online first (OpenStreetMap)</label>
       </div>
       <p id="ai-state" role="status"></p>
+      <p id="lookup-saved" hidden><span id="lookup-count"></span> <button type="button" id="forget-lookups">Forget them</button></p>
+      <p class="credit" id="lookup-credit" hidden>Shop details © OpenStreetMap contributors</p>
     </section>
+  </dialog>
+
+  <dialog id="lookup-consent" aria-labelledby="consent-title">
+    <h2 id="consent-title">Look up shops online?</h2>
+    <p>When you click "Suggest with AI", Flowstate will first search OpenStreetMap for the names of shops you paid by card,
+      to find out what kind of place each one is. The AI is told what it finds, which helps it pick a category.</p>
+    <ul>
+      <li>This uses the internet. The shop names, and your computer's internet address, go to the OpenStreetMap Foundation
+        in the UK. Nothing else is sent: no people's names, transfers, notes, amounts, dates or account numbers.</li>
+      <li>Each name is looked up once and saved on this computer, so it isn't sent again. You can forget them here in
+        Categories.</li>
+      <li>It's a free service run by volunteers, so it's slow (about one shop a second) and could stop working. It only
+        knows places someone has mapped.</li>
+    </ul>
+    <button type="button" id="consent-yes">I agree, turn it on</button>
+    <button type="button" id="consent-no">Cancel</button>
   </dialog>
 
   <dialog id="new-category" aria-labelledby="new-title">

@@ -33,15 +33,19 @@ sum, filter and sort them, and the charts are normal Excel charts you can edit.
 
 The tool is built with privacy first:
 
-- Does not connect to internet. There are no updates, no tracking and no accounts. The optional AI suggestions only talk to
-Ollama on your own computer (`127.0.0.1`), and Ollama's cloud models are refused.
+- Does not connect to internet unless you turn on looking up shops online (see below). There are no updates, no tracking and
+no accounts. The optional AI suggestions only talk to Ollama on your own computer (`127.0.0.1`), and Ollama's cloud models
+are refused.
 - The AI is only sent payee names, the payment type and the bank's note, never amounts, dates, balances or account numbers.
 Its suggestions are marked and aren't saved until you press **Keep**.
+- If you turn on **Look up shops online**, the names of shops you paid by card (EFTPOS) are sent to OpenStreetMap, along
+with your internet address, as any website visit would. Nothing else is: no people's names, transfers, notes, amounts,
+dates or account numbers. What it finds is kept in `lookups.json` so each name is only sent once.
 - Files are read and processed in memory. It only saves a workbook or picture when you ask it to, where you choose.
 - The categories you pick are remembered in `%LOCALAPPDATA%\Flowstate\categories.json`, on your computer only. That file has
 payee names (which can include people's names and account numbers), and the bank id and account number of any single
 transaction you moved. It also has the names of categories you added or renamed. Whether AI suggestions are on, and which
-model, is kept separately in `settings.json` in the same folder. It never has amounts, and **Forget them**
+model, is kept separately in `settings.json` in the same folder, and shops looked up online in `lookups.json`. It never has amounts, and **Forget them**
 at the bottom of the window deletes your answers but keeps your categories.
 - Text from the bank file (like a payee name) is always stored as plain text, so it can't run as an Excel formula.
 - The `data/` folder and all `.xlsx` files are ignored by git, so real statements don't get committed by accident.
@@ -76,6 +80,23 @@ Flowstate can ask a language model to suggest categories for the payees it doesn
 
 The AI only suggests a category when it says it's sure, but it can still be wrong, especially about small local shops it
 can't know. Check its guesses before keeping them. It never does any sums.
+
+#### Looking up shops online (optional)
+
+A small model doesn't know most local shops, so it can look them up in [OpenStreetMap](https://www.openstreetmap.org)
+first. Tick **Look up shops online first** in **Categories** (it asks you to agree the first time). Then **Suggest with
+AI** searches OpenStreetMap for each shop you paid by card and tells the AI what kind of place it is, such as a clothes
+shop or a restaurant. Hover over **AI guess** to see what was found.
+
+- This uses the internet. The shop names, and your internet address, go to the OpenStreetMap Foundation in the UK, under
+  their [usage policy](https://operations.osmfoundation.org/policies/nominatim/). Nothing else from your files is sent.
+- It's a free service run by volunteers, so Flowstate looks up one shop a second, and each name only once. Saved
+  lookups can be deleted with **Forget them** in **Categories**.
+- It only knows places someone has mapped, and the bank often cuts names short, so many shops won't be found.
+- If OpenStreetMap ever asks apps to use a different address, it can be changed in `settings.json` (`lookup` → `address`).
+
+Shop details © OpenStreetMap contributors, available under the
+[Open Database Licence](https://www.openstreetmap.org/copyright).
 
 ### Running from source
 
@@ -130,14 +151,15 @@ Later:
 
 - Other New Zealand banks (ANZ, Westpac, BNZ, Kiwibank).
 - An optional personal library that keeps your own statements over time, for long-term trends.
-- Sorting spending into categories with a local AI model (running on your own computer) and simple financial advice.
+- Simple financial advice from a local AI model (running on your own computer).
 - Choosing the workbook's columns and colours before exporting.
 
 ## Credits
 
 The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and are laid out with
 [D3](https://d3js.org) (licences in `flowstate/gui/web/d3/LICENSES.txt`). The window uses
-[pywebview](https://pywebview.flowrl.com).
+[pywebview](https://pywebview.flowrl.com). Shops looked up online come from [OpenStreetMap](https://www.openstreetmap.org/copyright)
+(© OpenStreetMap contributors).
 
 ## Versions
 
@@ -147,7 +169,9 @@ The flow diagrams were inspired by [SankeyMATIC](https://sankeymatic.com) and ar
   recognise. Turn it on in **Categories**, then click **Suggest with AI**. Its guesses are marked, kept with **Keep**, and
   can all be undone.
 - It's only sent payee names, payment types and the bank's notes, never amounts, and only talks to your own computer.
-
+- Optionally, shops can be looked up in OpenStreetMap first, so the AI knows what kind of place each one is. Off unless
+  you turn it on.
+- More shop words are recognised, even when the bank runs them onto the name (`PARKSIDEDAIRY`) or cuts them short.
 **Version 3.4** (December 2026)
 
 - Payments to and from people are guessed from how they were paid, and marked "Guessed". **Keep** saves a guess as your answer.

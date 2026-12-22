@@ -9,6 +9,7 @@ from flowstate.answers import Answers
 from flowstate.errors import StatementError
 from flowstate.gui.app import Api
 from flowstate.gui.session import Session
+from flowstate.lookup import LookupProblem
 from flowstate.settings import Settings
 
 
@@ -73,7 +74,8 @@ def test_guesses_are_added_when_finished(session, ai):
     assert [q["payee"] for q in session.view()["questions"]] == ["MYSTERY LTD", "BOOK NOOK"]
     session.suggest()
     assert session.view()["ai"] == {"on": True, "model": "small:3b", "running": True}
-    assert finish(session) == {"running": False, "message": "The AI suggested a category for 1 of 2 payees."}
+    assert finish(session) == {"running": False, "message": "The AI suggested a category for 1 of 2 payees.",
+                               "looked_up": False}
     view = session.view()
     assert [q["payee"] for q in view["questions"]] == ["MYSTERY LTD"]
     book = [t for t in view["transactions"] if t["payee"] == "BOOK NOOK"]
@@ -168,7 +170,7 @@ def test_one_at_a_time_and_stop(session, ai):
     session.suggest()
     with pytest.raises(StatementError, match="already working"):
         session.suggest()
-    assert session.ai_progress() == {"running": True, "done": 0, "total": 2, "stopping": False}
+    assert session.ai_progress() == {"running": True, "stage": "ai", "done": 0, "total": 2, "stopping": False}
     session.stop_suggesting()
     assert session.ai_progress()["stopping"] is True
     ai.go.set()
@@ -219,7 +221,8 @@ def test_start_again_forgets_guesses_and_stops(session, ai):
 
 def test_settings_are_saved(ai, tmp_path):
     session = Session(Answers(), Settings(tmp_path / "settings.json"), ai)
-    assert session.ai_setup() == {"on": False, "model": "", "running": True, "models": ["small:3b"]}
+    assert session.ai_setup() == {"on": False, "model": "", "running": True, "models": ["small:3b"],
+                                  "lookup_on": False, "lookups_saved": 0}
     session.set_ai(True, "small:3b")
     again = Settings(tmp_path / "settings.json")
     assert (again.ai_on, again.model) == (True, "small:3b")
@@ -235,7 +238,8 @@ def test_settings_that_cant_be_saved_are_put_back(ai, tmp_path):
 
 def test_ollama_not_running(tmp_path):
     session = Session(Answers(), Settings(), FakeAI(running=False))
-    assert session.ai_setup() == {"on": False, "model": "", "running": False, "models": []}
+    assert session.ai_setup() == {"on": False, "model": "", "running": False, "models": [],
+                                  "lookup_on": False, "lookups_saved": 0}
 
 
 def test_window_calls(session):
@@ -252,3 +256,81 @@ def test_window_calls(session):
     assert api.suggest()["ai"]["running"] is True and api.stop_suggesting()["loaded"] is True
     assert api.set_ai(True, "small:3b")["ai"]["model"] == "small:3b"
     assert api.ai_setup()["running"] is True
+
+
+class FakeLookup:
+    # Stands in for the OpenStreetMap lookup
+    def __init__(self, places=None, error=None):
+        self.places, self.error, self.asked, self.cache = places or {}, error, [], {}
+
+    def find(self, name):
+        self.asked.append(name)
+        if self.error:
+            raise LookupProblem(self.error)
+        return self.places.get(name, "")
+
+    def forget(self):
+        self.cache = {}
+
+
+def looking_up(ai, tmp_path, lookup):
+    settings = turned_on(tmp_path)
+    settings.lookup_on = True
+    session = Session(Answers(), settings, ai, lookup)
+    session.add_files([EVERYDAY, SAVINGS])
+    return session
+
+
+def test_shops_are_looked_up_first_and_the_ai_told(ai, tmp_path):
+    lookup = FakeLookup({"BOOK NOOK": "books shop"})
+    session = looking_up(ai, tmp_path, lookup)
+    session.suggest()
+    progress = finish(session)
+    assert sorted(lookup.asked) == ["BOOK NOOK", "MYSTERY LTD"]  # card payments only, not the person
+    assert {p.name: p.found for p in ai.asked[0][1]} == {"BOOK NOOK": "books shop", "MYSTERY LTD": ""}
+    assert progress["message"].endswith(" 1 of 2 shops were found online.") and progress["looked_up"]
+    view = session.view()
+    book = view["transactions"][index_of(view, "BOOK NOOK")]
+    assert book["source"] == "ai" and book["found"] == "books shop"
+
+
+def test_not_looked_up_unless_turned_on(session, ai, tmp_path):
+    lookup = FakeLookup({"BOOK NOOK": "books shop"})
+    session._lookup = lookup
+    session.suggest()
+    assert not finish(session)["looked_up"] and lookup.asked == []
+    assert all(p.found == "" for p in ai.asked[0][1])
+
+
+def test_a_lookup_problem_leaves_it_to_the_ai(ai, tmp_path):
+    session = looking_up(ai, tmp_path, FakeLookup(error="Couldn't reach OpenStreetMap. Check you're online."))
+    session.suggest()
+    progress = finish(session)
+    assert progress["message"] == ("The AI suggested a category for 1 of 2 payees. Couldn't reach OpenStreetMap. "
+                                   "Check you're online. The AI went on without it.")
+    assert len(ai.asked) == 1
+
+
+def test_lookup_progress_and_stop(ai, tmp_path):
+    lookup = FakeLookup()
+    gate = Event()
+    lookup.find = lambda name: gate.wait(5) and ""
+    session = looking_up(ai, tmp_path, lookup)
+    session.suggest()
+    assert session.ai_progress() == {"running": True, "stage": "lookup", "done": 0, "total": 2, "stopping": False}
+    session.stop_suggesting()
+    gate.set()
+    finish(session)
+    assert ai.asked == []  # stopped before the AI was asked
+
+
+def test_lookup_settings(ai, tmp_path):
+    lookup = FakeLookup()
+    session = Session(Answers(), Settings(tmp_path / "settings.json"), ai, lookup)
+    session.set_lookup(True)
+    assert Settings(tmp_path / "settings.json").lookup_on
+    assert session.ai_setup()["lookup_on"]
+    lookup.cache = {"A": ["shop"]}
+    assert session.ai_setup()["lookups_saved"] == 1
+    session.forget_lookups()
+    assert session.ai_setup()["lookups_saved"] == 0

@@ -21,7 +21,8 @@ _SYSTEM = ("You sort payees from a New Zealand bank account into spending or inc
            "Pick the category each payee most likely belongs to, going by its name, its payment type and the "
            "bank's note. Names are often cut short or have the town on the end, e.g. MANUKAU, ALBANY. "
            f"If you don't recognise the business or can't tell what it sells, answer {UNSURE}. "
-           "Use Other only for something you recognise that fits none of the categories. For each payee, first say in "
+           "Use Other only for something you recognise that fits none of the categories. When a payee says what it "
+           "was found online to be, go by that. For each payee, first say in "
            "a few words what the business is, then whether you're sure, then the category. Answer for every number.")
 
 # What the built-in categories cover, to help the model. Not used once the user renames one
@@ -54,6 +55,7 @@ class Payee:
     way: str  # "in" or "out"
     kind: str  # the bank's payment type, e.g. EFTPOS
     memo: str
+    found: str = ""  # what kind of place it is, if it was looked up online, e.g. "clothes shop"
 
 
 def payees_to_ask(questions: list[Question]) -> list[Payee]:
@@ -140,6 +142,8 @@ def request(model: str, payees: list[Payee], choices: dict[str, str]) -> dict:
         details = [p.kind] if p.kind else []
         if p.memo:
             details.append(f'note "{p.memo}"')
+        if p.found:
+            details.append(f"found online: {p.found}")
         lines.append(f"{n}. {p.name}" + (f" ({', '.join(details)})" if details else ""))
     names = list(choices.values())
     categories = [f"- {name}" + (f": {_ABOUT[c]}" if c == name and c in _ABOUT else "") for c, name in choices.items()]

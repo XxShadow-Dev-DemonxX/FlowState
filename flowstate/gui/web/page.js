@@ -350,7 +350,9 @@ function drawRows() {
       keep.onclick = async () => {
         if (show(await pywebview.api.keep_guess(t.index))) say(`Kept ${nameOf(t.way, t.category)} for ${t.name}.`);
       };
-      side.append(make('small', GUESSES[t.source], { class: `guessed ${t.source}`, title: GUESS_ABOUT[t.source] }), keep);
+      const about = t.found ? `Found online: ${t.found}. ${GUESS_ABOUT.ai} Shop details © OpenStreetMap contributors.`
+        : GUESS_ABOUT[t.source];
+      side.append(make('small', GUESSES[t.source], { class: `guessed ${t.source}`, title: about }), keep);
     }
     row.append(about, side);
     if (!asking || asking.index !== t.index) return [row];
@@ -481,14 +483,16 @@ async function watchAI() {
       if (progress.ai_message) {
         if (show(progress)) {
           const guessed = data.transactions.some(t => t.source === 'ai');
-          aiResult = { text: progress.ai_message + (guessed ? ' They\'re marked "AI guess" in the list.' : ''), guessed };
+          aiResult = { text: progress.ai_message + (guessed ? ' They\'re marked "AI guess" in the list.' : '')
+            + (progress.looked_up ? ' Shop details © OpenStreetMap contributors.' : ''), guessed };
           say(progress.ai_message);
         }
         break;
       }
       if (!progress.running) break;
       // It hears back after each group of payees, so there's nothing to count until the first one
-      $('ai-progress').textContent = progress.stopping ? 'Stopping after this group…'
+      $('ai-progress').textContent = progress.stopping ? 'Stopping…'
+        : progress.stage === 'lookup' ? `Looking up shops online… ${progress.done} of ${progress.total}`
         : progress.done ? `Asking the AI… ${progress.done} of ${plural(progress.total, 'payee')}`
           : `Asking the AI about ${plural(progress.total, 'payee')}…`;
       await new Promise(resolve => setTimeout(resolve, 700));
@@ -519,7 +523,7 @@ $('ai-show').onclick = () => {
 $('ai-undo').onclick = undo;
 $('ai-stop').onclick = async () => {
   await pywebview.api.stop_suggesting();
-  $('ai-progress').textContent = 'Stopping after this group…';
+  $('ai-progress').textContent = 'Stopping…';
 };
 
 async function drawAISettings() {
@@ -541,15 +545,53 @@ async function drawAISettings() {
   $('ai-on').checked = setup.on;
   $('ai-model').replaceChildren(...setup.models.map(name => make('option', name, { value: name })));
   $('ai-model').value = setup.models.includes(setup.model) ? setup.model : setup.models[0];
-  $('ai-model').disabled = !setup.on;
+  $('ai-model').disabled = $('lookup-on').disabled = !setup.on;
+  $('lookup-on').checked = setup.lookup_on;
+  drawLookups(setup.lookups_saved);
   $('ai-state').textContent = setup.on ? 'Use "Suggest with AI" above the payees that need a category.' : '';
 }
+
+function drawLookups(saved) {
+  $('lookup-credit').hidden = !$('lookup-on').checked && !saved;
+  $('lookup-saved').hidden = !saved;
+  $('lookup-count').textContent = `${plural(saved, 'shop')} looked up and saved on this computer.`;
+}
+
+// Turning the lookup on needs the user's say-so first, as it sends shop names over the internet
+$('lookup-on').onchange = async () => {
+  if ($('lookup-on').checked) {
+    $('lookup-on').checked = false;
+    $('lookup-consent').showModal();
+    return;
+  }
+  await setLookup(false);
+};
+$('consent-yes').onclick = async () => {
+  $('lookup-consent').close();
+  await setLookup(true);
+};
+$('consent-no').onclick = () => $('lookup-consent').close();
+
+async function setLookup(on) {
+  const result = await pywebview.api.set_lookup(on);
+  if (result.error) { $('ai-state').textContent = result.error; return; }
+  show(result);
+  $('lookup-on').checked = on;
+  drawLookups((await pywebview.api.ai_setup()).lookups_saved ?? 0);
+}
+
+$('forget-lookups').onclick = async () => {
+  const result = await pywebview.api.forget_lookups();
+  if (result.error) { $('ai-state').textContent = result.error; return; }
+  drawLookups(0);
+  $('ai-state').textContent = 'Forgot the saved lookups.';
+};
 
 $('ai-on').onchange = $('ai-model').onchange = async () => {
   const result = await pywebview.api.set_ai($('ai-on').checked, $('ai-model').value);
   if (result.error) { $('ai-state').textContent = result.error; return; }
   show(result);
-  $('ai-model').disabled = !$('ai-on').checked;
+  $('ai-model').disabled = $('lookup-on').disabled = !$('ai-on').checked;
   $('ai-state').textContent = $('ai-on').checked ? 'Use "Suggest with AI" above the payees that need a category.' : '';
 };
 

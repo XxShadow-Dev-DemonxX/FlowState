@@ -76,6 +76,12 @@ class Api:
     def set_ai(self, on: bool, model: str) -> dict:
         return self._do(self._session.set_ai, on, model)
 
+    def set_lookup(self, on: bool) -> dict:
+        return self._do(self._session.set_lookup, on)
+
+    def forget_lookups(self) -> dict:
+        return self._do(self._session.forget_lookups)
+
     def suggest(self) -> dict:
         return self._do(self._session.suggest)
 
@@ -87,7 +93,9 @@ class Api:
         with self._lock:
             try:
                 progress = self._session.ai_progress()
-                return {**self._session.view(), "ai_message": progress["message"]} if "message" in progress else progress
+                if "message" not in progress:
+                    return progress
+                return {**self._session.view(), "ai_message": progress["message"], "looked_up": progress["looked_up"]}
             except StatementError as e:
                 return {"error": str(e)}
 

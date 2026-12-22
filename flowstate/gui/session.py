@@ -2,7 +2,7 @@
 # Everything goes to the page as plain lists and dicts, with money in cents
 
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from pathlib import Path
 from threading import Event, Thread
@@ -32,6 +32,7 @@ from flowstate.combine import combine
 from flowstate.convert import default_filename, save_workbook
 from flowstate.dates import date_text
 from flowstate.errors import StatementError
+from flowstate.lookup import Lookup, LookupProblem, can_look_up
 from flowstate.model import Notice, Statement
 from flowstate.parsers import parse_bytes
 from flowstate.settings import Settings
@@ -47,19 +48,27 @@ def cents(amount: Decimal) -> int:
 class Suggesting:
     # One go at asking the AI, done on another thread. Only that thread changes it until finished is set
     total: int
+    to_look: int = 0  # shops to look up online first, if that's on
+    stage: str = "ai"  # or "lookup"
     stop: Event = field(default_factory=Event)
+    looked: int = 0
     done: int = 0
+    hints: dict[tuple[str, str], str] = field(default_factory=dict)  # what the shops were found to be
+    lookup_note: str = ""
     found: dict[tuple[str, str], str] = field(default_factory=dict)
     error: str = ""
     finished: bool = False
 
 
 class Session:
-    def __init__(self, answers: Answers, settings: Settings | None = None, ollama: Ollama | None = None):
+    def __init__(self, answers: Answers, settings: Settings | None = None, ollama: Ollama | None = None,
+                 lookup: Lookup | None = None):
         self.answers = answers
         self.settings = settings or Settings()
         self.ollama = ollama or Ollama()
+        self._lookup = lookup
         self.ai: dict[tuple[str, str], str] = {}  # the AI's guesses for this session, {(payee, way): category}
+        self.found: dict[tuple[str, str], str] = {}  # what shops were found to be online, {(payee, way): "restaurant"}
         self.suggesting: Suggesting | None = None
         self.files: dict[bytes, Statement] = {}
         self.statements: list[Statement] = []
@@ -104,16 +113,35 @@ class Session:
 
     def start_again(self) -> None:
         self.files, self.statements, self.notices, self.items = {}, [], [], []
-        self.ai = {}
+        self.ai, self.found = {}, {}
         if self.suggesting:
             self.suggesting.stop.set()
             self.suggesting = None
+
+    def lookups(self) -> Lookup:
+        if not self._lookup:
+            path = self.settings.path.with_name("lookups.json") if self.settings.path else None
+            self._lookup = Lookup(path, self.settings.lookup_address)
+        return self._lookup
 
     def ai_setup(self) -> dict:
         # For the settings: whether Ollama is running and which models it has
         version = self.ollama.version()
         return {"on": self.settings.ai_on, "model": self.settings.model, "running": version is not None,
-                "models": self.ollama.models() if version is not None else []}
+                "models": self.ollama.models() if version is not None else [],
+                "lookup_on": self.settings.lookup_on, "lookups_saved": len(self.lookups().cache)}
+
+    def set_lookup(self, on: bool) -> None:
+        before = self.settings.lookup_on
+        self.settings.lookup_on = bool(on)
+        try:
+            self.settings.save()
+        except StatementError:
+            self.settings.lookup_on = before
+            raise
+
+    def forget_lookups(self) -> None:
+        self.lookups().forget()
 
     def set_ai(self, on: bool, model: str) -> None:
         before = self.settings.ai_on, self.settings.model
@@ -137,13 +165,31 @@ class Session:
         # Transfers are left out, as they mean money moved between the user's own accounts
         choices = {w: {c: name for c, name in category_names(w, self.answers).items() if c != TRANSFERS}
                    for w in ("in", "out")}
-        job = self.suggesting = Suggesting(len(payees))
+        lookup = self.lookups() if self.settings.lookup_on else None
+        to_look = [p for p in payees if lookup and can_look_up(p)]
+        job = self.suggesting = Suggesting(len(payees), len(to_look))
         model = self.settings.model
 
         def ask():
+            asking = payees
             try:
-                job.found = self.ollama.suggest(model, payees, choices, job.stop,
-                                                lambda done, total: setattr(job, "done", done))
+                if to_look:
+                    # Shops first, so the AI is told what kind of place each one is
+                    job.stage = "lookup"
+                    try:
+                        for n, p in enumerate(to_look, 1):
+                            if job.stop.is_set():
+                                break
+                            if found := lookup.find(p.name):
+                                job.hints[(p.name, p.way)] = found
+                            job.looked = n
+                    except LookupProblem as e:
+                        job.lookup_note = f"{e} The AI went on without it."
+                    asking = [replace(p, found=job.hints.get((p.name, p.way), "")) for p in payees]
+                    job.stage = "ai"
+                if not job.stop.is_set():
+                    job.found = self.ollama.suggest(model, asking, choices, job.stop,
+                                                    lambda done, total: setattr(job, "done", done))
             except AIError as e:
                 job.error = str(e)
             except Exception as e:
@@ -163,20 +209,29 @@ class Session:
         if not job:
             return {"running": False}
         if not job.finished:
-            return {"running": True, "done": job.done, "total": job.total, "stopping": job.stop.is_set()}
+            if job.stage == "lookup":
+                return {"running": True, "stage": "lookup", "done": job.looked, "total": job.to_look,
+                        "stopping": job.stop.is_set()}
+            return {"running": True, "stage": "ai", "done": job.done, "total": job.total, "stopping": job.stop.is_set()}
         self.suggesting = None
         if job.error:
             raise StatementError(job.error)
+        self.found.update(job.hints)
         count = len(job.found)
         if count:
             before = self.answers.copy(), dict(self.ai)
             self.ai.update(job.found)
             self._done("the AI's suggestions", *before)
         if job.stop.is_set() and job.done < job.total:
-            return {"running": False, "message": f"Stopped. The AI suggested a category for {count} of {job.total} payees."}
-        if not count:
-            return {"running": False, "message": "The AI wasn't sure about any of them."}
-        return {"running": False, "message": f"The AI suggested a category for {count} of {job.total} payees."}
+            message = f"Stopped. The AI suggested a category for {count} of {job.total} payees."
+        elif not count:
+            message = "The AI wasn't sure about any of them."
+        else:
+            message = f"The AI suggested a category for {count} of {job.total} payees."
+        if job.to_look and not job.lookup_note:
+            message += f" {len(job.hints)} of {job.to_look} shops were found online."
+        return {"running": False, "message": " ".join([message, job.lookup_note]).strip(),
+                "looked_up": bool(job.to_look)}
 
     def move(self, index: int, category: str, whole_payee: bool) -> None:
         item = self.items[index]
@@ -280,6 +335,7 @@ class Session:
             "index": index, "date": date_text(t.date), "day": t.date.isoformat(), "payee": t.payee, "memo": t.memo,
             "name": payee_name(t), "account": item.account.label, "way": way(t), "cents": cents(t.amount),
             "category": item.category, "source": item.source, "own": own,
+            "found": self.found.get((payee_name(t), way(t)), "") if item.source == "ai" else "",
             "single": single_key(item.account, t) is not None, "account_index": self._account_index(item),
         }
 

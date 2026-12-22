@@ -5,6 +5,7 @@ from pathlib import Path
 
 from flowstate.answers import default_path
 from flowstate.errors import StatementError
+from flowstate.lookup import ADDRESS
 
 
 def settings_path() -> Path:
@@ -17,10 +18,15 @@ class Settings:
         self.path = Path(path) if path else None
         self.ai_on = False
         self.model = ""
+        self.lookup_on = False  # look shops up in OpenStreetMap first. Only after the user has agreed to it
+        self.lookup_address = ADDRESS
         try:
-            ai = json.loads(self.path.read_text(encoding="utf-8"))["ai"] if self.path else {}
+            data = json.loads(self.path.read_text(encoding="utf-8")) if self.path else {}
+            ai, lookup = data.get("ai", {}), data.get("lookup", {})
             if isinstance(ai.get("on"), bool) and isinstance(ai.get("model", ""), str):
                 self.ai_on, self.model = ai["on"], ai.get("model", "")
+            if isinstance(lookup.get("on"), bool) and isinstance(lookup.get("address", ADDRESS), str):
+                self.lookup_on, self.lookup_address = lookup["on"], lookup.get("address", ADDRESS)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
 
@@ -30,7 +36,9 @@ class Settings:
         temp = self.path.with_name(self.path.name + ".tmp")
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            temp.write_text(json.dumps({"ai": {"on": self.ai_on, "model": self.model}}, indent=2), encoding="utf-8")
+            temp.write_text(json.dumps({"ai": {"on": self.ai_on, "model": self.model},
+                                        "lookup": {"on": self.lookup_on, "address": self.lookup_address}}, indent=2),
+                            encoding="utf-8")
             temp.replace(self.path)
         except OSError as e:
             raise StatementError(f"Couldn't save your settings: {e.strerror or e}") from None
