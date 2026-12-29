@@ -47,6 +47,21 @@ def test_months_merge_into_one_sheet(tmp_path, out):
     assert [r[4] for r in values] == [100, 90, 95, 75, 75]
 
 
+def test_single_day_notice_keeps_file_order_and_balances(tmp_path, out):
+    day = date(2025, 7, 9)
+    path = write(tmp_path, "day.csv", asb_csv(
+        [(day, "-30.00", "A", "", "2"), (day, "10.00", "B", "", "1")], "80.00"))
+    result = convert_files([path], out)
+    [notice] = result.notices
+    assert notice.source == "day.csv"
+    assert notice.message == ("all transactions have the same date, so we kept them in file order. "
+                              "If the newest transaction comes first, running balances between transactions "
+                              "may be misleading. Totals and the closing balance are unaffected.")
+    ws = load_workbook(result.path).worksheets[1]
+    assert [(row[1], row[4]) for row in ws.iter_rows(min_row=2, values_only=True)] == [
+        ("Opening Balance", 100), ("A", 70), ("B", 80), ("Closing Balance", 80)]
+
+
 def test_samples_convert_without_notices(sample_paths, out):
     result = convert_files(sample_paths, out)
     assert result.notices == []

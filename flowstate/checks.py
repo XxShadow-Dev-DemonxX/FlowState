@@ -27,4 +27,9 @@ def check_statement(s: Statement) -> list[Notice]:
 
     if not s.transactions:
         notices.append(Notice(s.source_name, "no transactions in this statement."))
+    elif len(s.transactions) > 1 and all(t.date == s.transactions[0].date for t in s.transactions):
+        notices.append(Notice(s.source_name, "all transactions have the same date, so we kept them in file order. "
+                                             "If the newest transaction comes first, running balances between "
+                                             "transactions may be misleading. Totals and the closing balance "
+                                             "are unaffected."))
     return notices
